@@ -2,15 +2,15 @@
 const parcoursIut2027 = new Map([
     ['monocouche', {
         exercice: 3,
-        consigne: 'A1. Comparez le BK7 nu, le quart d’onde et la demi-onde. Pour repartir du BK7 nu, utilisez « Repartir de zéro ».'
+        consigne: 'A1. Pour le BK7 nu, utilisez « Repartir de zéro ». Choisissez ensuite l’unité QWOT et saisissez 1 puis 2 dans la ligne de la couche.'
     }],
     ['bragg', {
         exercice: 6,
-        consigne: 'A2–A3. Mémorisez le premier miroir. À 0°, relevez la courbe commune à S et P. Comparez S et P à 30° et 45°.'
+        consigne: 'A2–A3. Mesurez le miroir à 7 couches avant de mémoriser sa courbe. À 0°, relevez la courbe commune à S et P. Comparez S et P à 30° et 45°.'
     }],
     ['cavite', {
         exercice: 7,
-        consigne: 'B1–B3. Mesurez à mi-hauteur la résonance proche de 550 nm, puis utilisez « CSV spectre » pour Excel.'
+        consigne: 'B1–B3. Mesurez à mi-hauteur la résonance proche de 550 nm. Pour Excel, prenez la longueur d’onde et T_moy (5e colonne de « CSV spectre »).'
     }],
     ['indices', {
         exercice: 1,
@@ -18,11 +18,11 @@ const parcoursIut2027 = new Map([
     }],
     ['fresnel', {
         exercice: 8,
-        consigne: 'C2–C3. Chargez la référence Fresnel dans « Formule symbolique » et exportez A avant d’optimiser les couches 16 à 18 pour B.'
+        consigne: 'C2–C3. Chargez la référence Fresnel, mesurez et exportez A. Optimisez les couches 16 à 18, puis mesurez et exportez B.'
     }],
     ['qualification', {
         exercice: 8,
-        consigne: 'D1–D3. Après l’essai sur B, importez les projets A puis B et comparez-les avec les mêmes réglages Monte-Carlo.'
+        consigne: 'D1–D3. Avant de copier chaque ligne dans Excel, vérifiez le projet, N = 1 000 et Δd. Capturez A puis B à Δd = 2 nm.'
     }]
 ]);
 

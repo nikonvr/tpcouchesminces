@@ -6,7 +6,8 @@
 #exerciseBanner > div > span,
 #exerciseBanner > div > p:not(#bannerBacksideNote):not(#bannerStateAlert),
 #exerciseBanner:not(:has(p[id^="banner"]:not(.hidden))),
-[data-iut-etape]:not([data-iut-etape="fresnel"]):not([data-iut-etape="qualification"]) #btnLoadFresnel18,
+[data-iut-etape]:not([data-iut-etape="fresnel"]) #fresnelShortcut,
+[data-iut-etape="fresnel"] [data-panel="review"],
 [data-iut-etape="fresnel"] [data-panel="mc"],
 [data-iut-etape="qualification"] [data-panel="optimizer"] {
     display: none !important;
@@ -53,3 +54,83 @@
 #iutConsigne { margin: .5rem 0 0; color: #36445d; }
 
 header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
+
+[data-iut-etape="fresnel"] #layersTableBody tr:has(.chkLayerLock:not(:checked)) {
+    background: #dff4e9;
+}
+
+.iut-chart-control, .iut-chart-control label {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+}
+
+.iut-chart-control {
+    padding: .18rem .3rem;
+    border: 1px solid #d5d9ec;
+    border-radius: .35rem;
+    background: #f8fafc;
+}
+
+.iut-cursor-value { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem; }
+.iut-numeric {
+    width: 4.65rem;
+    padding: .12rem .25rem;
+    border: 1px solid #b9c3d7;
+    border-radius: .25rem;
+    background: #fff;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+#inpYReference { width: 3.65rem; }
+#btnCursorDesign { padding: .15rem .3rem; color: #252667; font-weight: 700; }
+#btnCursorDesign:disabled, .iut-numeric:disabled { opacity: .48; }
+
+#mainReadout {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1.3fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: .4rem;
+}
+
+.iut-cursor-caption, .iut-cursor-indices { grid-column: 1 / -1; }
+
+.iut-cursor-indices {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    padding-top: .28rem;
+    border-top: 1px solid #e2e8f0;
+    color: #42526b;
+}
+
+@media (max-width: 520px) {
+    #mainReadout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#dialogCsvExcel {
+    width: min(calc(100vw - 2rem), 32rem);
+    padding: 1.25rem;
+    border: 1px solid #d5d9ec;
+    border-radius: .75rem;
+    background: #fff;
+    color: #17243b;
+}
+
+#dialogCsvExcel::backdrop { background: rgb(23 36 59 / .45); }
+#dialogCsvExcel h2 { font-size: 1.1rem; font-weight: 700; color: #252667; }
+#dialogCsvExcel p { margin: .55rem 0 1rem; font-size: .9rem; }
+#dialogCsvExcel form { display: flex; flex-wrap: wrap; justify-content: end; gap: .45rem; }
+#dialogCsvExcel button {
+    padding: .4rem .65rem;
+    border: 1px solid #d5d9ec;
+    border-radius: .35rem;
+    font-size: .8rem;
+    font-weight: 650;
+}
+#dialogCsvExcel .iut-primary { background: #252667; color: #fff; }
+
+[data-iut-etape="qualification"] [data-panel="tools"] .cq-auto {
+    grid-template-columns: minmax(0, 1fr);
+}
