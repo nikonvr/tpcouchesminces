@@ -1,0 +1,55 @@
+#btnLangFR, #btnLangEN, #btnModeLibre, #btnModeEtudiant, #wrapExercise,
+#wrapPreset, #btnFreeDesign, #stepNeedle, #divNeedleAdvice {
+    display: none !important;
+}
+
+#exerciseBanner > div > span,
+#exerciseBanner > div > p:not(#bannerBacksideNote):not(#bannerStateAlert),
+#exerciseBanner:not(:has(p[id^="banner"]:not(.hidden))),
+[data-iut-etape]:not([data-iut-etape="fresnel"]):not([data-iut-etape="qualification"]) #btnLoadFresnel18,
+[data-iut-etape="fresnel"] [data-panel="mc"],
+[data-iut-etape="qualification"] [data-panel="optimizer"] {
+    display: none !important;
+}
+
+#iutNavigation {
+    margin: .8rem 1rem .15rem;
+    padding: .8rem 1rem;
+    border: 1px solid #d5d9ec;
+    border-radius: .75rem;
+    background: #fff;
+    font-size: .79rem;
+}
+
+@media (min-width: 84rem) {
+    #iutNavigation { margin-inline: auto; width: calc(80rem - 2rem); }
+}
+
+.iut-seances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.4rem;
+}
+
+.iut-seance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem;
+}
+
+.iut-seance strong { color: #252667; margin-right: .18rem; }
+.iut-seance a {
+    color: #243378;
+    text-decoration: none;
+    padding: .23rem .55rem;
+    border: 1px solid #d5d9ec;
+    border-radius: .4rem;
+    font-weight: 650;
+}
+
+.iut-seance a:hover, .iut-seance a:focus-visible { background: #eff0fa; }
+.iut-seance a[aria-current="step"] { color: #fff; background: #254f69; border-color: #254f69; }
+#iutConsigne { margin: .5rem 0 0; color: #36445d; }
+
+header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
