@@ -139,7 +139,7 @@ for (const [formula, ids, vals] of [
 V.groupe('D. Stockage, références et sélecteurs');
 {
     const m = fresh();
-    const reloaded = charge(JSON.parse(m.storage.get('simulateur_cm_custom_materials')));
+    const reloaded = charge(JSON.parse(m.storage.get(m.STORAGE_KEY_CUSTOM_MATS)));
     V.proche('persistance d’une table valide', reloaded.MATERIALS_DB.custom_mat_1.getN(550).r, 1.518, 1e-12);
     const empty = charge([]);
     V.verifie('une liste volontairement vide reste vide après rechargement', empty.appState.customMaterials.length === 0);

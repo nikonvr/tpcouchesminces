@@ -15,7 +15,7 @@ const html = fs.readFileSync(process.env.TP_SIMULATEUR || path.join(root, 'simul
 
 function charge(saved = null, options = {}) {
     const nodes = new Map(), queries = new Map(), alerts = [], readers = [];
-    const storage = new Map(saved === null ? [] : [['simulateur_cm_custom_materials', JSON.stringify(saved)]]);
+    const storage = new Map();
     function element(id) {
         if (!nodes.has(id)) {
             const listeners = new Map(), classes = new Set();
@@ -77,7 +77,9 @@ function charge(saved = null, options = {}) {
         getMediumIndex, getPhysicalThicknessNm, computeTMMPoint,
         computeTMMPointCustom, captureOpticalState, parseStackFormula, renderCustomMatEditor,
         parseMaterialTableText, attachCustomMatRowEvents, reviewPairingStatus,
-        saveCustomMaterialsToStorage, wireCustomMatEvents, Garde })`, context);
+        saveCustomMaterialsToStorage, wireCustomMatEvents, Garde,
+        STORAGE_KEY_CUSTOM_MATS, STORAGE_KEY_PROJECT })`, context);
+    if (saved !== null) storage.set(api.STORAGE_KEY_CUSTOM_MATS, JSON.stringify(saved));
     api.initCustomMaterials();
     api.wireCustomMatEvents();
     return { ...api, element, queries, alerts, counters, storage, readers, context };

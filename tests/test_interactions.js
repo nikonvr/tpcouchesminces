@@ -221,18 +221,18 @@ V.groupe('Sauvegarde du travail — export, validation, restauration');
 }
 {
     const m = charge(null, { keepSimulation: true });
-    m.storage.set('simulateur_cm_projet_v1', '{"format":"simulateur-couches-minces","version":1,"state":{"layers":"x"}}');
+    m.storage.set(m.STORAGE_KEY_PROJECT, '{"format":"simulateur-couches-minces","version":1,"state":{"layers":"x"}}');
     run(m, STUBS + 'restoreSavedProjectAtStartup();');
     V.verifie('enregistrement endommagé : départ à vide annoncé', /illisible/.test(m.element('txtProjectStatus').textContent));
     V.verifie('enregistrement endommagé : sauvegarde réactivée', run(m, 'projectAutosaveReady') === true);
     run(m, "appState.layers=[{matId:'TiO2',unit:'nm',val:10,locked:false}]; saveProjectNow();");
     V.verifie('sauvegarde : écrite dans le stockage local',
-        JSON.parse(m.storage.get('simulateur_cm_projet_v1')).state.layers[0].val === 10);
+        JSON.parse(m.storage.get(m.STORAGE_KEY_PROJECT)).state.layers[0].val === 10);
 }
 {
     const m = charge(null, { keepSimulation: true });
     run(m, 'saveProjectNow();');
-    V.verifie('avant la restauration de démarrage : rien n’est écrasé', !m.storage.has('simulateur_cm_projet_v1'));
+    V.verifie('avant la restauration de démarrage : rien n’est écrasé', !m.storage.has(m.STORAGE_KEY_PROJECT));
 }
 
 V.groupe('Guide du mode libre — coches fidèles à l’état réel');

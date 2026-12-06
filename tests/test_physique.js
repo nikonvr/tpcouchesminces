@@ -113,6 +113,8 @@ V.groupe('B. Formules fermées (vérités de manuel)');
         }
     }
     V.serieProche('dioptre air/BK7 conforme aux coefficients de Fresnel', ecarts, 1e-12);
+    const verre = M.computeTMMPoint(550, 0, etat({ substrat: 'Custom', customSubN: 1.5 }));
+    V.proche('dioptre air/verre (n = 1,5) : R = 4 %', verre.R_avg, 0.04, 1e-14);
 
     // Angle de Brewster : Rp doit s'annuler à arctan(n).
     const nb550 = indiceSim('BK7', 550).n;
@@ -128,6 +130,14 @@ V.groupe('B. Formules fermées (vérités de manuel)');
         const attendu = R.quartOndeSimple(1, indiceSim(mat, lambda0).n, indiceSim('BK7', lambda0).n);
         V.proche(`lame quart d’onde ${mat} conforme à (n₀n_s − n₁²)²/(n₀n_s + n₁²)²`,
             p.R_avg, attendu, 1e-12);
+
+        const demiOnde = [{ ...couche[0], val: 2 }];
+        const substratNu = M.computeTMMPoint(lambda0, 0, etat({}));
+        const pDemiOnde = M.computeTMMPoint(lambda0, 0, etat({ layers: demiOnde }));
+        V.proche(`lame demi-onde ${mat} : même R que le substrat nu à λ₀`,
+            pDemiOnde.R_avg, substratNu.R_avg, 1e-14);
+        V.proche(`lame demi-onde ${mat} : même T que le substrat nu à λ₀`,
+            pDemiOnde.T_avg, substratNu.T_avg, 1e-14);
     }
 
     // Miroir quart d'onde (HL)^p H pour plusieurs périodes.
@@ -205,7 +215,7 @@ V.groupe('D. Lois physiques (indépendantes de toute implémentation)');
             ecartsSP.push([Math.abs(p.Ts - p.Tp), `${nom} T λ=${lambda}`]);
         }
     }
-    V.serieProche('à incidence normale, S et P sont indiscernables', ecartsSP, 1e-12);
+    V.serieProche('à incidence normale, S et P sont indiscernables', ecartsSP, 1e-14);
 
     /* D2. Milieu passif : R + T ne peut pas dépasser 1. On recalcule la somme
        à partir de R et T, sans utiliser A — que le simulateur définit comme
@@ -230,7 +240,8 @@ V.groupe('D. Lois physiques (indépendantes de toute implémentation)');
     for (let lambda = 500; lambda <= 800; lambda += 1) {
         for (const theta of [0, 20, 45]) {
             const p = M.computeTMMPoint(lambda, theta, etat({ layers: fresnel }));
-            ecartsConservation.push([Math.abs(p.R_avg + p.T_avg - 1), `λ=${lambda} θ=${theta}`]);
+            ecartsConservation.push([Math.abs(p.Rs + p.Ts - 1), `S λ=${lambda} θ=${theta}`]);
+            ecartsConservation.push([Math.abs(p.Rp + p.Tp - 1), `P λ=${lambda} θ=${theta}`]);
         }
     }
     V.serieProche('en domaine transparent, R + T = 1 à la précision machine',
