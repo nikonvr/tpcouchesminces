@@ -3,6 +3,7 @@
 ## Parcours IUT 2027
 
 - Public de référence : BUT 3 FI, parcours MCPC. Organiser le TP en deux séances de quatre heures et prévoir un échange des rôles entre simulation et tableur. Faire rédiger progressivement dans Word un document par binôme, remis en PDF à la fin de la séance 2.
+- Distribuer un énoncé étudiant unique en PDF, avec les rappels et modes opératoires nécessaires à chaque activité. Le simulateur et le classeur accompagnent ce PDF. Garder la source de mise en page dans `sources/IUT 2027/`.
 - Donner la priorité à l'assemblage des empilements, à la mesure des spectres et à leur interprétation. Couvrir quart d'onde, demi-onde, miroir de Bragg, incidence oblique et tolérances de dépôt. Pour le Monte-Carlo, partir d'un exemple court qui définit tirage, conformité et rendement.
 - Le simulateur HTML fournit le calcul matriciel d'Abelès. Utiliser Excel pour exploiter ses exports et donner à l'étudiant des formules à construire. Garder les références et les réponses du corrigé dans `enseignant/`, hors des ressources distribuées.
 - Terminer le parcours IUT 2027 par la synthèse de design et de performances attendues du passe-bande réalisé à Fresnel avec Antonin Moreau. Utiliser `GUIDE_MIGRATION_ET_ACTIONS_TP.md` pour ses conventions. Conserver 18 couches, dans l'ordre substrat vers air, et limiter BFGS aux couches 16 à 18.

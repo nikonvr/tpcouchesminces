@@ -6,11 +6,11 @@ const parcoursIut2027 = new Map([
     }],
     ['bragg', {
         exercice: 6,
-        consigne: 'A2–A3. Assemblez les deux miroirs, puis comparez S et P en modifiant seulement l’angle d’incidence d’analyse.'
+        consigne: 'A2–A3. Mémorisez le premier miroir. À 0°, relevez la courbe commune à S et P. Comparez S et P à 30° et 45°.'
     }],
     ['cavite', {
         exercice: 7,
-        consigne: 'B1–B3. Mesurez la fenêtre à mi-hauteur, puis utilisez « CSV spectre » pour l’analyse dans Excel.'
+        consigne: 'B1–B3. Mesurez à mi-hauteur la résonance proche de 550 nm, puis utilisez « CSV spectre » pour Excel.'
     }],
     ['indices', {
         exercice: 1,
@@ -18,11 +18,11 @@ const parcoursIut2027 = new Map([
     }],
     ['fresnel', {
         exercice: 8,
-        consigne: 'C2–C3. Chargez la référence Fresnel dans « Formule symbolique ». Auditez le design A avant d’optimiser les couches 16 à 18 pour le design B.'
+        consigne: 'C2–C3. Chargez la référence Fresnel dans « Formule symbolique » et exportez A avant d’optimiser les couches 16 à 18 pour B.'
     }],
     ['qualification', {
         exercice: 8,
-        consigne: 'D1–D3. Après l’exercice des six dépôts fictifs dans Excel, comparez A et B avec les mêmes critères et réglages Monte-Carlo.'
+        consigne: 'D1–D3. Après l’essai sur B, importez les projets A puis B et comparez-les avec les mêmes réglages Monte-Carlo.'
     }]
 ]);
 

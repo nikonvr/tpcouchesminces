@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TP Couches minces optiques | IUT 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #46556d;
+      --indigo: #252667;
+      --rule: #d3dae7;
+      --soft: #eff0fa;
+      --green: #085c4b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f5fa; color: var(--ink); font: 16px/1.53 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: 1.5rem; }
+    .sheet { margin: 0 0 1.25rem; padding: clamp(1.2rem, 4vw, 2.8rem); background: white; border: 1px solid var(--rule); border-radius: 1rem; }
+    .cover { border-top: 6px solid var(--indigo); }
+    .final { border-top: 6px solid var(--green); }
+    .eyebrow, .when { color: var(--green); font-weight: 750; }
+    .eyebrow { margin: 0 0 .4rem; letter-spacing: .045em; }
+    h1, h2, h3 { color: var(--indigo); line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.65rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.2rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.07rem; }
+    a { color: #24277a; text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    p { margin: .55rem 0; }
+    ul, ol { margin: .55rem 0; padding-left: 1.3rem; }
+    li + li { margin-top: .28rem; }
+    small, .context { color: var(--muted); }
+    .context { margin: .55rem 0 1.2rem; }
+    .notice { margin: .85rem 0; background: var(--soft); border-left: 3px solid #6769a9; border-radius: 0 .4rem .4rem 0; padding: .65rem .85rem; }
+    .notice p { margin: .28rem 0; }
+    .repere { color: #293a56; background: #f0f7f5; border-left: 3px solid var(--green); padding: .42rem .65rem; }
+    .task { margin-top: .95rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+    .task h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .18rem .9rem; }
+    .when { font-size: .85em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table { width: 100%; margin-top: .6rem; border-collapse: collapse; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .3rem; }
+    th, td { padding: .38rem .55rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    thead th { background: var(--soft); color: var(--indigo); }
+    th:first-child { white-space: nowrap; }
+    .prescription { display: block; margin: .55rem 0; padding: .55rem .7rem; border-radius: .35rem; background: var(--soft); }
+    code { font: .9em/1.45 ui-monospace, Consolas, monospace; }
+    sub { line-height: 0; }
+    .math-inline { white-space: nowrap; }
+    @media (max-width: 540px) {
+      main { padding: .65rem; }
+      th, td { padding: .35rem; }
+    }
+    @page {
+      size: A4;
+      margin: 16mm 17mm 17mm;
+      @bottom-left { content: "TP Couches minces optiques  |  IUT 2027"; color: #46556d; font: 9pt system-ui; }
+      @bottom-right { content: counter(page) " / " counter(pages); color: #46556d; font: 9pt system-ui; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; line-height: 1.37; }
+      main { padding: 0; max-width: none; }
+      .sheet { border: 0; border-top: 2px solid var(--indigo); border-radius: 0; margin: 0; padding: 5mm 0 0; break-after: page; }
+      .sheet:last-child { break-after: auto; }
+      .final { border-top-color: var(--green); }
+      h1 { font-size: 32pt; }
+      h2 { font-size: 22pt; }
+      h3 { font-size: 12pt; }
+      p { margin: .45rem 0; }
+      .context { margin: .5rem 0 .85rem; }
+      .task { margin-top: .7rem; padding-top: .6rem; }
+      .repere { padding: .3rem .6rem; }
+      .task, table, .notice { break-inside: avoid; }
+      #s1a .context { margin-bottom: .55rem; }
+      #s1a .task { margin-top: .5rem; padding-top: .45rem; }
+      * { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="sheet cover">
+    <p class="eyebrow">IUT 2027 • BUT 3 FI, parcours MCPC</p>
+    <h1>TP Couches minces optiques</h1>
+    <p class="context"><strong>Deux séances de 4 h, pauses comprises.</strong> Travail en binôme sur un simulateur web et dans Excel.</p>
+    <p>Vous assemblerez des couches optiques, lirez leurs spectres et étudierez l’effet de l’angle d’incidence et des erreurs de dépôt. Le projet de fin de TP reprend le filtre passe-bande réalisé à l’Institut Fresnel avec Antonin Moreau. Vous établirez sa prescription en nanomètres et chiffrerez les performances attendues.</p>
+    <p><strong>Avant de commencer.</strong> Dans le dossier <strong>IUT 2027</strong>, ouvrez <code>simulateur_couches_minces_iut_2027.html</code> dans un navigateur et <code>classeur_iut_2027.xlsx</code> dans Excel. Les rappels et les méthodes de mesure figurent dans cet énoncé. Gardez le dossier complet pour que le simulateur fonctionne hors ligne.</p>
+    <table>
+      <caption>Déroulé des deux séances</caption>
+      <thead><tr><th scope="col">Temps écoulé</th><th scope="col">Séance 1</th><th scope="col">Séance 2</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0 h 00 à 1 h 55</th><td><a href="#s1a">Monocouche, Bragg et angle</a></td><td><a href="#s2a">Découvrir le Monte-Carlo et calculer la prescription Fresnel</a></td></tr>
+        <tr><th scope="row">1 h 55 à 2 h 05</th><td>Pause et échange des rôles</td><td>Pause et échange des rôles</td></tr>
+        <tr><th scope="row">2 h 05 à 4 h 00</th><td><a href="#s1b">Cavité Fabry-Pérot et calculs dans Excel</a></td><td><a href="#s2b">Qualifier le passe-bande et synthétiser ses performances</a></td></tr>
+      </tbody>
+    </table>
+    <div class="notice">
+      <p><strong>Organisation du binôme.</strong> Une personne règle le simulateur et enregistre les courbes. L’autre tient le classeur et vérifie les réglages, unités et résultats. Échangez les rôles après chaque pause, puis relisez ensemble les résultats avant l’export.</p>
+    </div>
+    <p><strong>Un PDF par binôme en fin de séance 2.</strong> Dès le début, créez un document Word portant vos deux noms. Complétez-le au fil du TP. Pour chaque courbe, capture ou tableau, ajoutez une légende avec les réglages, les unités et une phrase d’interprétation. Gardez le classeur et les deux projets JSON pour vos vérifications.</p>
+    <p>Structurez le document en trois parties <strong>Mesures optiques</strong>, <strong>Exploitation sous Excel</strong>, puis <strong>Synthèse du filtre Fresnel</strong>. Privilégiez les figures lisibles et citées dans le texte.</p>
+    <p><strong>Notations.</strong> λ est la longueur d’onde dans le vide, d l’épaisseur géométrique et n l’indice de réfraction. En fraction, la réflexion R, la transmission T et l’absorption A vérifient R + T + A = 1. Le simulateur les affiche en %. Le calcul matriciel des couches est pris en charge par le logiciel.</p>
+  </header>
+
+  <section class="sheet" id="s1a" aria-labelledby="titre-s1a">
+    <p class="eyebrow">Séance 1 · 0 h 00 à 1 h 55</p>
+    <h2 id="titre-s1a">Assembler et mesurer les empilements</h2>
+    <p class="context">Travaillez en mode <strong>Spectre λ</strong> avec Air comme milieu d’incidence et BK7 comme substrat. Réglez la référence de conception sur 550 nm à 0°. Laissez la face arrière désactivée. Notez le pas du tracé et utilisez les mêmes réglages pour chaque comparaison, sauf la grandeur étudiée.</p>
+
+    <article class="task">
+      <h3>A1. Substrat nu, quart d’onde et demi-onde <span class="when">35 min</span></h3>
+      <p class="repere"><strong>Épaisseur optique.</strong> À incidence normale, 1 QWOT signifie n·d = <span class="math-inline">λ<sub>0</sub>/4</span>, et 2 QWOT signifie n·d = <span class="math-inline">λ<sub>0</sub>/2</span>. L’épaisseur à déposer est d, en nm. Les ondes réfléchies aux deux interfaces d’une couche s’ajoutent avec un déphasage qui dépend de n·d. Le minimum de réflexion dépend aussi de leurs amplitudes.</p>
+      <p>Dans <strong>Monocouche</strong>, partez d’un empilement vide avec <strong>Repartir de zéro</strong>. À 550 nm et 0°, calculez la réflectance <strong>R = [(<span class="math-inline">n<sub>air</sub></span> − <span class="math-inline">n<sub>BK7</sub></span>)/(<span class="math-inline">n<sub>air</sub></span> + <span class="math-inline">n<sub>BK7</sub></span>)]²</strong> avec <span class="math-inline">n<sub>air</sub></span> = 1 et <span class="math-inline">n<sub>BK7</sub></span> ≈ 1,5185. Convertissez R en % et comparez au simulateur.</p>
+      <p>Ajoutez le matériau nommé <strong>AR idéal (n ≈ 1,225)</strong>. Calculez d en nm pour 1 puis 2 QWOT et relevez R à 550 nm dans les trois configurations. Comparez l’indice du matériau à √(<span class="math-inline">n<sub>air</sub></span> <span class="math-inline">n<sub>BK7</sub></span>) pour expliquer la faible réflectance résiduelle du quart d’onde. Quel résultat retrouvez-vous avec la demi-onde ?</p>
+    </article>
+    <article class="task">
+      <h3>A2. Miroir de Bragg <span class="when">35 min</span></h3>
+      <p>Dans un miroir de Bragg, les réflexions sur les interfaces successives se renforcent autour de <span class="math-inline">λ<sub>0</sub></span>. Ouvrez <strong>Bragg et angle</strong> puis <strong>Formule symbolique</strong>. Lisez les couches dans l’ordre substrat → air. H est le ZnS et L le YF₃, chacun pris ici en quart d’onde. Relevez leurs épaisseurs en nm et expliquez pourquoi elles diffèrent.</p>
+      <p>Appliquez <code>(HL)^3 H</code>, puis cliquez sur <strong>Mémoriser Courbe</strong>. Appliquez <code>(HL)^6 H</code> pour superposer le second miroir. Relevez pour chacun <span class="math-inline">R<sub>max</sub></span> et les deux franchissements de 90 % qui bornent la bande continue contenant 550 nm. Comparez les largeurs et les maximums.</p>
+    </article>
+    <article class="task">
+      <h3>A3. Incidence oblique et polarisation <span class="when">35 min</span></h3>
+      <p>Gardez le miroir de 13 couches et ses épaisseurs. À 0°, faites un seul relevé sur la courbe R commune à S et P. À 30° et 45°, cochez S (TE) et P (TM) et décochez <strong>Moyenne (Non Pola)</strong>, qui vaut (<span class="math-inline">R<sub>S</sub></span> + <span class="math-inline">R<sub>P</sub></span>)/2. Modifiez l’<strong>angle d’incidence d’analyse</strong> et gardez l’angle de conception à 0°.</p>
+      <p>Pour chaque angle et polarisation, relevez le milieu et la largeur de la bande où R ≥ 90 %, lorsqu’elle existe. Si la bande disparaît, signalez-le et relevez <span class="math-inline">R<sub>max</sub></span>. Comparez le décalage spectral et l’écart entre S et P.</p>
+      <p class="repere"><strong>Angle et polarisation.</strong> Le champ électrique de S est perpendiculaire au plan d’incidence et celui de P est dans ce plan. L’angle d’analyse <span class="math-inline">θ<sub>0</sub></span> est mesuré dans l’air depuis la normale. Dans une couche, <span class="math-inline">n<sub>air</sub></span> sin <span class="math-inline">θ<sub>0</sub></span> = n sin <span class="math-inline">θ<sub>couche</sub></span>. Reliez le déplacement de la bande au terme de phase proportionnel à n·d·cos <span class="math-inline">θ<sub>couche</sub></span>.</p>
+    </article>
+    <div class="notice"><p><strong>Contrôle croisé et rédaction Word, 10 min.</strong> Vérifiez à deux un résultat du miroir. Insérez dans Word le tableau quart d’onde/demi-onde et la comparaison de Bragg à 0°, 30° et 45°, avec légendes. Rétablissez l’incidence d’analyse à 0° avant la pause.</p></div>
+  </section>
+
+  <section class="sheet" id="s1b" aria-labelledby="titre-s1b">
+    <p class="eyebrow">Séance 1 · 2 h 05 à 4 h 00</p>
+    <h2 id="titre-s1b">Mesurer une cavité et exploiter son CSV</h2>
+    <p class="context">Échangez les rôles. Cadrez l’analyse spectrale de 430 à 700 nm. Gardez 550 nm et 0° pour la conception, 0° pour l’analyse et la face arrière désactivée.</p>
+
+    <article class="task">
+      <h3>B1. Trouver la fenêtre passante d’un Fabry-Pérot <span class="when">40 min</span></h3>
+      <p class="repere"><strong>Fenêtre utile.</strong> Les deux miroirs forment une cavité avec la couche 2H. Leurs réflexions successives favorisent la transmission lorsque l’aller-retour est en phase. Identifiez la résonance autour de la longueur d’onde de conception de 550 nm. La mi-hauteur se mesure par rapport au sommet de cette résonance.</p>
+      <p>Ouvrez <strong>Fabry-Pérot et CSV</strong>. Appliquez <code>(HL)^3 2H (LH)^3</code> dans <strong>Formule symbolique</strong>. Repérez la cavité 2H entre les deux miroirs. Affichez T et zoomez entre 530 et 570 nm. Mesurez le maximum local <span class="math-inline">T<sub>max</sub></span> de la résonance proche de 550 nm, puis relevez au curseur le premier franchissement de <span class="math-inline">T<sub>max</sub>/2</span> sur chaque flanc. Déduisez la largeur à mi-hauteur <span class="math-inline">λ<sub>2</sub></span> − <span class="math-inline">λ<sub>1</sub></span> et le centre (<span class="math-inline">λ<sub>1</sub></span> + <span class="math-inline">λ<sub>2</sub></span>)/2.</p>
+      <p>Gardez une image annotée des deux intersections. Conservez les bornes d’analyse à 430 et 700 nm et utilisez <strong>CSV spectre</strong> dans l’en-tête pour exporter le spectre au pas de 0,1 nm.</p>
+    </article>
+    <article class="task">
+      <h3>B2. Calculer les moyennes de bandes et le rejet sous Excel <span class="when">45 min</span></h3>
+      <p class="repere"><strong>Trois bandes de comparaison.</strong> Rejet bas 460–500 nm, passante 535–565 nm et rejet haut 620–680 nm. T̄ est la moyenne des valeurs de T sur les points de la bande. <span class="math-inline">Q<sub>r</sub></span> compare la transmission moyenne en bande passante à celle des deux bandes de rejet.</p>
+      <ol>
+        <li>Dans Excel, utilisez <strong>Données → À partir d’un fichier texte/CSV</strong>. Choisissez le séparateur point-virgule et vérifiez que la virgule décimale est reconnue. Collez <code>Longueur_d_onde_nm</code> et <code>T_moy</code> dans <strong>Spectres!B9:C2709</strong>, sans en-tête. La première longueur d’onde vaut 430 nm, la dernière 700 nm. T est en %, sur l’échelle de 0 à 100.</li>
+        <li>Vérifiez que <strong>H6</strong> affiche 541 points. La grille de contrôle retient les valeurs tous les 0,5 nm. Dans <strong>Bandes</strong>, lisez le calcul d’exemple en E9 et transposez-le en E10:E11 pour les deux autres bandes. La fonction Excel française est <strong>MOYENNE.SI.ENS</strong>. Les deux bornes de chaque bande sont incluses.</li>
+        <li>Écrivez en <strong>E13</strong> la formule de <strong><span class="math-inline">Q<sub>r</sub></span> = 2 × <span class="math-inline">T̄<sub>passante</sub></span> / (<span class="math-inline">T̄<sub>rejet bas</sub></span> + <span class="math-inline">T̄<sub>rejet haut</sub></span>)</strong> à partir des trois moyennes. Comparez <span class="math-inline">T<sub>max</sub></span> et <span class="math-inline">T̄<sub>passante</sub></span>, puis expliquez l’écart à partir de la largeur de la fenêtre.</li>
+      </ol>
+    </article>
+    <article class="task">
+      <h3>B3. Tester la sensibilité de la cavité <span class="when">30 min</span></h3>
+      <p>Mémorisez la courbe de B1. Passez la couche centrale n° 7 (2H) en <strong>nm</strong>, ajoutez 5,0 à l’épaisseur convertie et validez avec Entrée. Reprenez la méthode de B1 sur la résonance déplacée et expliquez le sens du décalage. <strong>Bonus.</strong> Une mesure de T à 550 nm suffit-elle à déterminer ce sens ?</p>
+      <p>Dans Word, insérez le spectre annoté avec les intersections, le tableau Excel des moyennes et de <span class="math-inline">Q<sub>r</sub></span>, puis deux phrases sur l’effet des 5 nm. Relisez avec votre partenaire et conservez le CSV ainsi que le classeur pour la séance 2.</p>
+    </article>
+  </section>
+
+  <section class="sheet final" id="s2a" aria-labelledby="titre-s2a">
+    <p class="eyebrow">Séance 2 · 0 h 00 à 1 h 55</p>
+    <h2 id="titre-s2a">Calculer la prescription du filtre Fresnel</h2>
+    <p class="context">Le filtre passe-bande réalisé à l’Institut Fresnel avec Antonin Moreau est le cas de synthèse. Vos résultats décrivent les performances attendues en simulation.</p>
+
+    <article class="task">
+      <h3>C1. Découvrir le Monte-Carlo par six dépôts fictifs <span class="when">25 min</span></h3>
+      <p>Un <strong>tirage</strong> représente un composant fabriqué. Le simulateur ajoute une erreur à chaque épaisseur, recalcule le spectre et vérifie les critères de conformité. Le <strong>rendement</strong> est le nombre de tirages conformes divisé par le nombre total de tirages. Le taux de fabricabilité compte les tirages dont toutes les couches dépassent ou atteignent l’épaisseur minimale, indépendamment des critères optiques.</p>
+      <p>Dans <strong>Monte-Carlo</strong>, recopiez le verdict d’exemple F9 jusqu’en F14. Dans C16, divisez le nombre de cellules contenant exactement « Conforme » (<strong>NB.SI</strong>) par le nombre total de tirages. Le résultat s’affiche en %. Dans Word, indiquez ce rendement et expliquez la limite d’une estimation sur six tirages.</p>
+    </article>
+    <article class="task">
+      <h3>C2. Calculer et mesurer le design nominal A <span class="when">45 min</span></h3>
+      <code class="prescription">BK7 / H L 2H L H L H L 2H L H L H L 2H L H L / Air</code>
+      <p>Ouvrez <strong>Indices H et L</strong> pour relever <span class="math-inline">n<sub>H</sub></span> et <span class="math-inline">n<sub>L</sub></span> à 550 nm. En incidence normale, calculez <strong><span class="math-inline">d<sub>H</sub></span> = <span class="math-inline">λ<sub>0</sub></span>/(4<span class="math-inline">n<sub>H</sub></span>)</strong>, <span class="math-inline">d<sub>L</sub></span> sur le même principe, et 2<span class="math-inline">d<sub>H</sub></span>. Numérotez les 18 couches dans l’ordre BK7 → Air, remplissez la colonne <strong>Nominal A</strong> du tableau <strong>Bandes</strong>, puis comparez-la au simulateur.</p>
+      <p>Dans <strong>Prescription Fresnel → Formule symbolique</strong>, chargez la référence. Pour A et B, cherchez <span class="math-inline">T<sub>max</sub></span> entre 510 et 590 nm et relevez les deux franchissements à mi-hauteur qui bornent la fenêtre continue autour de 550 nm. Reportez le centre, la largeur et <span class="math-inline">T<sub>max</sub></span> en C42:C44 pour A, puis en D42:D44 pour B, dans <strong>Bandes</strong>.</p>
+      <p>Utilisez <strong>Exporter mon travail</strong> et renommez le fichier <code>Fresnel_A.json</code>. Avec <strong>CSV spectre</strong>, importez les mêmes colonnes qu’en B2 dans <strong>Spectres!D9:E2709</strong> et vérifiez I6 = 541. Dans <strong>Bandes</strong>, adaptez les formules de la cavité simple en F9:F11 et F13. Cliquez sur <strong>Bandes par défaut</strong> dans l’analyseur et reportez ses trois moyennes de T en G9:G11 pour les comparer à celles d’Excel.</p>
+    </article>
+    <article class="task">
+      <h3>C3. Calculer le design optimisé B <span class="when">45 min</span></h3>
+      <p class="repere"><strong>Optimisation.</strong> BFGS part du design A et ajuste les seules épaisseurs autorisées pour augmenter <span class="math-inline">Q<sub>r</sub></span>. La transmission en bande passante reste à vérifier séparément. La robustesse de ce nouveau design sera évaluée en D1.</p>
+      <p>Vérifiez le mérite <strong>Maximiser Qr</strong> et le seuil de nettoyage de <strong>2 nm</strong>, qui sert de borne basse à BFGS. Choisissez <strong>Couches spécifiques</strong>. Autorisez uniquement les couches 16, 17 et 18 et contrôlez que les couches 1 à 15 sont figées. Lancez BFGS et vérifiez que l’ordre et le nombre de couches sont préservés.</p>
+      <p>Reportez les trois épaisseurs obtenues en E35:E37 dans <strong>Bandes</strong>. Mesurez le spectre de B comme en C2. Reportez les trois moyennes de T de l’analyseur en D45:D47 et calculez <span class="math-inline">Q<sub>r</sub></span> en D48 avec la formule de B2. Comparez A et B aux seuils <span class="math-inline">Q<sub>r</sub></span> ≥ 30 et <span class="math-inline">T̄<sub>passante</sub></span> ≥ 85 %. Utilisez <strong>Exporter mon travail</strong> et renommez le fichier <code>Fresnel_B.json</code>. Insérez la prescription et les performances A/B dans Word avant la pause.</p>
+    </article>
+  </section>
+
+  <section class="sheet final" id="s2b" aria-labelledby="titre-s2b">
+    <p class="eyebrow">Séance 2 · 2 h 05 à 4 h 00</p>
+    <h2 id="titre-s2b">Synthèse du passe-bande réalisé à Fresnel</h2>
+    <p class="context">Échangez les rôles. Comparez les performances attendues du design nominal A et de la variante optimisée B dans le même modèle de dépôt.</p>
+
+    <article class="task">
+      <h3>D1. Simuler les tolérances de dépôt <span class="when">50 min</span></h3>
+      <p>Dans <strong>Qualification Fresnel</strong>, utilisez <strong>Évaluer la robustesse</strong>. Un tirage conforme satisfait <span class="math-inline">Q<sub>r</sub></span> ≥ 30, <span class="math-inline">T̄<sub>passante</sub></span> ≥ 85 % et une épaisseur d’au moins 1 nm pour chaque couche. Gardez un rendement exigé de 90 % pour cette comparaison. Le modèle perturbe les <strong>18 couches</strong> avec des erreurs gaussiennes indépendantes, d’écart-type σ = Δd/2. La graine est fixée à 42. Le seuil de 1 nm sert à la qualification et celui de 2 nm borne BFGS.</p>
+      <p>Faites un essai à N = 100 et Δd = 2 nm sur B. Puis utilisez <strong>Importer</strong> pour charger <code>Fresnel_A.json</code>, puis <code>Fresnel_B.json</code>. Pour chaque projet, vérifiez les critères et lancez N = 1 000 à Δd = 1, 2 et 5 nm. Dans <strong>Monte-Carlo</strong>, renseignez D20:I22 pour A et D23:I25 pour B. Saisissez les pourcentages sur l’échelle de 0 à 100.</p>
+      <p class="repere"><strong>Lire les résultats.</strong> L’IC à 95 % de Wilson indique l’incertitude liée au nombre de tirages. Les P05 de <span class="math-inline">Q<sub>r</sub></span> et de <span class="math-inline">T̄<sub>passante</sub></span> décrivent les tirages fabricables, dont environ 5 % des valeurs se trouvent sous le P05. Le rendement et la fabricabilité sont calculés sur l’ensemble des tirages.</p>
+    </article>
+    <article class="task">
+      <h3>D2. Comparer les résultats dans Excel <span class="when">35 min</span></h3>
+      <p>Tracez le rendement de A et B en fonction de Δd avec un nuage de points XY à partir de B28:D31. Gardez les intervalles dans le tableau. Le résultat est qualifié si la borne basse dépasse 90 %, non qualifié si la borne haute est sous 90 %, et inconclusif si l’intervalle contient 90 %, égalités comprises.</p>
+      <p>Insérez le graphique et le tableau dans Word. Comparez les centiles et la fabricabilité. Nommez une limite du modèle en une phrase. <strong>Bonus.</strong> Expliquez comment un biais commun d’épaisseur ou un changement d’indice pourrait modifier le spectre.</p>
+    </article>
+    <article class="task">
+      <h3>D3. Remettre la prescription et les performances attendues <span class="when">30 min</span></h3>
+      <p>Vérifiez que le tableau Word donne, pour A et B, les 18 épaisseurs en nm, le centre et la largeur à mi-hauteur, <span class="math-inline">T<sub>max</sub></span>, les trois moyennes de T et <span class="math-inline">Q<sub>r</sub></span>. Joignez le spectre du candidat retenu, son rendement et l’IC à 95 %. Justifiez la sévérité Δd choisie si vous recommandez un dépôt. Si vous recommandez un report, indiquez le critère encore à satisfaire.</p>
+      <p>Avec σ = Δd/2, environ 95 % des erreurs d’épaisseur simulées se situent dans ±Δd. Proposez un contrôle du filtre fabriqué. Gardez les <strong>10 dernières minutes</strong> pour relire le Word à deux, l’exporter et remettre <strong>un seul PDF</strong> en fin de séance 2.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>
