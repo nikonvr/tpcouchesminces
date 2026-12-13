@@ -303,7 +303,7 @@
                 <!-- Outil de comparaison / Superposition -->
                 <div id="headerResults" class="flex items-center flex-wrap gap-2">
                 <button id="btnStoreMemory" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium" title="Mémoriser le spectre actuel pour le superposer à d'autres calculs">
-                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Mémoriser Courbe
+                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Mémoriser la courbe
                 </button>
                 <button id="btnClearMemories" class="hidden flex items-center gap-1 bg-red-900/80 hover:bg-red-800 text-red-200 px-2 py-1.5 rounded-lg border border-red-700 transition font-medium" title="Effacer les courbes mémorisées">
                     <i data-lucide="x" class="w-3 h-3"></i> Effacer Mém.
@@ -346,15 +346,18 @@
         <div class="iut-seances">
             <div class="iut-seance">
                 <strong>Séance 1</strong>
-                <a href="#monocouche">A1 · Monocouche</a>
-                <a href="#bragg">A2–A3 · Bragg et angle</a>
-                <a href="#cavite">B1–B3 · Fabry-Pérot et CSV</a>
+                <a href="#indices">A1 · Matériaux</a>
+                <a href="#dioptre">A2 · Dioptre</a>
+                <a href="#monocouche">A3 · Monocouche</a>
+                <a href="#bicouche">B1 · Antireflet bicouche</a>
+                <a href="#bragg">B2–B3 · Miroir de Bragg</a>
             </div>
             <div class="iut-seance">
                 <strong>Séance 2</strong>
-                <a href="#indices">C2 · Indices H et L</a>
-                <a href="#fresnel">C2–C3 · Prescription Fresnel</a>
-                <a href="#qualification">D1 · Qualification Fresnel</a>
+                <a href="#cavite">C1–C2 · Fabry-Pérot</a>
+                <a href="#synthese">C3 · Méthode des aiguilles</a>
+                <a href="#fresnel">D1–D2 · Filtre Fresnel</a>
+                <a href="#qualification">D3–D4 · Qualification Fresnel</a>
             </div>
         </div>
         <p id="iutConsigne" role="status"></p>
@@ -372,7 +375,14 @@
 
     <dialog id="dialogCsvExcel" aria-labelledby="titreCsvExcel">
         <h2 id="titreCsvExcel">Plage du classeur Excel</h2>
-        <p>L’onglet <strong>Spectres</strong> attend exactement la plage <strong>430–700 nm</strong> au pas de <strong>0,1 nm</strong>. L’export Excel calcule cette grille avec le design et l’incidence d’analyse courants.</p>
+        <p>L’onglet <strong>Spectres</strong> attend la plage <strong>430–700 nm</strong> au pas de <strong>0,1 nm</strong>. L’export recalcule le spectre de l’empilement courant à l’angle d’incidence choisi.</p>
+        <label class="flex items-center gap-2 text-xs mb-3 text-slate-700">
+            <span class="font-semibold">Séparateur décimal Excel :</span>
+            <select id="selExportDecimalCsv" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs">
+                <option value=",">Virgule (,) — Excel FR</option>
+                <option value=".">Point (.) — Excel EN / US</option>
+            </select>
+        </label>
         <form method="dialog">
             <button type="submit" value="cancel">Annuler</button>
             <button type="submit" value="current">Exporter le spectre courant</button>
@@ -521,7 +531,7 @@
                 </div>
 
                 <div id="fresnelShortcut" class="px-3 py-2 bg-emerald-50 border-b border-emerald-100">
-                    <button id="btnLoadFresnel18" type="button" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded font-bold transition" title="Charger la prescription de fabrication Fresnel : 18 couches, les 15 premières figées pour BFGS, les 3 dernières libres.">
+                    <button id="btnLoadFresnel18" type="button" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded font-bold transition" title="Charger la formule du filtre Fresnel : 18 couches, les 15 premières figées pour BFGS, les 3 dernières libres.">
                         Charger la référence Fresnel
                     </button>
                 </div>
@@ -606,7 +616,7 @@
                     </div>
                     <div>
                         <div class="flex justify-between text-slate-700 font-semibold mb-1">
-                            <span>Angle d'incidence d'analyse :</span>
+                            <span>Angle d’incidence du calcul :</span>
                             <span id="txtIncSpecVal" class="text-indigo-600 font-bold">0.0°</span>
                         </div>
                         <input type="range" id="rngIncSpec" min="0" max="89" step="0.5" value="0" class="w-full slider-thumb bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer">
@@ -642,7 +652,7 @@
                 <div class="pt-2 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold">
                     <label class="flex items-center gap-1.5 text-emerald-700 cursor-pointer">
                         <input type="checkbox" id="chkShowAvg" checked title="Afficher la moyenne" class="rounded text-emerald-600 focus:ring-0">
-                        <span>Moyenne (Non Pola)</span>
+                        <span>Moyenne S/P</span>
                     </label>
                     <label class="flex items-center gap-1.5 text-amber-700 cursor-pointer">
                         <input type="checkbox" id="chkShowS" checked title="Afficher la Polarisation S (TE)" class="rounded text-amber-600 focus:ring-0">
@@ -846,7 +856,7 @@
                                         <option value="5">5,0 nm</option>
                                     </select>
                                 </label>
-                                <label><span class="flex items-center gap-1"><span>Rendement exigé</span><span id="tipVerdict" class="tip" tabindex="0" role="button" data-tip="Verdict : qualifié si la borne basse de l'IC95 % de Wilson dépasse cette exigence ; non qualifié si la borne haute reste dessous ; inconclusif sinon." aria-label="Verdict : qualifié si la borne basse de l'IC95 % de Wilson dépasse cette exigence ; non qualifié si la borne haute reste dessous ; inconclusif sinon.">i</span></span>
+                                <label><span class="flex items-center gap-1"><span>Rendement exigé</span><span id="tipVerdict" class="tip" tabindex="0" role="button" data-tip="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes." aria-label="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes.">i</span></span>
                                     <div class="mt-0.5 flex items-center gap-1"><input id="inpRequiredYield" type="number" value="90" min="0" max="100" step="0.5" class="w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px] font-mono"><span>%</span></div>
                                 </label>
                             </div>
@@ -856,7 +866,16 @@
                             <i data-lucide="shield-check" class="w-3 h-3"></i> Évaluer la robustesse
                         </button>
                         <p id="txtMonteCarloResult" data-empty="true" class="text-[9px] leading-relaxed text-amber-950 bg-white/80 border border-amber-200 rounded px-1.5 py-1" style="white-space: pre-line;">—</p>
-                        <button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button>
+                            <label class="inline-flex items-center gap-1 text-[9px] text-amber-950">
+                                <span>Décimales :</span>
+                                <select id="selExportDecimalMc" class="bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]">
+                                    <option value=",">Virgule (,)</option>
+                                    <option value=".">Point (.)</option>
+                                </select>
+                            </label>
+                        </div>
                         <textarea id="txtMonteCarloExcel" class="hidden w-full rounded border border-amber-300 p-1 font-mono" rows="2" readonly aria-label="Ligne Excel à copier manuellement"></textarea>
                     </div>
 
@@ -1006,8 +1025,8 @@
                         </button>
                         <span id="tipChartHelp" class="tip" tabindex="0" role="button" data-tip="Ctrl + molette : zoom centré · glisser : zoom par zone · Maj + glisser : déplacer · clic puis ← → : avancer pas à pas (Maj : ×10) · « Vue initiale » : revenir au cadrage de départ · clic droit (appui long sur mobile) : exporter les courbes en CSV." aria-label="Ctrl + molette : zoom centré · glisser : zoom par zone · Maj + glisser : déplacer · clic puis ← → : avancer pas à pas (Maj : ×10) · « Vue initiale » : revenir au cadrage de départ · clic droit (appui long sur mobile) : exporter les courbes en CSV.">i</span>
                         <div class="iut-chart-control">
-                            <label><input id="chkYReference" type="checkbox"> Ligne repère Y (%)</label>
-                            <input id="inpYReference" class="iut-numeric" type="number" min="0" max="100" step="any" value="90" disabled aria-label="Niveau de la ligne repère en pourcentage">
+                            <label><input id="chkYReference" type="checkbox"> Repère horizontal (%)</label>
+                            <input id="inpYReference" class="iut-numeric" type="text" inputmode="decimal" autocomplete="off" value="90" disabled aria-label="Niveau de la ligne repère en pourcentage">
                         </div>
                     </div>
                 </div>
@@ -1020,19 +1039,19 @@
 
                 <!-- Tableau de bord des mesures instantanées au survol -->
                 <div id="mainReadout" class="mt-3 pt-2 border-t border-slate-100 text-center text-xs bg-slate-50 p-2 rounded-lg">
-                    <div id="lblActiveStackReadout" class="iut-cursor-caption font-semibold text-slate-600">Valeurs de l’empilement actif</div>
+                    <div id="lblActiveStackReadout" class="iut-cursor-caption font-semibold text-slate-600">Valeurs calculées pour l’empilement courant</div>
                     <div>
                         <div class="text-[10px] text-slate-500 font-semibold" id="lblCursorX">$\lambda$ sélectionné</div>
                         <div class="iut-cursor-value">
                             <span class="font-extrabold text-slate-800" id="valCursorX">550.0 nm</span>
                             <div class="iut-chart-control">
-                                <input id="inpCursorX" class="iut-numeric" type="number" step="any" aria-label="Longueur d’onde cible en nm">
-                                <button id="btnCursorDesign" type="button" title="Placer le curseur à la longueur d’onde de conception">λ₀</button>
+                                <input id="inpCursorX" class="iut-numeric" type="text" inputmode="decimal" autocomplete="off" aria-label="Longueur d’onde cible en nm">
+                                <button id="btnCursorDesign" type="button" title="Placer le curseur à la longueur d’onde de référence">λ₀</button>
                             </div>
                         </div>
                     </div>
                     <div>
-                        <div class="text-[10px] text-indigo-600 font-semibold" id="lblCursorR">Réflexion R (Moy)</div>
+                        <div class="text-[10px] text-indigo-600 font-semibold" id="lblCursorR">Réflectance R (Moy)</div>
                         <div class="font-extrabold text-indigo-700" id="valCursorR">-- %</div>
                     </div>
                     <div>
@@ -2157,6 +2176,7 @@
         // Accueil étudiant, puis outils adaptés à l'exercice choisi.
         uiMode: 'etudiant',
         exercise: null,
+        exportDecimalSep: defaultExportDecimalSep(),
 
         // Fenêtres spectrales du mérite antireflet (plusieurs possibles).
         arWindows: [{ lmin: 400, lmax: 750 }],
@@ -2920,10 +2940,33 @@
        réellement tracée. L'étudiant récupère exactement ce qu'il voit,
        sans avoir à reconstruire les données.
        ================================================================== */
+    function defaultExportDecimalSep() {
+        try {
+            const saved = localStorage.getItem('iut2027_export_decimal');
+            if (saved === ',' || saved === '.') return saved;
+        } catch (_e) { /* stockage indisponible */ }
+        try {
+            const ch = new Intl.NumberFormat().format(1.1).charAt(1);
+            if (ch === ',' || ch === '.') return ch;
+        } catch (_e) { /* Intl indisponible */ }
+        return currentLang === 'fr' ? ',' : '.';
+    }
+
+    function setExportDecimalSep(sep) {
+        const next = sep === '.' ? '.' : ',';
+        appState.exportDecimalSep = next;
+        try { localStorage.setItem('iut2027_export_decimal', next); } catch (_e) { /* stockage indisponible */ }
+        ['selExportDecimalCsv', 'selExportDecimalMc'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = next;
+        });
+    }
+
     function csvNum(v, decimals = null) {
         if (v === undefined || v === null || !Number.isFinite(Number(v))) return '';
         const s = decimals === null ? String(Number(v)) : Number(v).toFixed(decimals);
-        return currentLang === 'fr' ? s.replace('.', ',') : s;
+        const sep = appState?.exportDecimalSep || (currentLang === 'fr' ? ',' : '.');
+        return sep === ',' ? s.replace('.', ',') : s;
     }
 
     function chartToCsv(chart, title) {
@@ -3443,11 +3486,11 @@
     /* Règle de décision du référentiel (§9.2), isolée pour être testée :
          - QUALIFIÉ     si la borne basse de l'IC95 % de Wilson DÉPASSE l'exigence ;
          - NON QUALIFIÉ si la borne haute reste SOUS l'exigence ;
-         - INCONCLUSIF  dans la zone de recouvrement — y compris lorsque p̂ est
+         - À CONFIRMER dans la zone de recouvrement — y compris lorsque p̂ est
            sous l'exigence mais que la borne haute l'atteint encore, et pour
            1000/1000 face à une exigence de 100 % (la borne basse vaut 99,6 %).
        Les comparaisons sont strictes, avec une tolérance de 1e-9 (en points de
-       pourcentage) contre les erreurs d'arrondi : une égalité reste inconclusive. */
+       pourcentage) contre les erreurs d'arrondi : une égalité reste à confirmer. */
     function qualificationVerdict(accepted, numRuns, requiredYieldPct) {
         const [bas, haut] = wilsonInterval(accepted, numRuns);
         const exigence = Number(requiredYieldPct);
@@ -3653,7 +3696,7 @@
         if (prescriptionNote) {
             prescriptionNote.classList.toggle('hidden', !samePrescription);
             prescriptionNote.textContent = samePrescription ? (fr
-                ? 'Les captures A et B ont la même prescription. Importez l’autre projet, qualifiez-le et capturez le résultat dans sa case.'
+                ? 'Les deux captures correspondent au même empilement. Importez l’autre projet et relancez le calcul Monte-Carlo.'
                 : 'A and B have the same prescription. Import the other project, qualify it and capture the result in its slot.') : '';
         }
         const filled = records.filter(Boolean);
@@ -3666,9 +3709,6 @@
             renderReviewProfiles(records);
             return;
         }
-        const statusLabel = key => fr
-            ? ({ qualified: 'QUALIFIÉ', inconclusive: 'INCONCLUSIF', rejected: 'NON QUALIFIÉ' })[key]
-            : ({ qualified: 'QUALIFIED', inconclusive: 'INCONCLUSIVE', rejected: 'NOT QUALIFIED' })[key];
         const cell = (record, formatter, extraClass = '') => record
             ? `<td class="px-1 py-1 text-right ${extraClass}" title="${escapeReviewText(assumptionTextFor(record))}">${formatter(record)}</td>`
             : `<td class="px-1 py-1 text-right text-slate-300">—</td>`;
@@ -3680,7 +3720,7 @@
             <td colspan="2" class="px-1 py-1 text-right ${extraClass}">${content}</td></tr>`;
         const decisionCell = record => {
             const statusClass = record.decisionKey === 'qualified' ? 'text-emerald-700' : record.decisionKey === 'inconclusive' ? 'text-amber-700' : 'text-red-700';
-            return `<span class="font-bold ${statusClass}">${statusLabel(record.decisionKey)}</span>`;
+            return `<span class="font-bold ${statusClass}">${qualificationDecisionLabel(record.decisionKey)}</span>`;
         };
         const status = reviewPairingStatus(records[0], records[1]);
         const comparable = status === 'paired' || status === 'unpaired';
@@ -4097,7 +4137,7 @@
             ? `✅ Qualifié : ${y} % des ${q.numRuns} composants simulés sont conformes (exigé : ${req} %).`
             : `✅ Qualified: ${y}% of the ${q.numRuns} simulated components comply (required: ${req}%).`;
         if (q.decisionKey === 'inconclusive') return fr
-            ? `⚖ Inconclusif : ${y} % conformes, trop près des ${req} % exigés pour trancher. Augmentez N ou améliorez la marge de conception.`
+            ? `⚖ À confirmer. Le seuil de ${req} % est compris dans l’intervalle de confiance. Le rendement reste trop incertain pour trancher.`
             : `⚖ Inconclusive: ${y}% compliant, too close to the required ${req}% to decide. Increase N or improve the design margin.`;
         const why = nominalOk === false
             ? (fr ? 'Le composant nominal ne respecte déjà pas le critère : améliorez d’abord la conception (étape 4), ou assouplissez le seuil.'
@@ -4115,13 +4155,20 @@
             + `<span class="block mt-1">${escapeReviewText(monteCarloResultText(q))}</span></details>`;
     }
 
+    function qualificationDecisionLabel(key) {
+        return currentLang === 'fr'
+            ? ({ qualified: 'QUALIFIÉ', inconclusive: 'À CONFIRMER', rejected: 'NON QUALIFIÉ' })[key]
+            : ({ qualified: 'QUALIFIED', inconclusive: 'INCONCLUSIVE', rejected: 'NOT QUALIFIED' })[key];
+    }
+
     /* Compte rendu de qualification, rédigé dans la langue COURANTE à partir des
        valeurs mémorisées : le changement de langue le retraduit sans le perdre. */
     function monteCarloResultText(q) {
         const fr = currentLang === 'fr';
-        const decisionLabel = fr
-            ? ({ qualified: 'QUALIFIÉ', inconclusive: 'INCONCLUSIF', rejected: 'NON QUALIFIÉ' })[q.decisionKey]
-            : ({ qualified: 'QUALIFIED', inconclusive: 'INCONCLUSIVE', rejected: 'NOT QUALIFIED' })[q.decisionKey];
+        const decisionLabel = qualificationDecisionLabel(q.decisionKey);
+        const intervalNote = fr && q.decisionKey === 'inconclusive'
+            ? ' Le seuil est compris dans l’intervalle de confiance. Le rendement reste trop incertain pour trancher.'
+            : '';
         const meritLabel = q.objective === 'ar'
             ? (fr ? 'R moyen' : 'Mean R')
             : q.objective === 'custom' ? (fr ? 'RMSE cible' : 'Target RMSE') : 'Qr';
@@ -4141,7 +4188,7 @@
         const adverse = adverseStatisticText(q);
         const lo = formatStat(q.yieldLowPct, 1), hi = formatStat(q.yieldHighPct, 1);
         return fr
-            ? `Décision : ${decisionLabel} — IC95 % de Wilson [${lo} ; ${hi}] % pour une exigence de ${formatStat(q.requiredYieldPct, 1)} %. ${q.accepted}/${q.numRuns} conformes, rendement = ${formatStat(q.yieldPct, 1)} %.\nFabricabilité : ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)} %) — dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptique (réalisations fabricables) : ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)} ; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)} ; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)} ; défavorable : ${adverse}.${conditionalNote}\nHypothèses : ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, graine ${q.seed}, ${q.perturbedCount} couche(s) perturbée(s)${incNote} — critère ${criteria}.`
+            ? `Décision : ${decisionLabel} — IC95 % de Wilson [${lo} ; ${hi}] % pour une exigence de ${formatStat(q.requiredYieldPct, 1)} %. ${q.accepted}/${q.numRuns} conformes, rendement = ${formatStat(q.yieldPct, 1)} %.${intervalNote}\nFabricabilité : ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)} %) — dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptique (réalisations fabricables) : ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)} ; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)} ; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)} ; défavorable : ${adverse}.${conditionalNote}\nHypothèses : ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, graine ${q.seed}, ${q.perturbedCount} couche(s) perturbée(s)${incNote} — critère ${criteria}.`
             : `Decision: ${decisionLabel} — 95% Wilson CI [${lo}, ${hi}]% for a ${formatStat(q.requiredYieldPct, 1)}% requirement. ${q.accepted}/${q.numRuns} compliant, yield = ${formatStat(q.yieldPct, 1)}%.\nManufacturability: ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)}%) — dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptics (feasible realizations): ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)}; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)}; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)}; adverse: ${adverse}.${conditionalNote}\nAssumptions: ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, seed ${q.seed}, ${q.perturbedCount} perturbed layer(s)${incNote} — criterion ${criteria}.`;
     }
 
@@ -4830,7 +4877,7 @@
         if (!freed.length) { el.textContent = ''; return; }
         const list = compactLayerList(freed).replace(/,/g, ', ');
         el.textContent = currentLang === 'fr'
-            ? `⚠ Prescription Fresnel : couche(s) ${list} libérée(s) hors du périmètre imposé 16–18. BFGS les modifiera et la prescription optimisée ne suivra plus le protocole de pré-fabrication.`
+            ? `⚠ Couches libres hors des couches 16 à 18 : ${list}. BFGS modifiera aussi ces épaisseurs.`
             : `⚠ Fresnel prescription: layer(s) ${list} freed outside the mandated 16–18 scope. BFGS will change them and the optimized prescription will no longer follow the pre-fabrication protocol.`;
     }
 
@@ -5459,7 +5506,7 @@
         return Object.keys(MATERIALS_DB).filter(id => id !== 'Air' && id !== 'BK7').map(id => {
             const mat = MATERIALS_DB[id];
             const name = mat.type === 'custom_table' ? mat.name : id === 'AR_Theorique'
-                ? (currentLang === 'fr' ? 'AR idéal' : 'Ideal AR') : (MAT_SHORT[id] || id);
+                ? (currentLang === 'fr' ? 'Antireflet idéal' : 'Ideal AR') : (MAT_SHORT[id] || id);
             return `<option value="${id}" ${id === current ? 'selected' : ''}>${escapeReviewText(name)}</option>`;
         }).join('');
     }
@@ -5564,7 +5611,7 @@
         const fr = currentLang === 'fr';
         const opt = (id, disabled) =>
             `<option value="${id}" ${current === id ? 'selected' : ''} ${disabled && current !== id ? 'disabled' : ''}>`
-            + `${id === 'AR_Theorique' ? (fr ? 'AR idéal (n ≈ 1,225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' — substrat' : ' — substrate') : ''}</option>`;
+            + `${id === 'AR_Theorique' ? (fr ? 'Antireflet idéal (n ≈ 1,225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' — substrat' : ' — substrate') : ''}</option>`;
         const customList = (appState.customMaterials || []).map(m =>
             `<option value="${m.id}" ${current === m.id ? 'selected' : ''}>★ ${escapeReviewText(m.name || m.id)}${m.sym ? ' (' + m.sym + ')' : ''}</option>`
         ).join('');
@@ -5710,22 +5757,22 @@
         const fr = currentLang === 'fr';
         const messages = {
             unlock: fr
-                ? `Prescription Fresnel : la couche ${layerNumber} fait partie des couches 1–15 figées par le protocole (seules 16–18 sont variables pour BFGS). La libérer fera sortir l'optimisation du périmètre imposé.\n\nLibérer quand même la couche ${layerNumber} ?`
+                ? `Formule du filtre Fresnel : la couche ${layerNumber} fait partie des couches 1–15 figées par le protocole (seules 16–18 sont variables pour BFGS). La libérer fera sortir l'optimisation du périmètre imposé.\n\nLibérer quand même la couche ${layerNumber} ?`
                 : `Fresnel prescription: layer ${layerNumber} is one of layers 1–15 fixed by the protocol (only 16–18 are BFGS variables). Freeing it takes the optimization outside the mandated scope.\n\nFree layer ${layerNumber} anyway?`,
             material: fr
-                ? `Prescription Fresnel : changer le matériau de la couche ${layerNumber} modifie l'architecture imposée (18 couches H/L, invariantes). Continuer ?`
+                ? `Formule du filtre Fresnel : changer le matériau de la couche ${layerNumber} modifie l'architecture imposée (18 couches H/L, invariantes). Continuer ?`
                 : `Fresnel prescription: changing the material of layer ${layerNumber} alters the mandated architecture (18 invariant H/L layers). Continue?`,
             delete: fr
-                ? `Prescription Fresnel : supprimer la couche ${layerNumber} casse l'invariant des 18 couches. Continuer ?`
+                ? `Formule du filtre Fresnel : supprimer la couche ${layerNumber} casse l'invariant des 18 couches. Continuer ?`
                 : `Fresnel prescription: deleting layer ${layerNumber} breaks the 18-layer invariant. Continue?`,
             add: fr
-                ? `Prescription Fresnel : ajouter une couche (n° ${layerNumber}) casse l'invariant des 18 couches. Continuer ?`
+                ? `Formule du filtre Fresnel : ajouter une couche (n° ${layerNumber}) casse l'invariant des 18 couches. Continuer ?`
                 : `Fresnel prescription: adding a layer (no. ${layerNumber}) breaks the 18-layer invariant. Continue?`,
             scale: fr
-                ? `Prescription Fresnel : multiplier les épaisseurs modifie aussi les couches 1–15 figées par le protocole. C'est le bon geste pour simuler une erreur de dépôt (exercice X), pas pour optimiser. Continuer ?`
+                ? `Formule du filtre Fresnel : multiplier les épaisseurs modifie aussi les couches 1–15 figées par le protocole. C'est le bon geste pour simuler une erreur de dépôt (exercice X), pas pour optimiser. Continuer ?`
                 : `Fresnel prescription: multiplying thicknesses also changes layers 1–15, fixed by the protocol. This is the right move to simulate a deposition error (exercise X), not to optimize. Continue?`,
             clean: fr
-                ? `Prescription Fresnel : avec ce seuil, le nettoyage supprimerait ou fusionnerait des couches et casserait l'invariant des 18 couches. Continuer ?`
+                ? `Formule du filtre Fresnel : avec ce seuil, le nettoyage supprimerait ou fusionnerait des couches et casserait l'invariant des 18 couches. Continuer ?`
                 : `Fresnel prescription: with this threshold, cleanup would remove or merge layers and break the 18-layer invariant. Continue?`
         };
         return confirm(messages[kind]);
@@ -5899,7 +5946,7 @@
             document.getElementById('valCursorR').textContent = `${items.map(it => formatPctCursor(it.R)).join(' / ')} %`;
             document.getElementById('valCursorT').textContent = `${items.map(it => formatPctCursor(it.T)).join(' / ')} %`;
             document.getElementById('valCursorA').textContent = `${items.map(it => formatPctCursor(it.A)).join(' / ')} %`;
-            set('lblCursorR', `Réflexion R (${tagStr})`, `Reflectance R (${tagStr})`);
+            set('lblCursorR', `Réflectance R (${tagStr})`, `Reflectance R (${tagStr})`);
             set('lblCursorT', `Transmission T (${tagStr})`, `Transmittance T (${tagStr})`);
             set('lblCursorA', `Absorption A (${tagStr})`, `Absorption A (${tagStr})`);
             return;
@@ -5912,7 +5959,7 @@
         document.getElementById('valCursorR').textContent = `${formatPctCursor(R[index])} %`;
         document.getElementById('valCursorT').textContent = `${formatPctCursor(T[index])} %`;
         document.getElementById('valCursorA').textContent = `${formatPctCursor(A)} %`;
-        set('lblCursorR', `Réflexion R (${tag})`, `Reflectance R (${tag})`);
+        set('lblCursorR', `Réflectance R (${tag})`, `Reflectance R (${tag})`);
         set('lblCursorT', `Transmission T (${tag})`, `Transmittance T (${tag})`);
         set('lblCursorA', `Absorption A (${tag})`, `Absorption A (${tag})`);
     }
@@ -5928,7 +5975,7 @@
                 id: 'iutYReference',
                 afterDatasetsDraw({ ctx, chartArea, scales }) {
                     if (!guideToggle?.checked || !chartArea) return;
-                    const level = guideValue.valueAsNumber;
+                    const level = parseDecimalInput(guideValue.value);
                     if (!Number.isFinite(level) || level < 0 || level > 100) return;
                     const y = scales.y.getPixelForValue(level);
                     if (y < chartArea.top || y > chartArea.bottom) return;
@@ -6235,11 +6282,11 @@
             if (index >= 0) updateCursorReadout(index);
             if (cursorIndex >= 0 && grid) cursorInput.value = String(grid[cursorIndex]);
         };
-        cursorInput.addEventListener('change', () => selectAt(cursorInput.valueAsNumber));
+        cursorInput.addEventListener('change', () => selectAt(parseDecimalInput(cursorInput.value)));
         cursorInput.addEventListener('keydown', e => {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                selectAt(cursorInput.valueAsNumber);
+                selectAt(parseDecimalInput(cursorInput.value));
             }
         });
         document.getElementById('btnCursorDesign').addEventListener('click', () => {
@@ -7103,7 +7150,7 @@
             const fr = currentLang === 'fr';
             if (materialUsedInDesign(mat.id)) {
                 alert(fr
-                    ? 'Ce matériau est utilisé dans le design courant. Changez d’abord les couches ou milieux concernés pour pouvoir le supprimer.'
+                    ? 'Ce matériau est utilisé dans l’empilement courant. Changez d’abord les couches ou milieux concernés pour pouvoir le supprimer.'
                     : 'This material is used by the current design. Change the affected layers or media before deleting it.');
                 return;
             }
@@ -8181,6 +8228,10 @@
             });
         });
         document.getElementById('btnCopyMonteCarloExcel').addEventListener('click', copyMonteCarloExcel);
+        setExportDecimalSep(appState.exportDecimalSep);
+        ['selExportDecimalCsv', 'selExportDecimalMc'].forEach(id => {
+            document.getElementById(id)?.addEventListener('change', e => setExportDecimalSep(e.target.value));
+        });
 
         ['selMonteCarloSigma', 'selMonteCarloRuns', 'selMinimumThickness', 'inpAcceptQr', 'inpAcceptTpass'].forEach(id => {
             document.getElementById(id)?.addEventListener('change', () => {
@@ -9080,7 +9131,7 @@
                 return { done: !!q && !qFailed, warn: qFailed, act: 'robust',
                   title: qFailed ? (fr ? 'Non qualifié' : 'Not qualified') : (fr ? 'Robustesse' : 'Robustness'),
                   text: qFailed
-                    ? (fr ? 'La qualification Monte-Carlo a échoué : améliorez le design ou vérifiez la tolérance Δd.'
+                    ? (fr ? 'La qualification Monte-Carlo a échoué. Modifiez l’empilement ou vérifiez la tolérance Δd.'
                           : 'The Monte-Carlo qualification failed: improve the design or check tolerance Δd.')
                     : (fr ? 'Monte-Carlo : le composant résiste-t-il aux erreurs de dépôt ?' : 'Monte-Carlo: does the design survive deposition errors?'),
                   btn: fr ? 'Évaluer' : 'Evaluate', needs: [1, 2] };
@@ -11766,7 +11817,7 @@
         ["3. Miroir de Bragg 13 couches", "3. 13-layer Bragg mirror"],
         ["4. Antireflet bicouche H/L", "4. H/L two-layer antireflection"],
         ["5. Départ Needle : YF3, 150 nm", "5. Needle starting point: YF3, 150 nm"],
-        ["Mémoriser Courbe", "Save curve"],
+        ["Mémoriser la courbe", "Save curve"],
         ["Effacer Mém.", "Clear saved"],
         ["CSV spectre", "Spectrum CSV"],
         ["CSV courbes", "Chart CSV"],
@@ -11803,10 +11854,10 @@
         ["Pas", "Step"],
         ["Pas $\\Delta\\lambda$", "Step $\\Delta\\lambda$"],
         ["Pas $\\Delta\\theta$", "Step $\\Delta\\theta$"],
-        ["Angle d'incidence d'analyse :", "Analysis incidence angle:"],
+        ["Angle d’incidence du calcul :", "Analysis incidence angle:"],
         ["Longueur d'onde d'analyse", "Analysis wavelength"],
         ["Longueur d'onde d'analyse $\\lambda$ :", "Analysis wavelength $\\lambda$:"],
-        ["Moyenne (Non Pola)", "Average (unpolarized)"],
+        ["Moyenne S/P", "Average (unpolarized)"],
         ["Pola S (TE)", "S polarization (TE)"],
         ["Pola P (TM)", "P polarization (TM)"],
         ["4. Analyses Pédagogiques & Optimisation", "4. Educational analysis & optimization"],
@@ -11854,7 +11905,7 @@
         ["Toutes les couches déposées sont perturbées. Le verrouillage ne concerne que BFGS.", "Every deposited layer is perturbed. Locking applies to BFGS only."],
         ["Grandeurs :", "Quantities:"],
         ["Vue initiale", "Reset view"],
-        ["Réflexion R (Moy)", "Reflectance R (avg)"],
+        ["Réflectance R (Moy)", "Reflectance R (avg)"],
         ["Transmission T (Moy)", "Transmittance T (avg)"],
         ["Absorption A (Moy)", "Absorption A (avg)"],
         ["Base Matériaux & Dispersion", "Materials database & dispersion"],
@@ -11944,7 +11995,7 @@
          "A positive value indicates a favorable insertion. Scan every 5 nm inside the layers with a 0.1 nm needle; interfaces are not evaluated."],
         ["Un tirage est conforme s'il reste dans ces tolérances. Le rendement est la fraction des tirages conformes : sans tolérances écrites, il n'est pas défini.",
          "A draw is compliant if it stays within these tolerances. The yield is the fraction of compliant draws: without written tolerances, it is undefined."],
-        ["Verdict : qualifié si la borne basse de l'IC95 % de Wilson dépasse cette exigence ; non qualifié si la borne haute reste dessous ; inconclusif sinon.",
+        ["Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes.",
          "Verdict: qualified if the lower bound of the 95% Wilson CI exceeds this requirement; not qualified if the upper bound stays below it; inconclusive otherwise."],
         ["Tout ce qui n'est couvert par aucun segment est « indifférent » et n'entre pas dans le score. La note est une RMSE pondérée par les poids des segments.",
          "Anything not covered by a segment is a don't-care region and does not enter the score. The score is an RMSE weighted by the segment weights."],
@@ -12282,13 +12333,13 @@
         setText('lblOptimizeScope', 'Couches à optimiser', 'Layers to optimize');
         setText('lblOptimizeLayerList', 'Numéros (ex. 1,3,5-7)', 'Numbers (e.g. 1,3,5-7)');
         setText('lblResetChartView', 'Vue initiale', 'Reset view');
-        setText('lblActiveStackReadout', 'Valeurs de l’empilement actif', 'Active stack values');
+        setText('lblActiveStackReadout', 'Valeurs calculées pour l’empilement courant', 'Active stack values');
         setTitle('btnResetChartView',
             'Rétablir les échelles initiales du graphique',
             'Restore the chart’s initial scales');
         setText('btnLoadFresnel18', 'Charger la référence Fresnel', 'Load the Fresnel reference');
         setTitle('btnLoadFresnel18',
-            'Charger la prescription de fabrication Fresnel : 18 couches, les 15 premières figées pour BFGS, les 3 dernières libres.',
+            'Charger la formule du filtre Fresnel : 18 couches, les 15 premières figées pour BFGS, les 3 dernières libres.',
             'Load the Fresnel manufacturing prescription: 18 layers, the first 15 locked for BFGS, the last 3 free.');
         setText('btnLoadReviewA',
             'Charger la référence Fresnel · 18 couches',

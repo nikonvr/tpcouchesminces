@@ -1,5 +1,7 @@
 #btnLangFR, #btnLangEN, #btnModeLibre, #btnModeEtudiant, #wrapExercise,
-#wrapPreset, #btnFreeDesign, #stepNeedle, #divNeedleAdvice {
+#wrapPreset, #btnFreeDesign,
+[data-iut-etape]:not([data-iut-etape="synthese"]) #stepNeedle,
+[data-iut-etape]:not([data-iut-etape="synthese"]) #divNeedleAdvice {
     display: none !important;
 }
 
@@ -7,6 +9,8 @@
 #exerciseBanner > div > p:not(#bannerBacksideNote):not(#bannerStateAlert),
 #exerciseBanner:not(:has(p[id^="banner"]:not(.hidden))),
 [data-iut-etape]:not([data-iut-etape="fresnel"]) #fresnelShortcut,
+[data-iut-etape="bicouche"] [data-panel="optimizer"],
+[data-iut-etape="bicouche"] [data-panel="mc"],
 [data-iut-etape="fresnel"] [data-panel="review"],
 [data-iut-etape="fresnel"] [data-panel="mc"],
 [data-iut-etape="qualification"] [data-panel="optimizer"] {
