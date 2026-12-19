@@ -452,8 +452,8 @@
     <table>
         <tr><th>Symbole</th><th>Nom</th><th>Unité</th><th>Définition &amp; Signification physique</th></tr>
         <tr><td>$r, t$</td><td>Coefficients de Fresnel complexes</td><td>sans dim. (complexes)</td><td>Amplitudes : $r = \frac{\eta_0 B - C}{\eta_0 B + C}$ (réflexion) et $t = \frac{2\eta_0}{\eta_0 B + C}$ (transmission).</td></tr>
-        <tr><td>$R$</td><td>Réflectance énergétique</td><td>sans dim. ($[0, 1]$)</td><td>Fraction de puissance réfléchie : $R = |r|^2$.</td></tr>
-        <tr><td>$T$</td><td>Transmittance énergétique</td><td>sans dim. ($[0, 1]$)</td><td>Fraction de puissance transmise : $T = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} |t|^2$.</td></tr>
+        <tr><td>$R$</td><td>Facteur de réflexion</td><td>sans dim. ($[0, 1]$)</td><td>Fraction de puissance réfléchie : $R = |r|^2$.</td></tr>
+        <tr><td>$T$</td><td>Facteur de transmission</td><td>sans dim. ($[0, 1]$)</td><td>Fraction de puissance transmise : $T = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} |t|^2$.</td></tr>
         <tr><td>$A$</td><td>Absorbance énergétique</td><td>sans dim. ($[0, 1]$)</td><td>Fraction de puissance absorbée dans les couches : $A = 1 - R - T$.</td></tr>
         <tr><td>$\vec{S}, S_z$</td><td>Vecteur de Poynting &amp; Flux normal</td><td>$\text{W}\cdot\text{m}^{-2}$</td><td>Densité de puissance traversant l'interface : $S_z = \frac{1}{2}\mathrm{Re}(\eta) |E_\parallel|^2$.</td></tr>
         <tr><td>$R_{total}, T_{total}$</td><td>Coefficients avec face arrière</td><td>sans dim.</td><td>Coefficients photométriques incohérents tenant compte de la seconde face du verre.</td></tr>
@@ -814,7 +814,7 @@
 
     <!-- Takeaway Section 3 -->
     <div class="takeaway-box">
-        <span class="box-title">⚡ L'Essentiel de la Section 3 en 4 points clés</span>
+        <span class="box-title">Synthèse de la Section 3 en 4 points</span>
         <ul>
             <li><strong>Convention harmonique :</strong> Dépendance temporelle en $e^{+i\omega t} \implies$ Indice complexe $\hat{n} = n - i\kappa$ avec $\mathrm{Im}(\hat{n}) \le 0$.</li>
             <li><strong>Continuité aux interfaces :</strong> Les composantes tangentielles $E_\parallel$ et $H_\parallel$ sont strictement continues à chaque frontière.</li>
@@ -881,9 +881,9 @@
             <h4>Le cas critique : La Réflexion Totale Interne (TIR)</h4>
             <p>Contrairement à une croyance répandue, les métaux ne posent pas de problème avec la convention de Macleod : $\hat{n}_{Ag} = 0.12 - 3.45i$ donne, sous $45^\circ$ d'incidence depuis l'air ($S_0^2 = 0.5$), $z = \hat{n}^2 - S_0^2 \approx -12.4 - 0.8i$ (demi-plan inférieur). <code>np.sqrt(z)</code> renvoie $0.12 - 3.52i$, ce qui satisfait bien $\text{Im} \le 0$.</p>
             
-            <p>Le véritable problème survient lors d'une <strong>Réflexion Totale Interne</strong> dans un diélectrique (ex: lumière passant du verre $n=1.5$ à l'air $n=1.0$ à $45^\circ$). On a alors $S_0 = 1.06$ et $z = n^2 - S_0^2 = -0.125$ (pur réel négatif). Dans ce cas précis, <code>np.sqrt(-0.125 + 0j)</code> renvoie <code>+0.353j</code>. <strong>La partie imaginaire est positive !</strong> L'onde simulée va croître exponentiellement au lieu de s'évanouir.</p>
+            <p>La difficulté survient lors d'une <strong>Réflexion Totale Interne</strong> dans un diélectrique (ex: lumière passant du verre $n=1.5$ à l'air $n=1.0$ à $45^\circ$). On a alors $S_0 = 1.06$ et $z = n^2 - S_0^2 = -0.125$ (pur réel négatif). Dans ce cas précis, <code>np.sqrt(-0.125 + 0j)</code> renvoie <code>+0.353j</code>. <strong>La partie imaginaire est positive !</strong> L'onde simulée va croître exponentiellement au lieu de s'évanouir.</p>
 
-            <p>Il est donc crucial de forcer manuellement le bon signe dans le code pour les ondes évanescentes (voir Section 13) :</p>
+            <p>Il faut donc forcer manuellement le bon signe dans le code pour les ondes évanescentes (voir Section 13) :</p>
             <pre style="margin: 10px 0; padding: 10px;"><code>if n_cos_th.imag > 0: 
     n_cos_th = -n_cos_th  # Force l'atténuation physique</code></pre>
         </div>
@@ -918,7 +918,7 @@
         $$Y = \frac{C}{B} = \frac{m_{21} + \eta_{sub} m_{22}}{m_{11} + \eta_{sub} m_{12}}, \qquad r = \frac{\eta_0 - Y}{\eta_0 + Y} = \frac{\eta_0 B - C}{\eta_0 B + C}, \qquad t = \frac{2 \eta_0}{\eta_0 B + C}$$
     </div>
 
-    <p>On en déduit les grandeurs mesurables expérimentalement, à savoir la réflectance $R$ et la transmittance $T$ (avec conservation de l'énergie $R+T+A=1$, où $A$ est l'absorption) :</p>
+    <p>On en déduit les grandeurs mesurables expérimentalement, à savoir le facteur de réflexion $R$ et le facteur de transmission $T$ (avec conservation de l'énergie $R+T+A=1$, où $A$ est l'absorption) :</p>
     <div class="formula-box">
         $$R = |r|^2 \qquad \text{et} \qquad T = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} |t|^2$$
     </div>
@@ -927,7 +927,7 @@
     <details class="advanced-box">
         <summary>Pourquoi $T \neq |t|^2$ ? Le flux de Poynting en incidence oblique</summary>
         <div>
-            <p>Une erreur classique chez les étudiants est d'écrire $T = |t|^2$. Or, la transmittance est le ratio des <strong>puissances surfaciques</strong> (liées au flux du vecteur de Poynting $\vec{S}$), et non pas le simple ratio des carrés des champs électriques.</p>
+            <p>Une erreur classique chez les étudiants est d'écrire $T = |t|^2$. Or, le facteur de transmission est le rapport des <strong>puissances surfaciques</strong> (liées au flux du vecteur de Poynting $\vec{S}$), et non pas le simple ratio des carrés des champs électriques.</p>
             
             <p>La puissance transportée par une onde est $|\vec{S}| = \frac{1}{2} \mathrm{Re}(\hat{n}) |E|^2$. Mais la conservation de l'énergie à l'interface dépend de l'énergie qui <em>traverse effectivement</em> cette surface, c'est-à-dire la composante <strong>normale</strong> du flux : $S_z$.</p>
             
@@ -961,16 +961,16 @@
 
             <p>Remarquez le terme $\hat{n} \cos\theta$ : il correspond <em>exactement</em> à la définition de l'admittance optique $\eta_s$ en polarisation TE (s). L'admittance $\eta$ n'est donc pas qu'une commodité mathématique matricielle, elle intègre intrinsèquement l'indice matériel et la projection géométrique du faisceau (cette démonstration est également valide pour TM avec $\eta_p$).</p>
             
-            <p>La réflectance reste simple $R = |r|^2$ car l'onde incidente et réfléchie évoluent dans le même milieu (l'admittance s'annule dans le ratio). Mais l'onde transmise entre dans un nouveau substrat, d'où le facteur correctif de transmission faisant intervenir la partie réelle des admittances.</p>
+            <p>Le facteur de réflexion reste simple, $R = |r|^2$, car l'onde incidente et réfléchie évoluent dans le même milieu (l'admittance s'annule dans le ratio). Mais l'onde transmise entre dans un nouveau substrat, d'où le facteur correctif de transmission faisant intervenir la partie réelle des admittances.</p>
         </div>
     </details>
 
     <!-- Takeaway Section 6 -->
     <div class="takeaway-box">
-        <span class="box-title">⚡ L'Essentiel de la Section 6 en 3 formules indispensables</span>
+        <span class="box-title">Synthèse de la Section 6 en 3 formules</span>
         <ul>
             <li><strong>Vecteur caractéristique :</strong> $\begin{pmatrix} B \\ C \end{pmatrix} = M_{sys} \begin{pmatrix} 1 \\ \eta_{sub} \end{pmatrix} = M_m \cdot M_{m-1} \cdots M_1 \begin{pmatrix} 1 \\ \eta_{sub} \end{pmatrix}$</li>
-            <li><strong>Réflectance &amp; Transmittance :</strong> $R = |r|^2 = \left|\frac{\eta_0 B - C}{\eta_0 B + C}\right|^2 \qquad \text{et} \qquad T = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} |t|^2 = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} \left|\frac{2\eta_0}{\eta_0 B + C}\right|^2$</li>
+            <li><strong>Facteurs de réflexion et de transmission :</strong> $R = |r|^2 = \left|\frac{\eta_0 B - C}{\eta_0 B + C}\right|^2 \qquad \text{et} \qquad T = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} |t|^2 = \frac{\mathrm{Re}(\eta_{sub})}{\mathrm{Re}(\eta_0)} \left|\frac{2\eta_0}{\eta_0 B + C}\right|^2$</li>
             <li><strong>Bilan de conservation :</strong> $R + T + A = 1$ (où $A = 1 - R - T$ quantifie l'absorption thermique nette dans les couches).</li>
         </ul>
     </div>
@@ -996,18 +996,18 @@
         $$T_{total} = \frac{T_{front} \cdot T_{back}}{1 - R'_{front} \cdot R_{back}}$$
     </div>
     <p>Ces formules s'appliquent séparément en polarisations S et P, avant de calculer une moyenne non polarisée. Dans le simulateur, le substrat doit être transparent ($k=0$) ; les couches des deux faces peuvent absorber. Le traitement arrière, saisi en épaisseurs physiques, reste fixe pendant l'optimisation et l'étude des tolérances de la face avant. Une lame dont les franges sont résolues demande un calcul cohérent du composant entier.</p>
-    <p><em>À retenir : en optique linéaire passive, la transmittance de puissance est réciproque. Autrement dit, si elle est bien définie et bien normalisée, on a $T'_{front} = T_{front}$. Ce qui peut changer avec le sens d'illumination, ce sont surtout $R$ et $A$.</em></p>
+    <p><em>À retenir : en optique linéaire passive, le facteur de transmission en puissance est réciproque. Autrement dit, si elle est bien définie et bien normalisée, on a $T'_{front} = T_{front}$. Ce qui peut changer avec le sens d'illumination, ce sont surtout $R$ et $A$.</em></p>
     <p><em>Important : dans le cas d'un substrat fini, $T_{total}$ n'est pas la même chose que $T_{front}$. Il faut appliquer la formule complète ci-dessus ; sinon, on commet une erreur de physique.</em></p>
-    <p><em>Exemple rapide : un verre nu réfléchit environ 4% par face ($R_{front} = R'_{front} = R_{back} \approx 0.04$). La réflectance totale d'une vitre simple vaut alors environ $7.7\%$. La transmittance totale doit, elle aussi, être recalculée avec la formule de substrat fini.</em></p>
+    <p><em>Exemple rapide : un verre nu réfléchit environ 4% par face ($R_{front} = R'_{front} = R_{back} \approx 0.04$). Le facteur de réflexion total d'une vitre simple vaut alors environ $7.7\%$. Le facteur de transmission total doit, lui aussi, être recalculé avec la formule de substrat fini.</em></p>
     <div class="warning-box">
         <span class="box-title">Correction conceptuelle : puissance transmise et absorption</span>
-        La présence d'un milieu absorbant ne suffit pas à créer une différence entre $T$ et $T'$ si l'on compare bien la <strong>transmittance de puissance</strong>. La bonne subtilité est ailleurs : l'absorption modifie le bilan $R + T + A = 1$ et peut changer $R$ et $A$ selon le sens d'illumination, mais pas la transmission de puissance d'un système réciproque correctement définie.
+        La présence d'un milieu absorbant ne suffit pas à créer une différence entre $T$ et $T'$ si l'on compare bien le <strong>facteur de transmission en puissance</strong>. La bonne subtilité est ailleurs : l'absorption modifie le bilan $R + T + A = 1$ et peut changer $R$ et $A$ selon le sens d'illumination, mais pas la transmission de puissance d'un système réciproque correctement définie.
     </div>
 
     <!-- 8. E-FIELD (Advanced Section) -->
     <h2 id="efield">8. [Avancé] Profil d'intensité du champ électrique $|E(z)|^2$ <span class="badge-l3">Niveau 3</span></h2>
     
-    <p>Calculer le profil d'intensité à l'intérieur de l'empilement est fondamental, notamment pour évaluer les seuils de dommage laser (LIDT) ou optimiser l'absorption dans des cellules solaires.</p>
+    <p>Calculer le profil d'intensité à l'intérieur de l'empilement est utile, notamment pour évaluer les seuils de dommage laser (LIDT) ou optimiser l'absorption dans des cellules solaires.</p>
     
     <p><strong>Méthode :</strong> On connaît le champ transmis dans le substrat à $z=0$ (qui vaut l'amplitude transmise $t$). On peut remonter mathématiquement le long de l'axe $z$ (dans le sens de croissance des couches, de $z=0$ jusqu'au sommet $z=z_m$) couche après couche. Dans la couche $j$ ($z_{j-1} \le z \le z_j$), on part des champs à sa base, obtenus en appliquant successivement $M_1, \dots, M_{j-1}$ au vecteur de départ $t\,(1, \eta_{sub})^T$ :</p>
     <div class="formula-box">
@@ -1136,7 +1136,7 @@
             <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere;">BK7 / H L 2H L H L H L 2H L H L H L 2H L H L / Air</p>
             <p>L'empilement comporte exactement <strong>18 couches</strong>, numérotées du substrat BK7 vers l'air. En pré-fabrication, BFGS ne peut modifier que les couches <strong>16, 17 et 18</strong> ; les quinze premières définissent l'architecture qui sera déposée. La performance est évaluée sur la fenêtre utile, et non sur tout le spectre :</p>
             $$Q_r=\frac{2\,\overline T_{535-565}}{\overline T_{460-500}+\overline T_{620-680}},\qquad \overline T_{pass}=\overline T_{535-565}.$$
-            <p>Ces moyennes doivent d'abord être mesurées séparément sur T puis combinées par l'étudiant. L'optimisation n'autorise pas à changer le nombre de couches ni à « améliorer » le résultat en libérant les quinze premières. En revanche, la qualification perturbe les <strong>18 couches réellement déposées</strong> : une couche figée en conception n'est pas une couche sans erreur en fabrication.</p>
+            <p>Ces moyennes doivent d'abord être mesurées séparément sur T puis combinées par l'étudiant. L'optimisation n'autorise pas à changer le nombre de couches ni à « améliorer » le résultat en libérant les quinze premières. En revanche, la qualification perturbe les <strong>18 couches déposées</strong> : une couche figée en conception n'est pas une couche sans erreur en fabrication.</p>
         </div>
 
         <svg viewBox="0 0 980 150" role="img" aria-label="Chaîne de qualification d'un design optique" style="width:100%; height:auto; margin:12px 0;">
@@ -1221,21 +1221,21 @@
             
             <!-- AR MgF2 Curve (Rmin approx 1.3% -> y=155) -->
             <path d="M 60 105 Q 140 155 225 155 T 390 105" fill="none" stroke="#d97706" stroke-width="2.5" />
-            <text x="225" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#d97706" font-weight="bold">Verre + AR MgF₂ (R_min ≈ 1,3 %)</text>
+            <text x="225" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#d97706" font-weight="bold">Verre + AR MgF₂ (R_min ≈ 1.3 %)</text>
             <!-- Ideal AR Curve (R = 0% -> y=190) -->
             <path d="M 60 100 Q 140 190 225 190 T 390 100" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" />
             <text x="225" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#059669" font-weight="bold">AR idéal (R = 0 % à 550 nm)</text>
         </svg>
     </div>
     
-    <p>La réflexion s'annule complètement si l'indice de la couche vérifie $n_{couche} = \sqrt{n_{air} \cdot n_{verre}}$. À $\lambda_0$, une couche quart d'onde d'indice $n_1$ sur substrat $n_s$ donne la réflectance résiduelle exacte : $R(\lambda_0) = \left(\frac{n_0 n_s - n_1^2}{n_0 n_s + n_1^2}\right)^2$. Pour un verre standard ($n_s=1{,}5185$), l'indice idéal serait $n_1 = \sqrt{n_0 n_s} \approx 1{,}232$. Avec le Fluorure de Magnésium (MgF₂, $n_1=1{,}38$), on obtient $R_{min} \approx 1{,}3\%$, ce qui divise déjà par près de 3 la réflectance du verre nu (4 %).</p>
+    <p>La réflexion s'annule complètement si l'indice de la couche vérifie $n_{couche} = \sqrt{n_{air} \cdot n_{verre}}$. À $\lambda_0$, une couche quart d'onde d'indice $n_1$ sur substrat $n_s$ donne le facteur de réflexion résiduel exact : $R(\lambda_0) = \left(\frac{n_0 n_s - n_1^2}{n_0 n_s + n_1^2}\right)^2$. Pour un verre standard ($n_s=1.5185$), l'indice idéal serait $n_1 = \sqrt{n_0 n_s} \approx 1.232$. Avec le Fluorure de Magnésium (MgF₂, $n_1=1.38$), on obtient $R_{min} \approx 1.3\%$, ce qui divise déjà par près de 3 le facteur de réflexion du verre nu (4 %).</p>
 
 
     <h3>Cas 2 : Filtre de validation à 5 couches (avec métal absorbant)</h3>
     <p>Ce cas de test complexe permet de valider le code Python, car il inclut des angles obliques, de la polarisation et de l'absorption. Il sert surtout à vérifier deux choses :</p>
     <ul>
         <li>la conservation énergétique <strong>$R + T + A = 1$</strong>,</li>
-        <li>la réciprocité de la <strong>transmittance de puissance</strong> : <strong>$T = T'$</strong>, même dans un milieu absorbant, dès lors que la comparaison est faite avec la même normalisation physique.</li>
+        <li>la réciprocité de la <strong>facteur de transmission en puissance</strong> : <strong>$T = T'$</strong>, même dans un milieu absorbant, dès lors que la comparaison est faite avec la même normalisation physique.</li>
     </ul>
     <ul>
         <li><strong>Incidence :</strong> Air ($n=1.0$) | <strong>Substrat :</strong> Verre ($n=1.52$) à $\lambda$ = 550 nm.</li>
@@ -1261,7 +1261,7 @@
             <th colspan="3">Face avant seule (semi-infini)</th>
             <th colspan="2">Lame avec face arrière nue</th>
         </tr>
-        <tr><th>Réflectance $R$</th><th>Transmittance $T$</th><th>Absorption $A$</th><th>$R_{total}$</th><th>$T_{total}$</th></tr>
+        <tr><th>Facteur de réflexion $R$</th><th>Facteur de transmission $T$</th><th>Facteur d'absorption $A$</th><th>$R_{total}$</th><th>$T_{total}$</th></tr>
         <tr><td><strong>0° (Normale)</strong></td><td>0.357319</td><td>0.556823</td><td>0.085858</td><td>0.370750</td><td>0.542352</td></tr>
         <tr><td><strong>45° (Polarisation s / TE)</strong></td><td>0.586690</td><td>0.324859</td><td>0.088451</td><td>0.597575</td><td>0.312870</td></tr>
         <tr><td><strong>45° (Polarisation p / TM)</strong></td><td>0.482173</td><td>0.446639</td><td>0.071187</td><td>0.484049</td><td>0.444613</td></tr>
@@ -1290,7 +1290,7 @@ def compute_tmm(n_inc, n_exit, n_layers, d_layers, wl, theta0=0.0, pol='s'):
       pol           : Polarisation ('s' pour TE, 'p' pour TM).
       
     Retourne :
-      R (Réflectance), T (Transmittance), A (Absorption)
+      R (Facteur de réflexion), T (Facteur de transmission), A (Facteur d'absorption)
     """
     
     # =====================================================================
@@ -1368,7 +1368,7 @@ def compute_tmm(n_inc, n_exit, n_layers, d_layers, wl, theta0=0.0, pol='s'):
         ], dtype=complex)
         
         # Accumulation : M_sys = M_i * M_sys
-        # L'ordre de multiplication est crucial : on part du substrat (sortie) 
+        # L'ordre de multiplication est imposé : on part du substrat (sortie) 
         # vers le milieu incident (entrée), donc de droite à gauche.
         M_sys = np.dot(M_i, M_sys)
 
@@ -1387,11 +1387,11 @@ def compute_tmm(n_inc, n_exit, n_layers, d_layers, wl, theta0=0.0, pol='s'):
     # =====================================================================
     # Étape 6 : Bilan des puissances (Conservation de l'énergie)
     # =====================================================================
-    # La réflectance se mesure dans le même milieu, donc un simple module carré
+    # Le facteur de réflexion se mesure dans le même milieu, donc un simple module carré
     R = abs(r)**2
     
     # Correction du vecteur de Poynting (Flux d'énergie) :
-    # La transmittance nécessite de comparer la partie réelle des admittances
+    # Le facteur de transmission nécessite de comparer la partie réelle des admittances
     # des milieux extrêmes car l'onde change de milieu de propagation.
     T_factor = (eta_exit.real) / (eta_inc.real) if eta_inc.real > 1e-12 else 0.0
     T = T_factor * abs(t)**2
@@ -1404,7 +1404,7 @@ def compute_tmm(n_inc, n_exit, n_layers, d_layers, wl, theta0=0.0, pol='s'):
 # --- Exemple d'utilisation simple (Verre nu) ---
 # Pour un verre d'indice 1.5 dans l'air (1.0) à 550 nm en incidence normale :
 # R, T, A = compute_tmm(1.0, 1.5, [], [], 550) 
-# print(f"Réflectance du verre nu : {R*100:.2f}%") # Affichera ~4.00%
+# print(f"Facteur de réflexion du verre nu : {R*100:.2f}%") # Affichera ~4.00%
 </code></pre>
         </div>
     </details>

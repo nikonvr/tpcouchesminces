@@ -481,7 +481,9 @@
       .figure { margin: .7em 0; }
       .figure figcaption { margin-top: .34em; font-size: 1em; line-height: 1.34; }
       .capture-graphe img { max-height: 102mm; }
-      .capture-export img { max-height: 49mm; }
+      .capture-export {display:grid; grid-template-columns: 67mm 1fr; gap:5mm; align-items:center}
+      .capture-export img { max-height: 60mm; width:auto; }
+      .capture-export figcaption {text-align:left; margin:0;}
       .capture-qualification img { width: min(100%, 140mm); }
       .croquis img { max-height: 51mm; width: auto; max-width: 100%; }
       .croquis-aiguilles img { max-height: 92mm; width: auto; max-width: 100%; }
@@ -504,84 +506,95 @@
 
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
+    .layers-compare {margin:1em 0; padding: .8em; border:1px solid var(--rule); border-radius:.45em}
+    .layer-strip {display:flex; align-items:stretch; height:3em; margin:.4em 0}
+    .layer-strip span {display:flex; align-items:center; justify-content:center; font-weight:650; background:#262863; color:#fff; border-right:1px solid white; flex:1}
+    .layer-strip .l {background:#9cd8cb; color:#083e38; flex:1.61}
+    .layer-strip .mid {background:#8c451c}
+    .layer-strip .double {flex:2}
+    .layer-strip:first-of-type .medium:last-child {flex:3.1}
+    .layer-strip .medium {background:#eef1f7; color:#253451; flex:2.1}
+    .layers-compare figcaption {color:var(--muted); font-size:.94em}
+    .s1 .actions li::marker {color:var(--indigo)}
+    .task .context {margin:.3em 0 .45em}
+    .task .prescription {margin:.65em 0}
+    .s1 .prescription {background:var(--indigo-soft); border-color:#cdd0e5}
+    .task-meta {max-width:100%}
+    .s2 #verrous {display:grid;grid-template-columns:1fr 2fr;gap:1em;align-items:center;margin:.8em 0}
+    #verrous img {width:100%;display:block}
+    #verrous table {margin:0}
+    .transition {border-top:1px solid var(--rule); margin-top:.85em; padding-top:.55em}
+    @media print {
+      #optimisation .croquis-aiguilles img {max-height:75mm}
+      #optimisation .figure {margin:.3em 0}
+      #optimisation .transition {margin-top:.5em}
+      #partie-c,#bandes,#partie-d,#amelioration {font-size:10.8pt;line-height:1.42}
+      #debut .cover-card code {overflow-wrap:anywhere;white-space:normal}
+      #debut .planning th {white-space:normal}
+      #debut .planning td:first-of-type {white-space:nowrap}
+      tr,.step,figure {break-inside:avoid}
+    }
   </style>
 </head>
 <body>
 <main>
-  <header class="sheet cover" id="debut">
-    <div class="sheet-kicker">
-      <span class="badge">IUT 2027</span>
-      <span class="badge soft">BUT 3 FI · parcours MCPC</span>
-      <span class="badge soft">2 séances de 4&nbsp;h · en binôme</span>
-    </div>
-    <h1>TP Couches minces optiques</h1>
-    <p class="context">Quel filtre passe-bande proposer à l’équipe de l’Institut Fresnel&nbsp;? À partir du modèle conçu avec Antonin Moreau, vous calculerez les 18 épaisseurs, prévoirez le spectre et testerez l’effet des erreurs de dépôt.</p>
-    <div class="start">
-      <strong>Commencez les manipulations <a href="#partie-a">page&nbsp;5</a>.</strong>
-      <span>En séance 2, reprenez en <a href="#qC1-2">C1.2, page&nbsp;9</a>.</span>
-    </div>
-    <div class="cover-grid">
-      <div class="cover-card">
-        <h3>1 · Ouvrez le dossier IUT 2027</h3>
-        <p>Gardez le dossier complet. Ouvrez dans le navigateur <code>simulateur_couches_minces_iut_2027.html</code> et dans Excel <code>classeur_iut_2027.xlsx</code>. Enregistrez une copie du classeur à vos noms.</p>
-      </div>
-      <div class="cover-card">
-        <h3>2 · Créez un seul document Word</h3>
-        <p>Inscrivez vos deux noms. Créez les trois chapitres du tableau. Une personne pilote le simulateur. L’autre contrôle les réglages, tient Excel et rédige. <strong>Inversez les rôles en B1 puis en D1.</strong></p>
-      </div>
-    </div>
-    <h3>Votre feuille de route</h3>
-    <table class="planning">
-      <thead><tr><th scope="col">Séance</th><th scope="col">Temps écoulé</th><th scope="col">Étapes et pages</th><th scope="col">Chapitre du compte rendu</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">1</th><td>0 – 1&nbsp;h&nbsp;55</td><td><a href="#partie-a">A1 à A3 · p.&nbsp;5–6</a></td><td>1. Propriétés optiques</td></tr>
-        <tr><th scope="row">1</th><td>1&nbsp;h&nbsp;55 – 3&nbsp;h&nbsp;30</td><td><a href="#b1">B1 à B3 · p.&nbsp;6–7</a></td><td>2. Conception des filtres</td></tr>
-        <tr><th scope="row">1</th><td>3&nbsp;h&nbsp;30 – 4&nbsp;h</td><td><a href="#partie-c">C1.1 · p.&nbsp;9</a></td><td>2. Conception des filtres (suite)</td></tr>
-        <tr><th scope="row">2</th><td>0 – 1&nbsp;h&nbsp;15</td><td><a href="#qC1-2">C1.2 à C3 · p.&nbsp;9–10</a></td><td>2. Conception des filtres (suite)</td></tr>
-        <tr><th scope="row">2</th><td>1&nbsp;h&nbsp;15 – 2&nbsp;h&nbsp;25</td><td><a href="#partie-d">D1 et D2 · p.&nbsp;11</a></td><td>3. Qualification du filtre Fresnel</td></tr>
-        <tr><th scope="row">2</th><td>2&nbsp;h&nbsp;25 – 3&nbsp;h&nbsp;45</td><td><a href="#partie-d-qualif">D3 et D4 · p.&nbsp;14–15</a></td><td>3. Qualification du filtre Fresnel (suite)</td></tr>
-        <tr><th scope="row">2</th><td>3&nbsp;h&nbsp;45 – 4&nbsp;h</td><td><a href="#qD4-4">D4.4 · p.&nbsp;15</a></td><td><strong>Relecture et remise du PDF</strong></td></tr>
-      </tbody>
-    </table>
-    <div class="notice">
-      <p><strong>Un seul PDF par binôme à rendre à la fin de la séance 2.</strong> Rédigez au fil du TP. Numérotez les réponses de A1.1 à D4.4. Pour chaque courbe, indiquez les réglages, les axes et leurs unités. Ajoutez une phrase qui interprète une valeur mesurée. Conservez le classeur et les deux projets JSON.</p>
-      <p>Les questions marquées <strong>Bonus</strong> sont facultatives. Si le temps manque, sautez uniquement ces questions.</p>
-    </div>
-    <h3>Six fiches à consulter au moment utile</h3>
-    <p>Aucun cours séparé à ouvrir. Cliquez sur les repères R1 à R6 pendant les activités. Les liens vers Wikipédia sont facultatifs.</p>
-    <nav class="guide-grid" aria-label="Fiches pratiques">
+<header class="sheet cover" id="debut">
+<div class="sheet-kicker"><span class="badge">IUT 2027</span><span class="badge soft">BUT 3 FI · parcours MCPC</span><span class="badge soft">Deux séances en binôme</span></div>
+<h1>TP Couches minces optiques</h1>
+<p class="context">Vous disposez d’une lame de verre et de deux matériaux transparents que vous pouvez déposer en couches minces. Avec les mêmes matériaux, vous chercherez à diminuer la réflexion du verre, puis à réaliser un miroir. Comment rendre ce miroir transparent à une longueur d’onde choisie ?</p>
+<p>À partir des spectres simulés du passe-bande à 18 couches réalisé à l’Institut Fresnel avec Antonin Moreau, vous proposerez à l’équipe un empilement et une tolérance de dépôt.</p>
+<div class="start"><strong><a href="#partie-a">Début de la séance 1 · p. 5</a></strong><strong><a href="#conception">Reprise en séance 2 · p. 10</a></strong></div>
+<div class="cover-grid">
+<div class="cover-card"><h3>Le poste de travail</h3><p>Ouvrez <code>simulateur_couches_minces_iut_2027.html</code> dans le navigateur et <code>classeur_iut_2027.xlsx</code> dans Excel. Enregistrez une copie du classeur à vos noms.</p><p>Le simulateur accepte <code>1,5</code> et <code>1.5</code>. Dans Excel, utilisez le séparateur du poste ou entrez <code>=15/10</code>.</p></div>
+<div class="cover-card"><h3>Le travail en binôme</h3><p>L’un de vous pilote le simulateur. L’autre vérifie les réglages, tient le tableur et rédige dans Word. Inversez les rôles en B1 puis en D1.</p><p>Avant chaque essai, discutez votre prévision. Si le résultat vous surprend, cherchez ensemble ce qui l’explique.</p></div>
+</div>
+<h3>Votre compte rendu</h3>
+<p>Créez un seul document Word à vos deux noms, organisé en trois chapitres. Rédigez au fil des manipulations en conservant les numéros des questions.</p>
+<table class="planning"><thead><tr><th>Séance</th><th>Activités</th><th>Chapitre et question étudiée</th></tr></thead>
+<tbody>
+<tr><th>1</th><td><a href="#a1">A1 à A3 · p. 5–6</a></td><td>1. De quoi dépend la réflexion du verre ?</td></tr>
+<tr><th>1</th><td><a href="#b1">B1 à B4 · p. 6–8</a></td><td>2. De l’antireflet au miroir de Bragg</td></tr>
+<tr><th>1</th><td><a href="#c1">C1.1 · p. 9</a></td><td>2. Du miroir à la cavité</td></tr>
+<tr><th>2</th><td><a href="#reprise">C1.2 à C3 · p. 10–11</a></td><td>2. Sélectionner une raie ou transmettre une bande</td></tr>
+<tr><th>2</th><td><a href="#d1">D1 et D2 · p. 12–13</a></td><td>3. Quel filtre proposer si le dépôt est exact ?</td></tr>
+<tr><th>2</th><td><a href="#d3">D3 et D4 · p. 16–17</a></td><td>3. Les erreurs de dépôt modifient-elles votre choix ?</td></tr>
+</tbody></table>
+<p>Précisez les réglages, les axes et les unités de chaque figure. Appuyez votre interprétation sur une valeur lue sur la courbe. Remettez <a href="#qD4-4">un PDF par binôme à la fin de la séance 2</a>. Conservez le classeur et les deux projets JSON.</p>
+<h3>Repères pour les manipulations</h3>
+<p>Au besoin, ouvrez <code>aides.html</code> au numéro de la question. Les bonus et les liens externes sont facultatifs.</p>
+<nav class="guide-grid" aria-label="Fiches pratiques">
       <a class="guide-pill" href="#r1"><span class="r-code">R1 · p.&nbsp;2</span>Empilement et lecture d’un spectre</a>
       <a class="guide-pill" href="#r2"><span class="r-code">R2 · p.&nbsp;3</span>Dioptre, couches et cavité</a>
-      <a class="guide-pill" href="#r3"><span class="r-code">R3 · p.&nbsp;4</span>Curseur, repère et export CSV</a>
-      <a class="guide-pill s2-pill" href="#r4"><span class="r-code">R4 · p.&nbsp;8</span>Optimisation et couches figées</a>
-      <a class="guide-pill s2-pill" href="#r5"><span class="r-code">R5 · p.&nbsp;12</span>Comprendre le Monte-Carlo</a>
-      <a class="guide-pill s2-pill" href="#r6"><span class="r-code">R6 · p.&nbsp;13</span>Copier et comparer A et B</a>
+      <a class="guide-pill" href="#r3"><span class="r-code">R3 · p.&nbsp;4</span>Curseur, repère et export</a>
+      <a class="guide-pill " href="#r4"><span class="r-code">R4 · p.&nbsp;7</span>Optimisation des épaisseurs</a>
+      <a class="guide-pill s2-pill" href="#r5"><span class="r-code">R5 · p.&nbsp;14</span>Comprendre le Monte-Carlo</a>
+      <a class="guide-pill s2-pill" href="#r6"><span class="r-code">R6 · p.&nbsp;15</span>Copier et comparer A et B</a>
     </nav>
-    <p class="ethics"><strong>Utilisation de l’IA interdite.</strong> Tout recours à une intelligence artificielle générative (calculs, formules Excel, interprétation ou rédaction du compte rendu) est strictement interdit pour ce TP.</p>
+    <p class="ethics">Pour ce TP, vous réalisez les calculs, les formules Excel, l’interprétation et la rédaction du compte rendu sans recourir à une intelligence artificielle générative.</p>
   </header>
 
-  <section class="sheet repere-sheet" id="r1" aria-labelledby="titre-r1">
+<section class="sheet repere-sheet" id="r1" aria-labelledby="titre-r1">
     <div class="sheet-kicker">
       <span class="badge">Fiche R1</span>
       <span class="badge soft">Repère · Séances 1 et 2</span>
       <a class="sommaire" href="#debut">Sommaire</a>
     </div>
     <h2 id="titre-r1">Dessiner l’empilement et lire un spectre</h2>
-    <p class="repere">Une <a href="https://fr.wikipedia.org/wiki/Couche_mince">couche mince</a> est un film déposé sur un support, le <strong>substrat</strong>. Sa composition et son épaisseur modifient le déphasage des ondes réfléchies. Le simulateur calcule leurs interférences pour chaque longueur d’onde dans le vide <em>λ</em>.</p>
+    <p class="repere">Une <a href="https://fr.wikipedia.org/wiki/Couche_mince">couche mince</a> est un film déposé sur un support, le substrat. Sa composition et son épaisseur modifient le déphasage des ondes réfléchies. Le simulateur utilise la méthode matricielle d’Abelès pour calculer leurs interférences pour chaque longueur d’onde dans le vide <em>λ</em>.</p>
     <figure class="figure">
       <img src="figures/schema-empilement.png" width="1760" height="528" alt="Coupe d’un substrat BK7 suivi de quatre couches H, L, H, L. Le dépôt se fait du substrat vers l’air et la lumière arrive de l’air.">
       <figcaption><strong>Dans quel sens lire la formule&nbsp;?</strong> Le dépôt commence contre le verre BK7. Numérotez les couches du substrat vers l’air. La lumière arrive ici du côté de l’air, en sens inverse. H désigne le haut indice, L le bas indice. Dessinez chaque couche avec une largeur proportionnelle à son épaisseur géométrique <em>d</em>.</figcaption>
     </figure>
-    <p><strong>Le bilan de lumière.</strong> Le simulateur exprime en&nbsp;% les parts réfléchie <em>R</em>, transmise <em>T</em> et absorbée <em>A</em>. En fractions, <em>R + T + A</em> = 1. En pourcentages, la somme vaut 100&nbsp;%. Pour un <a href="https://fr.wikipedia.org/wiki/Filtre_optique">filtre</a> passe-bande, on cherche une forte transmission dans la bande utile et une faible transmission de part et d’autre.</p>
+    <p><strong>Le bilan de lumière.</strong> Le simulateur exprime en&nbsp;% les parts réfléchie <em>R</em>, transmise <em>T</em> et absorbée <em>A</em>. En fractions, <em>R</em> + <em>T</em> + <em>A</em> = 1. En pourcentages, la somme vaut 100&nbsp;%. Pour un <a href="https://fr.wikipedia.org/wiki/Filtre_optique">filtre</a> passe-bande, on cherche une forte transmission dans la bande utile et une faible transmission de part et d’autre.</p>
     <figure class="figure">
-      <img src="figures/schema-spectres.png" width="1760" height="686" alt="Deux spectres schématiques. À gauche, la réflectance croise le seuil de 90 % sur les bords de la bande d’arrêt. À droite, la transmission croise la moitié de son maximum aux longueurs d’onde lambda 1 et lambda 2.">
-      <figcaption><strong>Deux seuils différents.</strong> Sur le miroir de Bragg, cherchez les bords de la zone à <em>R</em> ≥ 90&nbsp;%. Sur le passe-bande, prenez la moitié du maximum <strong>du pic étudié</strong>. Si ce pic culmine à 86&nbsp;%, le seuil vaut 43&nbsp;%. Les spectres ci-dessus sont des exemples.</figcaption>
+      <img src="figures/schema-spectres.png" width="1760" height="686" alt="Deux spectres schématiques. À gauche, le facteur de réflexion croise le seuil de 90 % sur les bords de la bande d’arrêt. À droite, la transmission croise la moitié de son maximum aux longueurs d’onde lambda 1 et lambda 2.">
+      <figcaption><strong>Deux seuils différents.</strong> Sur le miroir de Bragg, cherchez les bords de la zone à <em>R</em> ≥ 90&nbsp;%. Sur le passe-bande, prenez la moitié du maximum du pic étudié. Si ce pic culmine à 86&nbsp;%, le seuil vaut 43&nbsp;%. Les spectres ci-dessus sont des exemples.</figcaption>
     </figure>
-    <div class="notice"><strong>Mesurez du centre vers les bords.</strong> Lisez la première intersection à gauche <em>λ</em>₁ puis à droite <em>λ</em>₂. Calculez la <strong>largeur</strong> <em>λ</em>₂ − <em>λ</em>₁ et le <strong>centre</strong> (<em>λ</em>₁ + <em>λ</em>₂)/2 en&nbsp;nm. Sur la figure, indiquez le seuil et les deux longueurs d’onde.</div>
-    <p class="retour">Retrouver les activités · <a href="#b2">B2, miroir</a> · <a href="#c1">C1, cavité</a> · <a href="#d1">D1, filtre Fresnel</a></p>
+    <div class="notice"><strong>Mesurez du centre vers les bords.</strong> Lisez la première intersection à gauche <em>λ</em>₁ puis à droite <em>λ</em>₂. Calculez la largeur <em>λ</em>₂ − <em>λ</em>₁ et le centre (<em>λ</em>₁ + <em>λ</em>₂)/2 en&nbsp;nm. Sur la figure, indiquez le seuil et les deux longueurs d’onde.</div>
+    <p class="retour">Retrouver les activités · <a href="#b3">B3, miroir</a> · <a href="#c1">C1, cavité</a> · <a href="#d1">D1, filtre Fresnel</a></p>
   </section>
 
-  <section class="sheet repere-sheet" id="r2" aria-labelledby="titre-r2">
+<section class="sheet repere-sheet" id="r2" aria-labelledby="titre-r2">
     <div class="sheet-kicker">
       <span class="badge">Fiche R2</span>
       <span class="badge soft">Repère · Activités A2, A3 et C1</span>
@@ -590,11 +603,11 @@
     <h2 id="titre-r2">Suivre la lumière dans les couches</h2>
     <figure class="figure croquis">
       <img src="figures/croquis-dioptre.png" width="1845" height="522" alt="À gauche, au dioptre air–BK7, les rayons incident, réfléchi et réfracté ; S (TE) sort du plan et P (TM) est dans le plan. À droite, réflexion totale du BK7 vers l’air avec rayon rasant à l’angle limite et onde évanescente dans l’air au-delà de cet angle.">
-      <figcaption><strong>Dioptre et polarisation · <a href="#a2">A2</a>.</strong> Le dioptre est la séparation entre deux milieux. Mesurez les angles en degrés <strong>par rapport à la normale</strong> à cette surface. Le rayon incident et la normale définissent le plan d’incidence. Le champ électrique de S (TE) est perpendiculaire au plan, celui de P (TM) est dans le plan. Du verre vers l’air, le rayon réfracté devient rasant à l’angle limite. Au-delà, la <a href="https://fr.wikipedia.org/wiki/R%C3%A9flexion_totale">réflexion est totale</a>. Une onde évanescente subsiste dans l’air, sans transport de puissance à travers l’interface.</figcaption>
+      <figcaption><strong>Dioptre et polarisation · <a href="#a2">A2</a>.</strong> Le dioptre est la séparation entre deux milieux. Mesurez les angles en degrés par rapport à la normale à cette surface. Le rayon incident et la normale définissent le plan d’incidence. Le champ électrique de S (TE) est perpendiculaire au plan, celui de P (TM) est dans le plan. Du verre vers l’air, le rayon réfracté devient rasant à l’angle limite. Au-delà, la <a href="https://fr.wikipedia.org/wiki/R%C3%A9flexion_totale">réflexion est totale</a>. Une onde évanescente subsiste dans l’air, sans transport de puissance à travers l’interface.</figcaption>
     </figure>
     <figure class="figure croquis">
       <img src="figures/croquis-quart-onde.png" width="1845" height="522" alt="Monocouche quart d’onde avec deux sauts de phase pi aux interfaces (n0 < n1 < ns) et un déphasage d’aller-retour de pi dans le cas idéal d’une annulation totale.">
-      <figcaption><strong><a href="https://fr.wikipedia.org/wiki/Traitement_antireflet#Monocouche">Monocouche quart d’onde</a> · <a href="#a3">A3</a>.</strong> À incidence normale, lorsque <em>n</em>₀ &lt; <em>n</em>₁ &lt; <em>n</em><sub>s</sub>, chaque réflexion ajoute le même saut de phase π. L’aller-retour ajoute 4π<em>n</em>₁<em>d</em>/<em>λ</em>₀, soit π pour un quart d’onde et 2π pour une demi-onde. L’opposition de phase réduit la réflexion. L’annulation complète suppose aussi un indice adapté et des milieux sans pertes.</figcaption>
+      <figcaption><a href="https://fr.wikipedia.org/wiki/Traitement_antireflet#Monocouche">Monocouche quart d’onde</a> · <a href="#a3">A3</a>. À incidence normale, lorsque <em>n</em>₀ &lt; <em>n</em>₁ &lt; <em>n</em><sub>s</sub>, les deux réflexions représentées introduisent le même saut de phase π. L’aller-retour ajoute 4π<em>n</em>₁<em>d</em>/<em>λ</em>₀, soit π pour un quart d’onde et 2π pour une demi-onde. L’opposition de phase réduit la réflexion. Pour que deux ondes en opposition de phase s’annulent, leurs amplitudes doivent aussi être égales.</figcaption>
     </figure>
     <figure class="figure croquis">
       <img src="figures/croquis-fabry-perot.png" width="1845" height="522" alt="Cavité de Fabry-Pérot entre deux miroirs multicouches montrant trois rayons transmis successifs t1, t2 et t3 interférant constructivement à la résonance.">
@@ -602,7 +615,7 @@
     </figure>
   </section>
 
-  <section class="sheet repere-sheet" id="r3" aria-labelledby="titre-r3">
+<section class="sheet repere-sheet" id="r3" aria-labelledby="titre-r3">
     <div class="sheet-kicker">
       <span class="badge">Fiche R3</span>
       <span class="badge soft">Prise en main du simulateur</span>
@@ -610,501 +623,457 @@
     </div>
     <h2 id="titre-r3">Mesurer une courbe et exporter vers Excel</h2>
     <figure class="figure capture capture-graphe">
-      <img src="figures/capture-mesure.png" alt="Capture d’un exemple de miroir avec une ligne pointillée à 90 %, le champ d’abscisse, le bouton lambda zéro et les deux indices affichés.">
-      <figcaption><strong>1 · Placez le curseur.</strong> Saisissez une longueur d’onde en&nbsp;nm ou un angle en degrés et appuyez sur <strong>Entrée</strong>. En mode spectre, <strong>λ₀</strong> ramène le curseur à la référence. Le bandeau donne les valeurs de la courbe active et les indices réels <em>n</em><sub>sup</sub> et <em>n</em><sub>sub</sub>. Cliquez sur le graphe puis utilisez ← et → pour avancer point par point.</figcaption>
+      <img src="figures/capture-mesure.png" alt="Capture d’un exemple de miroir avec une ligne pointillée à 90 %, le champ d’abscisse, le bouton lambda zéro et les deux indices affichés.">
+      <figcaption>1 · Placez le curseur. Saisissez une longueur d’onde en&nbsp;nm ou un angle en degrés et appuyez sur Entrée. En mode spectre, λ₀ ramène le curseur à la référence. Le bandeau donne les valeurs de la courbe active et les indices réels <em>n</em><sub>sup</sub> et <em>n</em><sub>sub</sub>. Cliquez sur le graphe puis utilisez ← et → pour avancer point par point.</figcaption>
     </figure>
-    <p><strong>2 · Mesurez un seuil.</strong> Cochez <strong>Repère horizontal (%)</strong>. Tapez un nombre, par exemple <strong>90</strong> pour un miroir ou la moitié du maximum que vous venez de lire pour un passe-bande. Relevez les deux intersections à la main. Le bouton <strong>Vue initiale</strong> rétablit les échelles après un zoom.</p>
-    <p class="repere"><strong>3 · Gardez la figure.</strong> Avant tout changement de réglage, cliquez sur <strong>Image</strong>. Renommez le fichier avec le numéro de la question. Dans Word, utilisez <strong>Insertion → Images</strong>. Ajoutez une légende et interprétez un point de la courbe.</p>
+    <p>2 · Mesurez un seuil. Cochez Repère horizontal (%). Tapez un nombre, par exemple 90 pour un miroir ou la moitié du maximum que vous venez de lire pour un passe-bande. Relevez les deux intersections à la main. Le bouton Vue initiale rétablit les échelles après un zoom.</p>
+    <p class="repere">3 · Gardez la figure. Avant tout changement de réglage, cliquez sur Image. Renommez le fichier avec le numéro de la question. Dans Word, utilisez Insertion → Images. Ajoutez une légende et interprétez un point de la courbe.</p>
     <figure class="figure capture capture-export">
-      <img src="figures/capture-export.png" alt="Fenêtre d’export CSV avec le choix du séparateur décimal Excel et le bouton Exporter 430–700 nm.">
-      <figcaption><strong>4 · Pour <a href="#qC1-2">C1.2</a> et <a href="#qD1-3">D1.3</a>, cliquez sur CSV spectre</strong> en haut du simulateur. La grille Excel va de 430 à 700&nbsp;nm au pas de 0,1&nbsp;nm. Si la fenêtre apparaît, choisissez le séparateur décimal de votre Excel et cliquez sur <strong>Exporter 430–700&nbsp;nm</strong>. Sinon, le fichier se télécharge directement. <strong>CSV courbes</strong> sert à exporter les courbes affichées, y compris les mémoires.</figcaption>
+<img src="figures/capture-export.png" alt="Fenêtre d’export du spectre avec le bouton Télécharger le classeur (.xlsx).">
+<figcaption>4 · En <a href="#qC3-1">C3.1</a> et <a href="#qD1-3">D1.3</a>, Copier λ et T pour Excel suffit. Pour garder le fichier complet, cliquez sur Spectre XLSX / CSV. Choisissez 430–700 nm si la plage est demandée, puis Télécharger le classeur (.xlsx). Courbes XLSX / CSV inclut les courbes mémorisées.</figcaption>
     </figure>
-    <p class="retour">Retour aux mesures · <a href="#a2">A2</a> · <a href="#a3">A3</a> · <a href="#b2">B2</a> · <a href="#c1">C1</a> · <a href="#c2">C2</a> · <a href="#d1">D1</a></p>
+    <p>Pour revenir sur une modification, utilisez Annuler (Ctrl+Z) ou Rétablir (Ctrl+Y ou Ctrl+Maj+Z). Sortez d’abord du champ de saisie. Pour reprendre votre empilement sur un autre poste, cliquez sur Exporter mon travail puis ouvrez le fichier JSON avec Importer.</p>
+    <p class="retour">Retour aux mesures · <a href="#a2">A2</a> · <a href="#a3">A3</a> · <a href="#b3">B3</a> · <a href="#c1">C1</a> · <a href="#c2">C2</a> · <a href="#d1">D1</a></p>
   </section>
 
-  <section class="part s1" id="partie-a" aria-labelledby="titre-partie-a">
-    <div class="sheet-kicker">
-      <span class="badge s1">Séance 1</span>
-      <span class="badge soft s1">0 – 1&nbsp;h&nbsp;20 · Chapitre 1</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-partie-a">Du matériau au dioptre</h2>
-    <p class="role-swap"><strong>0 – 15&nbsp;min</strong> · Ouvrez les fichiers, préparez Word et répartissez les rôles comme indiqué <a href="#debut">page&nbsp;1</a>.</p>
-    <article class="task" id="a1">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">A1</span><h3>Quels matériaux sont transparents&nbsp;?</h3></div>
-        <div class="task-meta"><span class="tool-chip">A1 · Matériaux · 25&nbsp;min</span></div>
-      </div>
-      <div class="duo">
-        <p>Pour l’<a href="https://fr.wikipedia.org/wiki/Indice_de_r%C3%A9fraction">indice complexe</a> <em>n</em> − i<em>κ</em>, <em>n</em> intervient dans le déphasage. Le coefficient d’extinction <em>κ</em>, noté <em>k</em> sur le graphe, traduit l’absorption. Ici, <em>k</em> ≥ 0.</p>
-        <figure><img src="figures/capture-indices.png" alt="Liste Examiner un matériau avec ZnS de la salle blanche Fresnel sélectionné."><figcaption>Ouvrez cette liste pour changer de matériau.</figcaption></figure>
-      </div>
-      <ol class="steps">
-        <li class="step" id="qA1-1">
-          <span class="step-id">A1.1</span>
-          <div class="step-body">
-            <p><strong>Reproduisez ce tableau dans Word.</strong> Pour les cinq premières lignes, observez les courbes de 400 à 700&nbsp;nm. Survolez chaque graphe à <strong>550&nbsp;nm</strong> pour lire séparément <em>n</em> et <em>k</em>, sans unité.</p>
-            <table class="materiaux">
+<section class="part s1" id="partie-a" aria-labelledby="titre-partie-a">
+<div class="sheet-kicker"><span class="badge s1">Séance 1</span><span class="badge soft s1">Chapitre 1 · Propriétés optiques</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-partie-a">Quels matériaux déposer sur le verre ?</h2>
+<article class="task" id="a1">
+<div class="task-head"><div class="task-title"><span class="task-code">A1</span><h3>Déphaser la lumière sans l’absorber</h3></div>
+<div class="task-meta"><span class="tool-chip">A1 · Matériaux</span></div></div>
+<div class="duo"><p>Vous cherchez deux matériaux d’indices différents qui absorbent peu à 550 nm. Parmi les cinq premiers du tableau, lesquels retiendriez-vous a priori ?</p>
+<figure><img src="figures/capture-indices.png" alt="Liste Examiner un matériau dans le simulateur."><figcaption>Choisissez un matériau dans la liste.</figcaption></figure></div>
+<p>Avec la convention temporelle exp(+iωt), l’<a href="https://fr.wikipedia.org/wiki/Indice_de_r%C3%A9fraction">indice complexe</a> s’écrit <em>n</em> − i<em>κ</em>. L’indice <em>n</em> intervient dans le déphasage. Le coefficient d’extinction <em>κ</em> (noté <em>k</em> sur le graphe) est positif ou nul pour un milieu passif.</p>
+<ol class="steps"><li class="step" id="qA1-1">
+<span class="step-id">A1.1</span>
+<div class="step-body">
+<p>Pour les cinq premiers matériaux, observez les courbes de 400 à 700 nm. Survolez chaque graphe à 550 nm et reportez dans Word les valeurs de <em>n</em> et de <em>k</em>, sans unité.</p>
+<table class="materiaux">
                           <thead><tr><th scope="col">Matériau à sélectionner</th><th scope="col"><em>n</em> à 550&nbsp;nm</th><th scope="col"><em>k</em> à 550&nbsp;nm</th><th scope="col">Transparent&nbsp;?</th></tr></thead>
                           <tbody>
-                            <tr><th scope="row">Si · Silicium (Palik / Green)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">Si - Silicium (Palik / Green)</th><td>…</td><td>…</td><td>…</td></tr>
                             <tr><th scope="row">SiO2 (Palik / Malitson)</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">Ge · Germanium (Palik)</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">Al · Aluminium (Rakic)</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">Au · Or (Johnson &amp; Christy)</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">H · ZnS (Salle blanche Fresnel)</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">L · YF3 (Salle blanche Fresnel)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">Ge - Germanium (Palik)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">Al - Aluminium (Rakic)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">Au - Or (Johnson &amp; Christy)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">ZnS (Salle blanche Fresnel)</th><td>…</td><td>…</td><td>…</td></tr>
+                            <tr><th scope="row">YF3 (Salle blanche Fresnel)</th><td>…</td><td>…</td><td>…</td></tr>
                           </tbody>
             </table>
-          </div>
-        </li>
-        <li class="step" id="qA1-2">
-          <span class="step-id">A1.2</span>
-          <div class="step-body">
-            <p>Classez un matériau comme transparent si <strong><em>k</em> &lt; 0,0005</strong> à 550&nbsp;nm. Un indice <em>n</em> plus élevé implique-t-il une absorption plus forte&nbsp;? Justifiez avec les valeurs de <em>n</em> et <em>k</em> de deux matériaux.</p>
-          </div>
-        </li>
-        <li class="step" id="qA1-3">
-          <span class="step-id">A1.3</span>
-          <div class="step-body">
-            <p>Complétez les lignes H et L. <strong>Gardez trois décimales pour <em>n</em><sub>H</sub> et <em>n</em><sub>L</sub></strong>. Vous les réutiliserez en <a href="#d1">D1</a>.</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-    <article class="task" id="a2">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">A2</span><h3>Dans quel sens arrive la lumière&nbsp;?</h3></div>
-        <div class="task-meta"><span class="tool-chip">A2 · Dioptre · 40&nbsp;min</span><a class="ref-link" href="#r2">R2 · p.&nbsp;3</a><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <p class="repere">Un dioptre sépare deux milieux. L’angle se mesure par rapport à la normale. En <a href="https://fr.wikipedia.org/wiki/Polarisation_(optique)">polarisation</a> S (TE), le champ électrique est perpendiculaire au plan d’incidence. En P (TM), il est dans ce plan.</p>
-      <ol class="steps">
-        <li class="step" id="qA2-1">
-          <span class="step-id">A2.1</span>
-          <div class="step-body">
-            <p><strong>Air → BK7.</strong> Cliquez sur <strong>Repartir de zéro</strong>. Vérifiez que le tableau est vide et que <strong>Inclure la face arrière</strong> est décoché. À 0° et 550&nbsp;nm, vérifiez <em>n</em><sub>air</sub> = 1 et <em>n</em><sub>BK7</sub> ≈ 1,5185 dans le bandeau.</p>
-            <p>Calculez d’abord en fractions <a href="https://fr.wikipedia.org/wiki/Coefficients_de_Fresnel"><em>R</em></a> = [(1 − 1,5185)/(1 + 1,5185)]² et <em>T</em> = 1 − <em>R</em>. <strong>Multipliez les deux résultats par 100</strong>, comparez-les à l’écran et vérifiez que la somme vaut 100&nbsp;%.</p>
-          </div>
-        </li>
-        <li class="step" id="qA2-2">
-          <span class="step-id">A2.2</span>
-          <div class="step-body">
-            <p><strong>Angle de Brewster.</strong> Sélectionnez <strong>Angle θ</strong>, 550&nbsp;nm, de 0 à 80°. Cochez <strong>Pola S</strong> et <strong>Pola P</strong>. Affichez <em>R</em>. Relevez l’angle du minimum de <em>R</em><sub>P</sub> et les valeurs de <em>R</em><sub>S</sub> et <em>R</em><sub>P</sub> à cet angle. Comparez avec <a href="https://fr.wikipedia.org/wiki/Angle_de_Brewster"><em>θ</em><sub>B</sub></a> = arctan(<em>n</em><sub>BK7</sub>/<em>n</em><sub>air</sub>) en mode <strong>degrés</strong>. Cliquez sur <strong>Image</strong> avant d’inverser les milieux.</p>
-            <p class="question">Toute la lumière naturelle est-elle transmise à cet angle&nbsp;? Calculez <em>R</em><sub>nat</sub> = (<em>R</em><sub>S</sub> + <em>R</em><sub>P</sub>)/2.</p>
-          </div>
-        </li>
-        <li class="step" id="qA2-3">
-          <span class="step-id">A2.3</span>
-          <div class="step-body">
-            <p><strong>BK7 → air.</strong> Choisissez <strong>BK7</strong> en superstrat et <strong>Air</strong> en substrat. Affichez <em>R</em> et <em>T</em>. Lisez le premier angle où <em>R</em> atteint 100&nbsp;% et <em>T</em> s’annule. Comparez-le à <a href="https://fr.wikipedia.org/wiki/Lois_de_Snell-Descartes"><em>θ</em><sub>lim</sub></a> = arcsin(<em>n</em><sub>air</sub>/<em>n</em><sub>BK7</sub>) en degrés. Cliquez sur <strong>Image</strong>.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Les deux courbes angulaires légendées avec le sens d’incidence, S et P, les angles mesurés et calculés.</div>
-    </article>
-  </section>
+</div>
+</li>
+<li class="step" id="qA1-2">
+<span class="step-id">A1.2</span>
+<div class="step-body">
+<p>Pour ce classement, considérez le matériau comme transparent si <em>k</em> &lt; 0.0005 à 550 nm. Un indice élevé implique-t-il une forte absorption ? Justifiez votre réponse sur deux exemples.</p>
+</div>
+</li>
+<li class="step" id="qA1-3">
+<span class="step-id">A1.3</span>
+<div class="step-body">
+<p>Complétez les deux dernières lignes avec les matériaux de la salle blanche. Notez H le plus haut indice et L le plus bas. Gardez trois décimales pour <em>n</em><sub>H</sub> et <em>n</em><sub>L</sub>. Ces matériaux conviennent-ils à 550 nm ?</p>
+</div>
+</li></ol>
+</article>
+<article class="task" id="a2">
+<div class="task-head"><div class="task-title"><span class="task-code">A2</span><h3>Quelle fraction de la lumière le verre nu réfléchit-il ?</h3></div>
+<div class="task-meta"><span class="tool-chip">A2 · Dioptre</span><a class="ref-link" href="#r2">R2 · p. 3</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p class="context">Même transparent, le verre réfléchit une partie de la lumière. Pour isoler l’effet du traitement, vous étudierez la face avant seule. Le <a href="https://fr.wikipedia.org/wiki/Coefficients_de_Fresnel">dioptre</a> sépare ici l’air du verre BK7.</p>
+<ol class="steps"><li class="step" id="qA2-1">
+<span class="step-id">A2.1</span>
+<div class="step-body">
+<p>À incidence normale, calculez en fractions <em>R</em> = [(1 − 1.5185)/(1 + 1.5185)]² et <em>T</em> = 1 − <em>R</em>. Multipliez par 100. Cliquez sur Repartir de zéro. Vérifiez air → BK7, 0°, 550 nm et Inclure la face arrière décoché. Lisez les indices et comparez <em>R</em> et <em>T</em> à vos prévisions. Gardez ces deux valeurs.</p>
+</div>
+</li>
+<li class="step" id="qA2-2">
+<span class="step-id">A2.2</span>
+<div class="step-body">
+<p>Calculez l’<a href="https://fr.wikipedia.org/wiki/Angle_de_Brewster">angle de Brewster</a> en degrés, θ<sub>B</sub> = arctan(<em>n</em><sub>BK7</sub>/<em>n</em><sub>air</sub>). Choisissez Angle θ, 550 nm, de 0 à 80°. Affichez <em>R</em>, cochez Pola S (TE) et Pola P (TM), décochez Moyenne S/P. Relevez l’angle du minimum de <em>R</em><sub>P</sub> et les deux facteurs de réflexion à cet angle. Comparez au calcul.</p>
+<p>Insérez la courbe dans Word avec Image. Toute la lumière naturelle traverse-t-elle le dioptre à cet angle ? Calculez <em>R</em><sub>nat</sub> = (<em>R</em><sub>S</sub> + <em>R</em><sub>P</sub>)/2.</p>
+</div>
+</li>
+<li class="step" id="qA2-3">
+<span class="step-id">A2.3</span>
+<div class="step-body">
+<p><span class="bonus">Bonus</span> Inversez les milieux (BK7 en superstrat, Air en substrat). Affichez <em>R</em> et <em>T</em>. Comparez le premier angle où <em>R</em> atteint 100 % et <em>T</em> s’annule à θ<sub>lim</sub> = arcsin(<em>n</em><sub>air</sub>/<em>n</em><sub>BK7</sub>) en degrés. Joignez la courbe légendée.</p>
+</div>
+</li></ol>
+</article>
+<p class="transition">Revenez à la lumière qui arrive de l’air, perpendiculairement au verre. Comment réduire la réflexion sans incliner la lame ?</p>
+</section>
 
-  <section class="part s1" id="monocouche-bicouche" aria-labelledby="titre-monocouche-bicouche">
-    <div class="sheet-kicker">
-      <span class="badge s1">Séance 1</span>
-      <span class="badge soft s1">1&nbsp;h&nbsp;20 – 2&nbsp;h&nbsp;30 · Chapitres 1 puis 2</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-monocouche-bicouche">Réduire la réflexion à 550&nbsp;nm</h2>
-    <article class="task" id="a3">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">A3</span><h3>Comparer une couche au verre nu</h3></div>
-        <div class="task-meta"><span class="tool-chip">A3 · Monocouche · 35&nbsp;min</span><a class="ref-link" href="#r2">R2 · p.&nbsp;3</a><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <div class="repere"><strong>À incidence normale</strong>, l’<a href="https://fr.wikipedia.org/wiki/Chemin_optique">épaisseur optique</a> vaut <em>n</em> · <em>d</em>. L’épaisseur géométrique <em>d</em> est la longueur à déposer, en&nbsp;nm. L’unité&nbsp;QWOT compte les quarts d’onde à la référence <em>λ</em>₀.</div>
-      <ol class="steps">
-        <li class="step" id="qA3-1">
-          <span class="step-id">A3.1</span>
-          <div class="step-body">
-            <p><strong>Rétablissez air → BK7.</strong> Sélectionnez <strong>Spectre λ</strong>, <strong>λ₀ réf. = 550&nbsp;nm</strong>. Vérifiez que <strong>θ₀ réf.</strong> et l’angle d’incidence du calcul valent 0°. Laissez la face arrière décochée.</p>
-            <p>Sur le verre nu, relevez <em>R</em> à 550&nbsp;nm. Cliquez sur <strong>Couche</strong>, sélectionnez <strong>Antireflet idéal (n ≈ 1,225)</strong> et l’unité <strong>QWOT</strong>. Saisissez <strong>1</strong>, puis <strong>2</strong> sur la même ligne. Complétez le tableau.</p>
-            <table>
-                          <thead><tr><th scope="col">Configuration</th><th scope="col">Épaisseur optique</th><th scope="col"><em>d</em> calculée (nm)</th><th scope="col"><em>R</em> à 550&nbsp;nm (%)</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">BK7 nu</th><td>Sans couche</td><td>—</td><td>…</td></tr>
-                            <tr><th scope="row">1&nbsp;QWOT · quart d’onde</th><td><em>n</em> · <em>d</em> = <em>λ</em>₀/4</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">2&nbsp;QWOT · demi-onde</th><td><em>n</em> · <em>d</em> = <em>λ</em>₀/2</td><td>…</td><td>…</td></tr>
-                          </tbody>
-            </table>
-          </div>
-        </li>
-        <li class="step" id="qA3-2">
-          <span class="step-id">A3.2</span>
-          <div class="step-body">
-            <p><strong>Revenez à 1&nbsp;QWOT.</strong> Affichez uniquement <em>R</em> de 350 à 850&nbsp;nm. Cochez <strong>Repère horizontal (%)</strong> et entrez <strong>0,5</strong>. Relevez les deux longueurs d’onde où <em>R</em> = 0,5&nbsp;%, une de chaque côté de 550&nbsp;nm. Enregistrez l’image.</p>
-          </div>
-        </li>
-        <li class="step" id="qA3-3">
-          <span class="step-id">A3.3</span>
-          <div class="step-body">
-            <p>Quelle couche réduit le plus <em>R</em>&nbsp;? Justifiez avec les trois mesures et le déphasage aller-retour de la fiche R2. Pour annuler la réflexion, il faudrait <em>n</em> = √(<em>n</em><sub>air</sub> · <em>n</em><sub>BK7</sub>). Calculez cet indice et comparez-le à 1,225. Le nom « idéal » garantit-il ici <em>R</em> = 0&nbsp;?</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Le tableau, la courbe à 1&nbsp;QWOT, les deux limites en&nbsp;nm et votre explication. Terminez le chapitre 1.</div>
-    </article>
-    <div class="role-swap" id="partie-b"><strong>À 1&nbsp;h&nbsp;55, inversez les rôles.</strong> Ouvrez le chapitre 2 de Word. Désactivez le repère à 0,5&nbsp;%.</div>
-    <article class="task" id="b1">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">B1</span><h3>Régler un antireflet à deux couches</h3></div>
-        <div class="task-meta"><span class="tool-chip">B1 · Antireflet bicouche · 35&nbsp;min</span></div>
-      </div>
-      <p>Conservez le mode spectre, air → BK7, la référence à 550&nbsp;nm et les deux angles à 0°. H désigne le ZnS et L l’YF₃, tous deux de la salle blanche Fresnel.</p>
-      <ol class="steps">
-        <li class="step" id="qB1-1">
-          <span class="step-id">B1.1</span>
-          <div class="step-body">
-            <p><strong>Limitez la recherche à 15&nbsp;min.</strong> Ouvrez <strong>Formule symbolique</strong>, tapez <code>H L</code> et cliquez sur <strong>Appliquer</strong>. Changez d’abord les deux unités en <strong>nm</strong>. Saisissez ensuite <strong>80&nbsp;nm pour H et 70&nbsp;nm pour L</strong>. Relevez <em>R</em> à 550&nbsp;nm.</p>
-            <p>Faites varier H seul par pas de 5&nbsp;nm. Gardez la meilleure valeur de H, puis faites varier L seul. Restez entre 5 et 150&nbsp;nm. Notez cinq essais et mettez en évidence le couple qui donne le plus petit <em>R</em> observé.</p>
-          </div>
-        </li>
-        <li class="step" id="qB1-2">
-          <span class="step-id">B1.2</span>
-          <div class="step-body">
-            <p><strong>Testez la sensibilité.</strong> Gardez L fixe. Ajoutez 3&nbsp;nm à la meilleure épaisseur de H, puis revenez au meilleur couple et ajoutez 5&nbsp;nm à H. Comparez les trois valeurs de <em>R</em> à 550&nbsp;nm. Quel écart modifie le plus votre résultat&nbsp;?</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Un tableau avec <em>d</em><sub>H</sub> (nm), <em>d</em><sub>L</sub> (nm) et <em>R</em> (%) pour les essais et les deux écarts imposés. Commentez le meilleur réglage.</div>
-    </article>
-  </section>
+<section class="part s1" id="monocouche-bicouche" aria-labelledby="titre-monocouche-bicouche">
+<div class="sheet-kicker"><span class="badge s1">Séance 1</span><span class="badge soft s1">Chapitres 1 et 2</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-monocouche-bicouche">Comment réduire la réflexion à 550 nm ?</h2>
+<article class="task" id="a3">
+<div class="task-head"><div class="task-title"><span class="task-code">A3</span><h3>Comparer une couche au verre nu</h3></div>
+<div class="task-meta"><span class="tool-chip">A3 · Monocouche</span><a class="ref-link" href="#r2">R2 · p. 3</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p class="context">Une seconde onde se réfléchit maintenant sur le verre, après un aller-retour dans la couche. À incidence normale, son déphasage supplémentaire vaut 4π<em>nd</em>/<em>λ</em>₀. Pour quelle épaisseur optique <em>nd</em> les deux ondes réfléchies seront-elles en opposition de phase ?</p>
+<ol class="steps"><li class="step" id="qA3-1">
+<span class="step-id">A3.1</span>
+<div class="step-body">
+<p>Rétablissez air → BK7. Sélectionnez Spectre λ, λ₀ réf. = 550 nm, θ₀ réf. et angle d’incidence du calcul à 0°. Laissez la face arrière décochée. Retrouvez la valeur de <em>R</em> du verre nu.</p>
+<p>Une unité QWOT (<em>quarter-wave optical thickness</em>) correspond à un quart d’onde d’épaisseur optique à <em>λ</em>₀. Calculez les épaisseurs géométriques <em>d</em> du tableau. Cliquez sur Couche, choisissez Antireflet idéal (n ≈ 1.225) et l’unité QWOT. Entrez 1, puis 2 sur la même ligne.</p>
+<table>
+<thead><tr><th scope="col">Configuration</th><th scope="col">Épaisseur optique</th><th scope="col"><em>d</em> calculée (nm)</th><th scope="col"><em>R</em> à 550 nm (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Verre nu</th><td>Sans couche</td><td>Sans objet</td><td>…</td></tr>
+<tr><th scope="row">1 QWOT</th><td><em>nd</em> = <em>λ</em>₀/4</td><td>…</td><td>…</td></tr>
+<tr><th scope="row">2 QWOT</th><td><em>nd</em> = <em>λ</em>₀/2</td><td>…</td><td>…</td></tr>
+</tbody></table>
+</div>
+</li>
+<li class="step" id="qA3-2">
+<span class="step-id">A3.2</span>
+<div class="step-body">
+<p>L’effet obtenu à 550 nm subsiste-t-il à toutes les longueurs d’onde ? Revenez à 1 QWOT. Affichez <em>R</em> seul de 350 à 850 nm. Cochez Repère horizontal (%) et entrez 0.5. Relevez les deux longueurs d’onde où <em>R</em> = 0.5 %. Enregistrez l’image.</p>
+</div>
+</li>
+<li class="step" id="qA3-3">
+<span class="step-id">A3.3</span>
+<div class="step-body">
+<p>Expliquez les trois valeurs de <em>R</em> à l’aide du déphasage aller-retour. Que retrouvez-vous avec une demi-onde ? Joignez le tableau et le spectre avec les deux limites.</p>
+<p>Pour annuler la réflexion, il faut aussi ajuster les amplitudes. Pour une couche transparente sur ce verre, le calcul donne <em>n</em> = √(<em>n</em><sub>air</sub> <em>n</em><sub>BK7</sub>). Comparez cet indice à 1.225 puis aux indices de A1.3. Disposez-vous du matériau qui conviendrait ?</p>
+</div>
+</li></ol>
+</article>
+<p class="role-swap"><strong>Inversez les rôles.</strong> Ouvrez le chapitre 2 de Word. Décochez le repère horizontal.</p>
+<article class="task" id="b1">
+<div class="task-head"><div class="task-title"><span class="task-code">B1</span><h3>Associer les deux matériaux disponibles</h3></div>
+<div class="task-meta"><span class="tool-chip">B1 · Antireflet bicouche</span></div></div>
+<p class="context">En déposant le ZnS (H) puis l’YF₃ (L) sur le verre, vous disposez de deux épaisseurs pour régler les interférences. Gardez les conditions de A3.</p>
+<ol class="steps"><li class="step" id="qB1-1">
+<span class="step-id">B1.1</span>
+<div class="step-body">
+<p>Dans Formule symbolique, tapez <code>H L</code> et cliquez sur Appliquer. Passez les deux unités en nm, puis entrez 80 nm pour H et 70 nm pour L. Relevez <em>R</em> à 550 nm.</p>
+<p>Modifiez H seul par pas de 5 nm. Gardez la meilleure valeur de H, puis réglez L seul de la même façon. Restez entre 5 et 150 nm. Présentez cinq essais dans Word avec <em>d</em><sub>H</sub>, <em>d</em><sub>L</sub> en nm et <em>R</em> en %. Comparez le meilleur essai au verre nu.</p>
+</div>
+</li>
+<li class="step" id="qB1-2">
+<span class="step-id">B1.2</span>
+<div class="step-body">
+<p>Avec L fixe, ajoutez 3 nm à la meilleure épaisseur de H, puis 5 nm en repartant de la même épaisseur. Quel écart modifie le plus <em>R</em> ? Ajoutez ces deux essais au tableau et rétablissez le meilleur couple.</p>
+</div>
+</li></ol>
+</article>
+<p class="transition">Vous avez choisi ce couple à 550 nm. Quelle réflexion obtiendrez-vous de part et d’autre de cette longueur d’onde ?</p>
+</section>
 
-  <section class="part s1" id="miroirs" aria-labelledby="titre-miroirs">
-    <div class="sheet-kicker">
-      <span class="badge s1">Séance 1</span>
-      <span class="badge soft s1">2&nbsp;h&nbsp;30 – 3&nbsp;h&nbsp;30 · Chapitre 2</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-miroirs">Mesurer la bande d’un miroir de Bragg</h2>
-    <p class="repere">Un <a href="https://fr.wikipedia.org/wiki/Miroir_de_Bragg">miroir de Bragg</a> alterne des couches H et L quart d’onde. Autour de <em>λ</em>₀, les réflexions successives s’ajoutent en phase. On cherche la bande continue où <em>R</em> atteint au moins 90&nbsp;%.</p>
-    <article class="task" id="b2">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">B2</span><h3>Passer de 7 à 13 couches</h3></div>
-        <div class="task-meta"><span class="tool-chip">B2–B3 · Miroir de Bragg · 40&nbsp;min</span><a class="ref-link" href="#r1">R1 · p.&nbsp;2</a><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <p><strong>Réglages</strong> · Spectre λ de 350 à 850&nbsp;nm, air → BK7, <strong>λ₀ réf. = 550&nbsp;nm</strong>, deux angles à 0°, face arrière décochée. Affichez <em>R</em> seul. Réglez le repère horizontal à <strong>90&nbsp;%</strong>.</p>
-      <ol class="steps">
-        <li class="step" id="qB2-1">
-          <span class="step-id">B2.1</span>
-          <div class="step-body">
-            <p><strong>Appliquez la première formule</strong> du tableau avec <strong>Formule symbolique → Appliquer</strong>. Lisez les épaisseurs de H et L dans <strong>Phys.(nm)</strong>. Pourquoi sont-elles différentes alors que les deux couches valent 1&nbsp;QWOT&nbsp;?</p>
-          </div>
-        </li>
-        <li class="step" id="qB2-2">
-          <span class="step-id">B2.2</span>
-          <div class="step-body">
-            <p><strong>Suivez les lignes dans l’ordre.</strong> Pour chaque miroir, relevez le maximum de <em>R</em> autour de 550&nbsp;nm. Pour 7 et 13 couches, partez de 550&nbsp;nm et cherchez le premier franchissement à 90&nbsp;% de chaque côté. Calculez la largeur <em>λ</em>₂ − <em>λ</em>₁.</p>
-            <table>
-                          <thead><tr><th scope="col">Formule</th><th scope="col">Couches</th><th scope="col"><em>R</em><sub>max</sub> (%)</th><th scope="col"><em>λ</em>₁ / <em>λ</em>₂ (nm)</th><th scope="col">Largeur (nm)</th><th scope="col">Après la mesure</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row"><code>(HL)^3 H</code></th><td>7</td><td>…</td><td>… / …</td><td>…</td><td>Mémoriser la courbe</td></tr>
-                            <tr><th scope="row"><code>(HL)^4 H</code></th><td>9</td><td>…</td><td>—</td><td>—</td><td>Mémoriser la courbe</td></tr>
-                            <tr><th scope="row"><code>(HL)^5 H</code></th><td>11</td><td>…</td><td>—</td><td>—</td><td>Mémoriser la courbe</td></tr>
-                            <tr><th scope="row"><code>(HL)^6 H</code></th><td>13</td><td>…</td><td>… / …</td><td>…</td><td><strong>Image</strong> · 4 courbes</td></tr>
-                          </tbody>
-            </table>
-            <p><strong>Mémorisez seulement les trois premières courbes.</strong> La quatrième reste active. Enregistrez la superposition avec <strong>Image</strong> avant de changer l’angle.</p>
-          </div>
-        </li>
-        <li class="step" id="qB2-3">
-          <span class="step-id">B2.3</span>
-          <div class="step-body">
-            <p class="question">De 7 à 13 couches, que deviennent le maximum et la largeur de bande&nbsp;? Citez vos deux maxima et vos deux largeurs pour justifier la comparaison.</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-    <article class="task" id="b3">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">B3</span><h3>Incliner le miroir à 13 couches</h3></div>
-        <div class="task-meta"><span class="tool-chip">B2–B3 · Miroir de Bragg · 20&nbsp;min</span><a class="ref-link" href="#r1">R1 · p.&nbsp;2</a></div>
-      </div>
-      <ol class="steps">
-        <li class="step" id="qB3-1">
-          <span class="step-id">B3.1</span>
-          <div class="step-body">
-            <p><strong>Conservez les 13 couches.</strong> Cliquez sur <strong>Effacer Mém.</strong> Changez seulement l’angle d’incidence du calcul. Si vous modifiez l’angle de référence, vous modifiez les épaisseurs physiques.</p>
-            <div class="angles">
+<section class="part s1" id="optimisation" aria-labelledby="titre-optimisation">
+<div class="sheet-kicker"><span class="badge s1">Séance 1</span><span class="badge soft s1">Chapitre 2 · Antireflet</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-optimisation">Un réglage à 550 nm convient-il dans tout le visible ?</h2>
+<article class="task" id="b2">
+<div class="task-head"><div class="task-title"><span class="task-code">B2</span><h3>Réduire la réflexion sur une bande</h3></div>
+<div class="task-meta"><span class="tool-chip">B2 · Optimisation de l’antireflet</span></div></div>
+<p class="context">Pour un objectif utilisé en lumière blanche, le réglage de B1 convient-il encore ? Affichez <em>R</em> de 400 à 750 nm et situez 550 nm sur la courbe.</p>
+<ol class="steps"><li class="step" id="qB2-1">
+<span class="step-id">B2.1</span>
+<div class="step-body">
+<p>Choisissez le mérite R moyen 400–750 nm (AR). Vérifiez la fenêtre et relevez le Mérite actuel pour votre couple de B1. Le mérite est ici la moyenne des facteurs de réflexion calculés tous les 10 nm. Chaque longueur d’onde a le même poids.</p>
+<p>Pour comparer vos essais, partez ensuite de H et L à 150 nm chacune. Gardez air → BK7 à 0°, face arrière décochée et les deux couches libres. Relevez le mérite avant et après Optimiser les épaisseurs.</p>
+<table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Ordre du dépôt</th><th scope="col">Couches</th><th scope="col"><em>R</em> moyen (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Votre couple de B1</th><td>H L</td><td>2</td><td>…</td></tr>
+<tr><th scope="row">Départ à 150 nm par couche</th><td>H L</td><td>2</td><td>…</td></tr>
+<tr><th scope="row">Après BFGS</th><td>…</td><td>…</td><td>…</td></tr>
+<tr><th scope="row">Après insertion et BFGS (bonus)</th><td>…</td><td>…</td><td>…</td></tr>
+</tbody></table>
+<p>Chiffrez la diminution en points par rapport au départ commun et comparez à B1, même si le critère affiché reste hors d’atteinte.</p>
+</div>
+</li>
+<li class="step" id="qB2-2">
+<span class="step-id">B2.2</span>
+<div class="step-body">
+<p><span class="bonus">Bonus</span> Si vous pouviez ajouter une couche, à quel endroit serait-elle utile ? Laissez le matériau sur Automatique et cliquez sur Analyser l’aiguille. Notez le matériau proposé et la profondeur en nm depuis le substrat. Si l’insertion est favorable, cliquez sur Insérer + optimiser par BFGS. Complétez le tableau et chiffrez le gain supplémentaire. Sinon, expliquez le diagnostic.</p>
+</div>
+</li></ol>
+</article>
+<div class="transition" id="r4"><h3>R4 · Que peut modifier l’optimiseur ?</h3>
+<p>À nombre et ordre de couches fixés, la méthode <a href="https://fr.wikipedia.org/wiki/M%C3%A9thode_de_Broyden-Fletcher-Goldfarb-Shanno">BFGS</a> ajuste les épaisseurs libres. Deux points de départ peuvent conduire à deux minima locaux différents. En <a href="#d2">D2</a>, vous ne laisserez varier que les trois dernières épaisseurs.</p>
+<p>Le logiciel essaie une aiguille d’épaisseur δ = 0.1 nm à différentes profondeurs <em>z</em>. Si le défaut passe de <em>J</em>₀ à <em>J</em><sub>δ</sub>(<em>z</em>), la sensibilité π(<em>z</em>) = [<em>J</em>₀ − <em>J</em><sub>δ</sub>(<em>z</em>)]/δ est positive là où l’insertion réduit le défaut.</p><figure class="figure croquis-aiguilles">
+      <img src="figures/croquis-aiguilles.png" alt="Exemple schématique d’insertion de H dans L avec une aiguille de 0.1 nm et courbe de sensibilité pi de z avec maximum en z étoile, suivi du cycle en 3 étapes : BFGS seul, insertion par scission, puis BFGS global.">
+      <figcaption>Exemple fictif. L’insertion de H partage une couche L en deux. Le nombre de couches augmente de deux.</figcaption>
+    </figure></div>
+<p>Joignez le tableau et votre conclusion à Word. Avec ces mêmes matériaux, comment obtenir maintenant une forte réflexion ?</p>
+</section>
+
+<section class="part s1" id="miroirs" aria-labelledby="titre-miroirs">
+<div class="sheet-kicker"><span class="badge s1">Séance 1</span><span class="badge soft s1">Chapitre 2 · Miroir de Bragg</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-miroirs">Comment renforcer les réflexions successives ?</h2>
+<p class="context">Aux interfaces H/L puis L/H, le saut de phase à la réflexion change de π. Dans une couche quart d’onde, l’aller-retour apporte également π à <em>λ</em>₀. Les ondes réfléchies s’ajoutent donc en phase. Que prévoyez-vous au centre de la bande si vous ajoutez une période ?</p>
+<article class="task" id="b3">
+<div class="task-head"><div class="task-title"><span class="task-code">B3</span><h3>Ajouter des périodes au miroir</h3></div>
+<div class="task-meta"><span class="tool-chip">B3–B4 · Miroir de Bragg</span><a class="ref-link" href="#r1">R1 · p. 2</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p>Gardez air → BK7, face arrière décochée, λ₀ réf. = 550 nm et les deux angles à 0°. Affichez <em>R</em> seul, Moyenne S/P, de 350 à 850 nm. Réglez Repère horizontal (%) à 90.</p>
+<ol class="steps"><li class="step" id="qB3-1">
+<span class="step-id">B3.1</span>
+<div class="step-body">
+<p>Dans Formule symbolique, <code>(HL)^3 H</code> répète trois fois le motif HL puis ajoute H, du substrat vers l’air. Cliquez sur Appliquer. Relevez les deux épaisseurs dans Phys.(nm). Pourquoi diffèrent-elles alors que chaque couche vaut 1 QWOT ?</p>
+</div>
+</li>
+<li class="step" id="qB3-2">
+<span class="step-id">B3.2</span>
+<div class="step-body">
+<p>Appliquez successivement les formules du tableau. Relevez le maximum de <em>R</em> autour de 550 nm. Pour 7 et 13 couches, partez de 550 nm et cherchez le premier franchissement de 90 % de chaque côté. Calculez la largeur de la bande continue où <em>R</em> ≥ 90 %.</p>
+<table>
+<thead><tr><th scope="col">Formule</th><th scope="col">Couches</th><th scope="col"><em>R</em><sub>max</sub> (%)</th><th scope="col">λ₁ / λ₂ (nm)</th><th scope="col">Largeur (nm)</th><th scope="col">Après la mesure</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>(HL)^3 H</code></th><td>7</td><td>…</td><td>… / …</td><td>…</td><td>Mémoriser la courbe</td></tr>
+<tr><th scope="row"><code>(HL)^4 H</code></th><td>9</td><td>…</td><td>–</td><td>–</td><td>Mémoriser la courbe</td></tr>
+<tr><th scope="row"><code>(HL)^5 H</code></th><td>11</td><td>…</td><td>–</td><td>–</td><td>Mémoriser la courbe</td></tr>
+<tr><th scope="row"><code>(HL)^6 H</code></th><td>13</td><td>…</td><td>… / …</td><td>…</td><td>Image (4 courbes)</td></tr>
+</tbody></table>
+</div>
+</li>
+<li class="step" id="qB3-3">
+<span class="step-id">B3.3</span>
+<div class="step-body">
+<p>Insérez la superposition et le tableau dans Word. De 7 à 13 couches, quel gain obtenez-vous sur le maximum et sur la largeur ? Quelle contrepartie voyez-vous pour le dépôt ?</p>
+</div>
+</li></ol>
+</article>
+<article class="task" id="b4">
+<div class="task-head"><div class="task-title"><span class="task-code">B4</span><h3>Incliner le miroir à 13 couches</h3></div>
+<div class="task-meta"><span class="tool-chip">B3–B4 · Miroir de Bragg</span><a class="ref-link" href="#r1">R1 · p. 2</a></div></div>
+<p class="context">Dans une couche, le déphasage dépend de <em>nd</em> cos θ<sub>couche</sub>/<em>λ</em>. Quand vous inclinez le miroir, dans quel sens <em>λ</em> doit-elle varier pour retrouver le même déphasage ?</p>
+<ol class="steps"><li class="step" id="qB4-1">
+<span class="step-id">B4.1</span>
+<div class="step-body">
+<p>Cliquez sur Effacer Mém. Gardez θ₀ réf. à 0° pour conserver les épaisseurs déposées. Modifiez seulement l’angle d’incidence du calcul.</p>
+<div class="angles">
               <figure><img src="figures/capture-reference.png" alt="Angle de référence des QWOT réglé à zéro degré."><figcaption>Gardez θ₀ réf. à 0°.</figcaption></figure>
               <figure><img src="figures/capture-incidence.png" alt="Curseur d’incidence du calcul placé à 45 degrés."><figcaption>Réglez l’incidence du calcul à 45°.</figcaption></figure>
             </div>
-            <p>Cochez <strong>Pola S</strong> et <strong>Pola P</strong>, décochez <strong>Moyenne S/P</strong>. Pour chaque polarisation, mesurez les deux bords de la bande à 90&nbsp;%. Calculez son centre (<em>λ</em>₁ + <em>λ</em>₂)/2. Si le maximum reste sous 90&nbsp;%, indiquez sa valeur et l’absence de bande à ce seuil. <strong>Enregistrez l’image S/P à 45° avant de continuer.</strong></p>
-            <p class="question">Comparez les centres à celui du même miroir à 0°. Expliquez le sens du décalage. Le <a href="https://fr.wikipedia.org/wiki/D%C3%A9phasage">déphasage</a> dépend de <em>n</em> · <em>d</em> · cos <em>θ</em><sub>couche</sub>/<em>λ</em>, où <em>θ</em><sub>couche</sub> est l’angle dans la couche.</p>
-          </div>
-        </li>
-        <li class="step" id="qB3-2">
-          <span class="step-id">B3.2</span>
-          <div class="step-body">
-            <p><span class="bonus">Bonus</span> Revenez à 0°. Appliquez <code>0.5H L (HL)^5 0.5H</code> pour diviser par deux les épaisseurs des couches 1 et 13. Affichez <em>T</em>. Quel type de filtrage observez-vous&nbsp;?</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Les quatre spectres superposés à 0°, la figure S/P à 45° et le tableau de B2. Notez le seuil sur les deux figures.</div>
-      <p class="role-swap"><strong>À 3&nbsp;h&nbsp;30, passez à <a href="#c1">C1.1 page&nbsp;9</a>.</strong> La fiche R4 de la page suivante servira en séance 2.</p>
-    </article>
-  </section>
+<p>Cochez Pola S et Pola P, décochez Moyenne S/P. Pour chaque polarisation, relevez les bords à 90 % et calculez le centre (λ₁ + λ₂)/2. Si le maximum reste sous 90 %, relevez-le et indiquez l’absence de bande à ce seuil. Comparez au centre à 0° et à votre prévision. Joignez la courbe S/P avec son seuil.</p>
+</div>
+</li>
+<li class="step" id="qB4-2">
+<span class="step-id">B4.2</span>
+<div class="step-body">
+<p><span class="bonus">Bonus</span> Revenez à 0°. Appliquez <code>0.5H L (HL)^5 0.5H</code> pour diviser par deux les épaisseurs des couches extrêmes. Affichez <em>T</em>. Quel type de filtrage obtenez-vous ?</p>
+</div>
+</li></ol>
+</article>
+<p class="transition">Revenez au miroir de B3 à incidence normale. Que devient sa transmission si vous modifiez cette fois la seule couche centrale ?</p>
+</section>
 
-  <section class="sheet repere-sheet s2-accent" id="r4" aria-labelledby="titre-r4">
-    <div class="sheet-kicker">
-      <span class="badge s2">Fiche R4</span>
-      <span class="badge soft s2">Repère · Activités C3 et D2</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-r4">Que peut modifier l’optimiseur&nbsp;?</h2>
-    <p class="repere"><strong>Le mérite est la grandeur que le logiciel cherche à améliorer.</strong> En <a href="#c3">C3</a>, vous cherchez à diminuer la réflectance moyenne de 400 à 750&nbsp;nm. En <a href="#d2">D2</a>, vous cherchez à augmenter le facteur de réjection <em>Q</em><sub>r</sub>.</p>
-    <h3>1 · Régler les épaisseurs sans changer la formule</h3>
-    <p>L’algorithme <a href="https://fr.wikipedia.org/wiki/M%C3%A9thode_de_Broyden-Fletcher-Goldfarb-Shanno">BFGS</a> ajuste les épaisseurs libres. Il conserve le nombre et l’ordre des couches. Il peut s’arrêter à un optimum local qui dépend du point de départ. Comparez les valeurs avant et après le calcul.</p>
-    <h3>2 · En C3.2 seulement, essayer une nouvelle couche <span class="bonus">Bonus</span></h3>
-    <p>La méthode des aiguilles teste une couche très fine, d’épaisseur <em>δ</em> = 0,1&nbsp;nm, à diverses profondeurs <em>z</em> depuis le substrat. Le logiciel compare le défaut initial <em>J</em>₀ au défaut <em>J</em><sub>δ</sub>(<em>z</em>) après insertion. Si π(<em>z</em>) = [<em>J</em>₀ − <em>J</em><sub>δ</sub>(<em>z</em>)]/<em>δ</em> est positif, le défaut diminue.</p>
-    <figure class="figure croquis-aiguilles">
-      <img src="figures/croquis-aiguilles.png" alt="Exemple schématique d’insertion de H dans L avec une aiguille de 0,1 nm et courbe de sensibilité pi de z avec maximum en z étoile, suivi du cycle en 3 étapes : BFGS seul, insertion par scission, puis BFGS global.">
-      <figcaption><strong>Exemple fictif.</strong> Ici, H coupe une couche L en deux. Une couche devient trois, soit deux couches de plus avant le réajustement par BFGS. Votre calcul peut proposer un autre matériau à une autre profondeur. Notez la proposition affichée par votre logiciel.</figcaption>
-    </figure>
-    <h3>3 · En D2, contrôler les verrous avant de lancer BFGS</h3>
-    <div class="verrous">
-      <figure><img src="figures/capture-couches.png" alt="Champ Numéros rempli avec 16-18, trois couches variables."><figcaption>Choisissez « Couches spécifiques ». Saisissez <code>16-18</code>.</figcaption></figure>
-      <figure><img src="figures/capture-verrous.png" alt="Ligne 15 cochée et lignes 16, 17 et 18 sur fond vert avec Figer décoché."><figcaption>Dans « Figer », 1 à 15 restent cochées. Seules les trois lignes vertes sont libres.</figcaption></figure>
-    </div>
-    <p class="notice"><strong>Filtre Fresnel</strong> · Gardez les 18 couches dans le même ordre. Utilisez uniquement <strong>Optimiser les épaisseurs</strong> sur les couches 16 à 18. Retour à <a href="#c3">C3 page&nbsp;10</a> ou <a href="#d2">D2 page&nbsp;11</a>.</p>
-  </section>
+<section class="part s1" id="partie-c" aria-labelledby="titre-partie-c">
+<div class="sheet-kicker"><span class="badge s1">Séance 1</span><span class="badge soft s1">Chapitre 2 · Du miroir à la cavité</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-partie-c">Que change une seule couche au milieu du miroir ?</h2>
+<p class="context">Vous avez étudié la réflexion à 550 nm en ajoutant des couches quart d’onde. Conservez les six premières et les six dernières couches. Au milieu, remplacez le quart d’onde de ZnS par une demi-onde du même matériau.</p>
+<figure class="layers-compare"><strong>Le miroir de B3</strong><div class="layer-strip"><span class="medium">BK7</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="mid">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="medium">Air</span></div><strong>Le même empilement après modification de la couche 7</strong><div class="layer-strip"><span class="medium">BK7</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="mid double">2H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="l">L</span><span class="h">H</span><span class="medium">Air</span></div><figcaption>Le dépôt commence contre le verre, à gauche. La lumière arrive de l’air, à droite. Les largeurs représentent les épaisseurs géométriques à la même échelle.</figcaption></figure>
+<article class="task" id="c1">
+<div class="task-head"><div class="task-title"><span class="task-code">C1</span><h3>Du miroir à la cavité de Fabry-Pérot</h3></div>
+<div class="task-meta"><span class="tool-chip">C1.1 · Couche centrale</span><a class="ref-link" href="#r2">R2 · p. 3</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p class="context">Reprenez votre observation de A3 avec une demi-onde. À 550 nm, que prévoyez-vous pour la lumière transmise par le second empilement ? Formulez votre hypothèse avant de modifier la couche.</p>
+<ol class="steps"><li class="step" id="qC1-1">
+<span class="step-id">C1.1</span>
+<div class="step-body">
+<ol class="actions">
+<li>Ouvrez C1.1 · Couche centrale. Rétablissez Spectre λ de 430 à 700 nm, pas de 0.1 nm, air → BK7, λ₀ réf. = 550 nm, les deux angles à 0°, face arrière décochée. Désactivez le repère et effacez les courbes en mémoire s’il en reste.</li>
+<li>Appliquez <code>(HL)^6 H</code>. Affichez <em>T</em> seul en Moyenne S/P. À l’aide du bouton λ₀, relevez <em>T</em> à 550 nm. Cliquez sur Mémoriser la courbe.</li>
+<li>À la ligne 7, remplacez 1 par 2 en gardant QWOT. Validez par Entrée. Relevez de nouveau <em>T</em> à 550 nm. Enregistrez la superposition avec Image.</li>
+</ol>
+<p>Comparez les deux transmissions à celle du verre nu obtenue en A2.1. Le changement observé à 550 nm se retrouve-t-il sur toute la bande réfléchissante ?</p>
+<p>De part et d’autre de la couche centrale, repérez les deux miroirs. Appuyez-vous sur les allers-retours représentés en R2 pour expliquer ce que vous observez au voisinage de 550 nm.</p>
+</div>
+</li></ol>
+</article>
+<p class="notice"><strong>Fin de la séance 1.</strong> Dans Word, joignez les deux spectres superposés, indiquez ce que vous aviez prévu et expliquez votre observation. Conservez la formule <code>(HL)^3 2H (LH)^3</code> et enregistrez vos documents.</p>
+<p>Pour isoler une raie, vous chercherez à réduire la largeur du pic transmis. Modifieriez-vous les miroirs ou la cavité ? <a href="#reprise">Reprenez en C1.2 à la séance suivante.</a></p>
+</section>
 
-  <section class="part s1" id="partie-c" aria-labelledby="titre-partie-c">
-    <div class="sheet-kicker">
-      <span class="badge s1">Séance 1</span>
-      <span class="badge soft s1">3&nbsp;h&nbsp;30 – 4&nbsp;h · Chapitre 2</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-partie-c">Mesurer quatre cavités de Fabry-Pérot</h2>
-    <article class="task" id="c1">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">C1</span><h3>Trouver les bords du pic central</h3></div>
-        <div class="task-meta"><span class="tool-chip">C1–C2 · Fabry-Pérot</span><a class="ref-link" href="#r2">R2 · p.&nbsp;3</a><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <p>Dans le simulateur, ouvrez <strong>C1–C2</strong> sous « Séance 2 ». Une cavité (2H ou 4H) sépare deux miroirs. Le nombre après <code>^</code> donne le nombre de répétitions du motif entre parenthèses.</p>
-      <ol class="steps">
-        <li class="step" id="qC1-1">
-          <span class="step-id">C1.1</span>
-          <div class="step-body">
-            <p><strong>Spectre λ · 430–700&nbsp;nm · pas 0,1&nbsp;nm · λ₀ réf. = 550&nbsp;nm.</strong> Air → BK7, deux angles à 0°, face arrière décochée. Affichez <em>T</em> seul. Copiez chaque formule dans <strong>Formule symbolique</strong> puis cliquez sur <strong>Appliquer</strong>.</p>
-            <p>Pour chaque ligne, relevez <strong>le maximum du pic proche de 550&nbsp;nm</strong>, même si la transmission est plus élevée ailleurs. Divisez-le par deux. Entrez ce nombre dans <strong>Repère horizontal (%)</strong> et lisez les deux premiers croisements autour du pic. <strong>Enregistrez chaque image avant de changer de formule.</strong></p>
-            <table class="cavites">
-                          <thead><tr><th scope="col">Formule à copier</th><th scope="col">Couches</th><th scope="col"><em>T</em><sub>max</sub> (%)</th><th scope="col"><em>λ</em>₁ (nm)</th><th scope="col"><em>λ</em>₂ (nm)</th><th scope="col"><em>λ</em>₂ − <em>λ</em>₁ (nm)</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row"><code>(HL)^3 2H (LH)^3</code></th><td>13</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row"><code>(HL)^3 4H (LH)^3</code></th><td>13</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row"><code>(HL)^4 2H (LH)^4</code></th><td>17</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row"><code>(HL)^4 4H (LH)^4</code></th><td>17</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-                          </tbody>
-            </table>
-            <p class="question">Comment obtenir un pic plus étroit&nbsp;? Comparez deux lignes qui diffèrent par un seul paramètre. Citez les deux largeurs et précisez ce que vous avez modifié.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>Fin de la séance 1</strong> · Insérez le tableau, les deux courbes comparées et votre réponse dans Word. Enregistrez Word et Excel. Gardez cette page pour la reprise.</div>
-      <div class="reprise"><span class="badge s2">Séance 2</span> <strong>0 – 25&nbsp;min · Exploiter le premier spectre dans Excel</strong></div>
-      <div class="s2">
-      <ol class="steps">
-        <li class="step" id="qC1-2">
-          <span class="step-id">C1.2</span>
-          <div class="step-body">
-            <p><strong>Reprenez les réglages ci-dessus</strong> et appliquez <code>(HL)^3 2H (LH)^3</code> (13 couches).</p>
-            <ol class="actions">
-              <li>Cliquez sur <strong>CSV spectre</strong>. Si la fenêtre s’ouvre, choisissez le séparateur décimal de votre Excel et <strong>Exporter 430–700&nbsp;nm</strong>. Ouvrez le CSV dans Excel.</li>
-              <li>Vérifiez <code>Longueur_d_onde_nm</code> en <strong>A1</strong> et <code>T_moy</code> en <strong>E1</strong>. Si tout est en A, utilisez <strong>Données → À partir d’un fichier texte/CSV</strong> avec le délimiteur <strong>point-virgule</strong>.</li>
-              <li>Dans le CSV, tapez <strong>A2:A2702</strong> dans la zone Nom à gauche de la barre de formule. Appuyez sur Entrée. Copiez les longueurs d’onde sans l’en-tête et collez-les en <strong>Spectres!B9</strong> du classeur IUT. Vérifiez B9 = 430 et B2709 = 700.</li>
-              <li>Retournez dans le CSV. Copiez <strong>E2:E2702</strong> (<code>T_moy</code>). Collez en <strong>Spectres!C9</strong>. Vérifiez que C9 reprend E2 et que <strong>H6 = 541</strong>.</li>
-            </ol>
-            <figure class="excel"><img src="figures/capture-spectres.png" alt="Extrait de Spectres après les deux collages. B9 et C9 sont les premières données, H6 compte 541 points."><figcaption>Spectres · Excel retient un point sur cinq, soit 541 points au pas de 0,5&nbsp;nm. Si H6 diffère, vérifiez les 2 701 lignes sans en-tête et les deux colonnes.</figcaption></figure>
-          </div>
-        </li>
-        <li class="step" id="qC1-3">
-          <span class="step-id">C1.3</span>
-          <div class="step-body">
-            <p>Dans <strong>Bandes</strong>, recopiez la formule <strong>MOYENNE.SI.ENS</strong> de <strong>E9</strong> jusqu’en <strong>E11</strong>. Chaque moyenne <em>T̄</em> inclut les deux bornes de sa bande. En <strong>E13</strong>, traduisez en formule Excel le facteur de réjection <strong><em>Q</em><sub>r</sub> = 2 <em>T̄</em><sub>passante</sub> / (<em>T̄</em><sub>bleu</sub> + <em>T̄</em><sub>rouge</sub>)</strong>, sans unité.</p>
-            <p>Dans Word, donnez les trois moyennes en&nbsp;%, <em>Q</em><sub>r</sub> et expliquez pourquoi la moyenne de la bande passante diffère du maximum du pic.</p>
-          </div>
-        </li>
-      </ol>
-      </div>
-    </article>
-  </section>
+<section class="part s2" id="conception" aria-labelledby="titre-conception">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Reprise · Chapitre 2</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-conception">Comment isoler une raie du spectre ?</h2>
+<article class="task" id="reprise">
+<div class="task-head"><div class="task-title"><span class="task-code">C1</span><h3>Régler la largeur du pic transmis</h3></div>
+<div class="task-meta"><span class="tool-chip">C1.2 · Largeur du pic</span><a class="ref-link" href="#r1">R1 · p. 2</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p class="context">Rouvrez le compte rendu à la figure de C1.1. Si les miroirs réfléchissent davantage, la lumière effectue en moyenne plus d’allers-retours dans la cavité. Un petit écart à la résonance se cumule alors sur davantage de trajets. Quel effet attendez-vous sur la largeur du pic ?</p>
+<ol class="steps"><li class="step" id="qC1-2">
+<span class="step-id">C1.2</span>
+<div class="step-body">
+<p>Ouvrez C1.2 · Largeur du pic. Effacez les courbes mémorisées. Vérifiez Spectre λ de 430 à 700 nm au pas de 0.1 nm, air → BK7, λ₀ réf. = 550 nm, deux angles à 0°, face arrière décochée, <em>T</em> seul en Moyenne S/P.</p>
+<p>Copiez chaque formule dans Formule symbolique puis cliquez sur Appliquer. Relevez le maximum du pic proche de 550 nm, même si <em>T</em> est plus élevé ailleurs. Entrez la moitié de ce maximum dans Repère horizontal (%). Lisez les deux premiers croisements de part et d’autre du pic. Enregistrez chaque image avant de changer de formule.</p>
+<table>
+<thead><tr><th scope="col">Formule</th><th scope="col">Couches</th><th scope="col"><em>T</em><sub>max</sub> (%)</th><th scope="col">λ₁ (nm)</th><th scope="col">λ₂ (nm)</th><th scope="col">λ₂ − λ₁ (nm)</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>(HL)^3 2H (LH)^3</code></th><td>13</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><th scope="row"><code>(HL)^3 4H (LH)^3</code></th><td>13</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><th scope="row"><code>(HL)^4 2H (LH)^4</code></th><td>17</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><th scope="row"><code>(HL)^4 4H (LH)^4</code></th><td>17</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+</tbody></table>
+<p>Comparez d’abord deux cavités identiques dont les miroirs diffèrent, puis deux cavités différentes entre les mêmes miroirs. Dans Word, joignez le tableau et deux courbes qui illustrent l’une de ces comparaisons. Quel réglage retenez-vous pour affiner le pic ?</p>
+</div>
+</li></ol>
+</article>
+<article class="task" id="c2">
+<div class="task-head"><div class="task-title"><span class="task-code">C2</span><h3>Sélectionner une raie à 600 nm</h3></div>
+<div class="task-meta"><span class="tool-chip">C2 · Passe-bande à 600 nm</span><a class="ref-link" href="#r1">R1 · p. 2</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p class="context">Vous souhaitez transmettre une raie à 600 nm. À partir du tableau précédent, choisissez la formule que vous essaierez en premier et justifiez ce choix.</p>
+<ol class="steps"><li class="step" id="qC2-1">
+<span class="step-id">C2.1</span>
+<div class="step-body">
+<p>Passez λ₀ réf. de 550 à 600 nm. Cette commande recalcule les épaisseurs géométriques des couches saisies en QWOT. Le bouton λ₀ du graphe déplace seulement le curseur. Gardez air → BK7, les deux angles à 0° et la face arrière décochée. Affichez <em>T</em> de 590 à 610 nm au pas de 0.1 nm.</p>
+<p>Appliquez la formule choisie, puis modifiez soit le nombre de périodes des deux miroirs, soit la cavité (2H ou 4H). À chaque essai, réglez de nouveau le repère à <em>T</em><sub>max</sub>/2 et relevez λ₁ et λ₂.</p>
+<table>
+<thead><tr><th scope="col">Grandeur</th><th scope="col">Calcul (nm)</th><th scope="col">Objectif</th></tr></thead>
+<tbody>
+<tr><th scope="row">Centre du pic</th><td>(λ₁ + λ₂)/2</td><td>600 nm à la précision de lecture</td></tr>
+<tr><th scope="row">Largeur à mi-hauteur</th><td>λ₂ − λ₁</td><td>De 1 à 3 nm, bornes incluses</td></tr>
+</tbody></table>
+</div>
+</li>
+<li class="step" id="qC2-2">
+<span class="step-id">C2.2</span>
+<div class="step-body">
+<p>Présentez au moins deux essais avec le seuil en %, les deux longueurs d’onde, le centre et la largeur. Donnez la formule retenue, son nombre de couches et le spectre avec son repère.</p>
+<p><span class="bonus">Bonus</span> En élargissant la recherche à d’autres nombres de périodes et à d’autres épaisseurs de cavité, pouvez-vous satisfaire les deux conditions avec moins de couches ?</p>
+</div>
+</li></ol>
+</article>
+<p class="transition">Un pic étroit permet de sélectionner une raie. Si la lumière utile occupe toute une bande, que vaut encore ce critère de choix ?</p>
+</section>
 
-  <section class="part s2" id="conception" aria-labelledby="titre-conception">
-    <div class="sheet-kicker">
-      <span class="badge s2">Séance 2</span>
-      <span class="badge soft s2">0&nbsp;h&nbsp;25 – 1&nbsp;h&nbsp;15 · Chapitre 2</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-conception">Concevoir un passe-bande à 600&nbsp;nm</h2>
-    <article class="task" id="c2">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">C2</span><h3>Viser une largeur de 1 à 3&nbsp;nm</h3></div>
-        <div class="task-meta"><span class="tool-chip">C1–C2 · Fabry-Pérot · 30&nbsp;min</span><a class="ref-link" href="#r1">R1 · p.&nbsp;2</a><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <p class="role-swap"><strong>Changez λ₀ réf. de 550 à 600&nbsp;nm.</strong> Ce réglage fixe les épaisseurs des couches en&nbsp;QWOT. Le bouton λ₀ du graphique déplace seulement le curseur.</p>
-      <ol class="steps">
-        <li class="step" id="qC2-1">
-          <span class="step-id">C2.1</span>
-          <div class="step-body">
-            <p><strong>Gardez les deux angles à 0°</strong>, le sens air → BK7 et la face arrière décochée. Affichez <em>T</em> entre 590 et 610&nbsp;nm au pas de 0,1&nbsp;nm. Reprenez les formules de <a href="#c1">C1.1 page&nbsp;9</a>.</p>
-            <p>À chaque essai, changez <strong>soit le nombre de périodes des deux miroirs, soit la cavité</strong> (2H ou 4H). Appliquez la formule et vérifiez que le pic est visible. Recalculez le niveau du repère à partir de ce pic.</p>
-            <p>Relevez <em>λ</em>₁ et <em>λ</em>₂ à <em>T</em><sub>max</sub>/2. Le filtre doit respecter les deux conditions suivantes.</p>
-            <table>
-                          <thead><tr><th scope="col">Grandeur à vérifier</th><th scope="col">Calcul (nm)</th><th scope="col">Objectif</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Centre du pic</th><td>(<em>λ</em>₁ + <em>λ</em>₂)/2</td><td>600&nbsp;nm à la précision de lecture</td></tr>
-                            <tr><th scope="row">Largeur à mi-hauteur</th><td><em>λ</em>₂ − <em>λ</em>₁</td><td>Entre 1 et 3&nbsp;nm, bornes incluses</td></tr>
-                          </tbody>
-            </table>
-          </div>
-        </li>
-        <li class="step" id="qC2-2">
-          <span class="step-id">C2.2</span>
-          <div class="step-body">
-            <p><strong>Complétez votre compte rendu.</strong> Donnez au moins deux essais, puis la formule retenue et son nombre de couches. Pour chaque essai, indiquez le seuil en&nbsp;%, les deux longueurs d’onde, le centre et la largeur. Insérez le spectre retenu avec son repère.</p>
-            <p><span class="bonus">Bonus</span> En élargissant la recherche à d’autres nombres de périodes et à d’autres épaisseurs de cavité, pouvez-vous satisfaire les deux conditions avec moins de couches&nbsp;?</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-    <div class="role-swap"><strong>À 55&nbsp;min, passez à C3.</strong> Enregistrez la figure à 600&nbsp;nm avant de repartir de zéro.</div>
-    <article class="task" id="c3">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">C3</span><h3>Améliorer un antireflet</h3></div>
-        <div class="task-meta"><span class="tool-chip">C3 · Méthode des aiguilles · 20&nbsp;min</span><a class="ref-link" href="#r4">R4 · p.&nbsp;8</a></div>
-      </div>
-      <p>Le <strong>mérite</strong> est la grandeur que le logiciel cherche à améliorer. Ici, on veut diminuer <strong><em>R</em> moyen de 400 à 750&nbsp;nm</strong>. Il faut donc juger toute la bande.</p>
-      <ol class="steps">
-        <li class="step" id="qC3-1">
-          <span class="step-id">C3.1</span>
-          <div class="step-body">
-            <p>Cliquez sur <strong>Repartir de zéro</strong>. Vérifiez air → BK7 à 0°. Appliquez <code>H L</code>, passez les deux unités en <strong>nm</strong> puis entrez <strong>150&nbsp;nm pour chaque couche</strong>. Choisissez le mérite <strong>R moyen 400–750&nbsp;nm (AR)</strong>. Vérifiez que les deux couches sont libres.</p>
-            <p>Relevez le <strong>Mérite actuel</strong> avant et après <strong>Optimiser les épaisseurs</strong> (BFGS). Complétez les deux premières lignes. Même si « critère non respecté » s’affiche, chiffrez le gain en points de réflectance et poursuivez.</p>
-            <table>
-                          <thead><tr><th scope="col">Étape</th><th scope="col">Ordre des matériaux</th><th scope="col">Couches</th><th scope="col"><em>R</em> moyen (%)</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Départ à 150&nbsp;nm</th><td>H L</td><td>2</td><td>…</td></tr>
-                            <tr><th scope="row">Après BFGS</th><td>…</td><td>…</td><td>…</td></tr>
-                            <tr><th scope="row">Après insertion et BFGS · bonus</th><td>…</td><td>…</td><td>…</td></tr>
-                          </tbody>
-            </table>
-          </div>
-        </li>
-        <li class="step" id="qC3-2">
-          <span class="step-id">C3.2</span>
-          <div class="step-body">
-            <p><span class="bonus">Bonus</span> Laissez le matériau sur <strong>Automatique</strong>. Cliquez sur <strong>Analyser l’aiguille</strong>. Notez le matériau proposé et la profondeur en&nbsp;nm depuis le substrat. Si l’insertion est favorable, cliquez sur <strong>Insérer + optimiser par BFGS</strong> et complétez la dernière ligne. Quel gain supplémentaire obtenez-vous&nbsp;? Sinon, notez le diagnostic affiché.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Le tableau de C3 et votre conclusion. À 1&nbsp;h&nbsp;15, terminez le chapitre 2 et gardez le classeur ouvert.</div>
-    </article>
-  </section>
+<section class="part s2" id="bandes" aria-labelledby="titre-bandes">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Chapitre 2 · Exploitation dans Excel</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-bandes">Que transmet le filtre sur toute une bande ?</h2>
+<p class="context">Revenons au premier filtre à 550 nm. À l’Institut Fresnel, on souhaite transmettre la lumière de 535 à 565 nm et la rejeter de part et d’autre de cette bande. Comparez les 30 nm de la bande utile à la largeur que vous avez mesurée en C1.2. Que prévoyez-vous pour la transmission moyenne dans cette bande ?</p>
+<table>
+<thead><tr><th scope="col">Rôle de la bande</th><th scope="col">Rejet côté bleu</th><th scope="col">Bande passante</th><th scope="col">Rejet côté rouge</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bornes incluses</th><td>460–500 nm</td><td>535–565 nm</td><td>620–680 nm</td></tr>
+</tbody></table>
+<article class="task" id="c3">
+<div class="task-head"><div class="task-title"><span class="task-code">C3</span><h3>Exploiter le premier spectre de C1</h3></div>
+<div class="task-meta"><span class="tool-chip">C3 · Bandes et réjection</span><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p>La hauteur du pic renseigne sur une longueur d’onde. Pour juger la bande entière, vous allez attribuer le même poids à chaque point d’une grille au pas de 0.5 nm.</p>
+<ol class="steps"><li class="step" id="qC3-1">
+<span class="step-id">C3.1</span>
+<div class="step-body">
+<p>Rétablissez λ₀ réf. = 550 nm, air → BK7, incidence et référence angulaire à 0°, face arrière décochée. Affichez <em>T</em> seul de 430 à 700 nm au pas de 0.1 nm. Appliquez <code>(HL)^3 2H (LH)^3</code> (13 couches). Vérifiez que vous retrouvez le premier pic de C1.2.</p>
+<ol class="actions">
+<li>Choisissez dans Décimales le séparateur de votre tableur. Cliquez sur Copier λ et T pour Excel. Dans le classeur IUT, sélectionnez B9 de la feuille Spectres puis collez les deux colonnes ensemble, sans en-tête.</li>
+<li>Vérifiez que λ va de 430 en B9 à 700 en B2709 et que <em>T</em> est en colonne C, en %. Calculez <code>=B10-B9</code> dans une cellule vide. Quel est le pas du spectre ? Vérifiez H6 = 541.</li>
+<li>Si le collage échoue, utilisez Spectre XLSX / CSV (<a href="#r3">R3</a>). Dans le fichier téléchargé, tapez <code>A2:A2702</code> dans la zone Nom à gauche de la barre de formule et validez. Copiez ces valeurs de λ en <code>Spectres!B9</code>, puis celles de E2:E2702 (<code>T_moy</code>) en <code>Spectres!C9</code>.</li>
+</ol>
+<figure class="excel"><img src="figures/capture-spectres.png" alt="Extrait de Spectres après les deux collages. B9 et C9 sont les premières données, H6 compte 541 points."><figcaption>Spectres · Excel retient un point sur cinq, soit 541 points au pas de 0.5&nbsp;nm. Si H6 diffère, vérifiez les 2701 lignes sans en-tête et les deux colonnes.</figcaption></figure>
+</div>
+</li>
+<li class="step" id="qC3-2">
+<span class="step-id">C3.2</span>
+<div class="step-body">
+<p>Dans Bandes, examinez les deux conditions de la formule en E9. Recopiez-la jusqu’en E11. Comparez la moyenne en E10 au maximum du pic et expliquez l’écart à partir du spectre.</p>
+<p>Les deux bandes de rejet ont des largeurs différentes. Pour leur donner le même poids, le facteur de réjection compare la transmission utile à la moyenne des deux rejets.</p>
+<p><code class="prescription">Q<sub>r</sub> = 2 T̄<sub>passante</sub> / (T̄<sub>bleu</sub> + T̄<sub>rouge</sub>)</code>En E13, construisez la formule à partir de E9 à E11. Ce rapport est sans unité.</p>
+</div>
+</li></ol>
+</article>
+<p class="notice">Dans Word, donnez les trois moyennes en % et le facteur de réjection. Pour le projet Fresnel, il faut simultanément <em>T̄</em><sub>passante</sub> ≥ 85 % et <em>Q</em><sub>r</sub> ≥ 30. Le premier filtre de C1 convient-il ?</p>
+<p>Comment élargir la bande transmise tout en conservant une faible transmission de part et d’autre ?</p>
+</section>
 
-  <section class="part s2" id="partie-d" aria-labelledby="titre-partie-d">
-    <div class="sheet-kicker">
-      <span class="badge s2">Séance 2</span>
-      <span class="badge soft s2">1&nbsp;h&nbsp;15 – 2&nbsp;h&nbsp;25 · Chapitre 3</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-partie-d">Calculer et améliorer le filtre Fresnel</h2>
-    <div class="role-swap"><strong>Inversez les rôles.</strong> Revenez à <strong>λ₀ réf. = 550&nbsp;nm</strong> et aux deux angles à 0°. Gardez la face arrière décochée.</div>
-    <article class="task" id="d1">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">D1</span><h3>Calculer le modèle nominal A</h3></div>
-        <div class="task-meta"><span class="tool-chip">D1–D2 · Filtre Fresnel · 40&nbsp;min</span><a class="ref-link" href="#r3">R3 · p.&nbsp;4</a></div>
-      </div>
-      <p>Voici la formule conçue avec Antonin Moreau, dans l’ordre du dépôt. Repérez les trois couches doubles <strong>2H</strong>. Chacune compte pour une seule couche.</p>
-      <code class="prescription">BK7 / H L 2H L H L H L 2H L H L H L 2H L H L / Air</code>
-      <ol class="steps">
-        <li class="step" id="qD1-1">
-          <span class="step-id">D1.1</span>
-          <div class="step-body">
-            <p><strong>Calculez avant de charger le modèle.</strong> Avec <em>n</em><sub>H</sub> et <em>n</em><sub>L</sub> à trois décimales de <a href="#qA1-3">A1.3</a>, calculez <em>d</em><sub>H</sub> = 550/(4<em>n</em><sub>H</sub>), <em>d</em><sub>L</sub> = 550/(4<em>n</em><sub>L</sub>) et 2<em>d</em><sub>H</sub> en&nbsp;nm. Remplissez <strong>Bandes!D20:D37</strong>, de la couche 1 (ZnS contre le BK7) à la couche 18 (YF₃ contre l’air).</p>
-          </div>
-        </li>
-        <li class="step" id="qD1-2">
-          <span class="step-id">D1.2</span>
-          <div class="step-body">
-            <p>Cliquez sur <strong>Charger la référence Fresnel</strong>. Comparez vos 18 valeurs à <strong>Phys.(nm)</strong> au dixième de&nbsp;nm près. Affichez <em>T</em> de 430 à 700&nbsp;nm. Cherchez <em>T</em><sub>max</sub> <strong>entre 510 et 590&nbsp;nm</strong>. Le maximum peut être décalé par rapport à 550&nbsp;nm.</p>
-            <p>Réglez le repère à <em>T</em><sub>max</sub>/2. Depuis 550&nbsp;nm, prenez la première intersection à gauche puis à droite. Un creux au-dessus du seuil reste dans la bande. Entrez le <strong>centre</strong> (<em>λ</em>₁ + <em>λ</em>₂)/2 en&nbsp;nm, la <strong>largeur à mi-hauteur</strong> <em>λ</em>₂ − <em>λ</em>₁ en&nbsp;nm et <strong><em>T</em><sub>max</sub> (%)</strong> dans <strong>Bandes!C42:C44</strong>. Enregistrez l’image de A.</p>
-          </div>
-        </li>
-        <li class="step" id="qD1-3">
-          <span class="step-id">D1.3</span>
-          <div class="step-body">
-            <p><strong class="step-lead">a · Sauvegardez A avant toute optimisation.</strong> Cliquez sur <strong>Exporter mon travail</strong>. Renommez le fichier <code>Fresnel_A.json</code>.</p>
-            <p><strong class="step-lead">b · Vérifiez le CSV.</strong> Répétez <a href="#qC1-2">C1.2</a> avec <strong>CSV spectre</strong>. Collez A2:A2702 en <strong>Spectres!D9</strong>, puis E2:E2702 en <strong>Spectres!E9</strong>. Vérifiez <strong>I6 = 541</strong>.</p>
-            <p><strong class="step-lead">c · Comparez les moyennes.</strong> Dans <strong>Bandes</strong>, copiez E9:E11 en F9:F11. Dans les trois formules copiées, remplacez <code>$H$6</code> par <code>$I$6</code> et <code>$H$9:$H$549</code> par <code>$I$9:$I$549</code>. Gardez <code>$G$9:$G$549</code> pour <em>λ</em>. Calculez <em>Q</em><sub>r</sub> en <strong>F13</strong> comme en <a href="#qC1-3">C1.3</a>.</p>
-            <table>
-                          <thead><tr><th scope="col">Grille au pas de 0,5&nbsp;nm</th><th scope="col">Rejet bleu</th><th scope="col">Passante</th><th scope="col">Rejet rouge</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Bornes incluses</th><td>460–500&nbsp;nm</td><td>535–565&nbsp;nm</td><td>620–680&nbsp;nm</td></tr>
-                          </tbody>
-            </table>
-            <p>Dans l’analyseur, cliquez sur <strong>Bandes par défaut</strong>. Reportez ses trois moyennes en <strong>G9:G11</strong>, dans cet ordre, de 0 à 100 sans le signe&nbsp;%. Vérifiez que chaque <strong>Écart (pts)</strong> est proche de zéro.</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-    <article class="task" id="d2">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">D2</span><h3>Optimiser les couches 16 à 18 pour obtenir B</h3></div>
-        <div class="task-meta"><span class="tool-chip">D1–D2 · 30&nbsp;min</span><a class="ref-link" href="#r4">R4 · p.&nbsp;8</a></div>
-      </div>
-      <ol class="steps">
-        <li class="step" id="qD2-1">
-          <span class="step-id">D2.1</span>
-          <div class="step-body">
-            <p>Choisissez <strong>Maximiser Qr (Projet Fresnel)</strong>. Vérifiez la borne basse BFGS de <strong>2&nbsp;nm</strong>. Choisissez <strong>Couches spécifiques</strong> et <code>16-18</code>. Dans <strong>Figer</strong>, vérifiez les cases cochées de 1 à 15 et les trois lignes vertes libres (<a href="#r4">capture p.&nbsp;8</a>). Cliquez sur <strong>Optimiser les épaisseurs</strong>. Vérifiez les 18 couches, leur ordre et les 15 épaisseurs fixes.</p>
-          </div>
-        </li>
-        <li class="step" id="qD2-2">
-          <span class="step-id">D2.2</span>
-          <div class="step-body">
-            <p>Dans <strong>Bandes!E35:E37</strong>, entrez les trois épaisseurs modifiées en&nbsp;nm. Mesurez comme en D1.2 le <strong>centre, la largeur à mi-hauteur et <em>T</em><sub>max</sub></strong> de B en <strong>D42:D44</strong>. Entrez les moyennes de l’analyseur (bleu, passante, rouge) en <strong>D45:D47</strong>. Calculez <em>Q</em><sub>r</sub> en <strong>D48</strong>. Un petit écart est possible si les moyennes sont arrondies. Sauvegardez l’image de B, puis cliquez sur <strong>Exporter mon travail</strong>. Renommez le fichier <code>Fresnel_B.json</code>.</p>
-          </div>
-        </li>
-        <li class="step" id="qD2-3">
-          <span class="step-id">D2.3</span>
-          <div class="step-body">
-            <p class="question">Un <em>Q</em><sub>r</sub> plus élevé garantit-il une meilleure transmission moyenne en bande passante&nbsp;? Justifiez avec la formule et vos résultats. Dans Word, insérez les deux empilements complets et comparez leurs performances aux seuils <strong><em>Q</em><sub>r</sub> ≥ 30</strong> et <strong><em>T̄</em><sub>passante</sub> ≥ 85&nbsp;%</strong>.</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-  </section>
+<section class="part s2" id="partie-d" aria-labelledby="titre-partie-d">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Chapitre 3 · Filtre de l’Institut Fresnel</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-partie-d">Que change l’association de trois cavités ?</h2>
+<p class="role-swap"><strong>Inversez les rôles.</strong> Conservez dans Excel les résultats du Fabry-Pérot de C3.</p>
+<p class="context">Dans le premier Fabry-Pérot, une seule couche 2H séparait deux miroirs. Voici l’empilement conçu avec Antonin Moreau et réalisé à l’Institut Fresnel. Vous allez en calculer le spectre nominal A.</p>
+<code class="prescription">BK7 / H L 2H L H L H L 2H L H L H L 2H L H L / Air</code>
+<article class="task" id="d1">
+<div class="task-head"><div class="task-title"><span class="task-code">D1</span><h3>Prévoir puis calculer le spectre de A</h3></div>
+<div class="task-meta"><span class="tool-chip">D1 · Filtre Fresnel</span><a class="ref-link" href="#r1">R1 · p. 2</a><a class="ref-link" href="#r3">R3 · p. 4</a></div></div>
+<p>Repérez les trois couches 2H et les couches qui les séparent. Les ondes réfléchies par chacune de ces cavités peuvent pénétrer dans les deux autres. Les résonances sont donc couplées. Quelle allure du sommet de la bande serait favorable au cahier des charges de C3 ? Esquissez-la.</p>
+<ol class="steps"><li class="step" id="qD1-1">
+<span class="step-id">D1.1</span>
+<div class="step-body">
+<p>Avant de charger le modèle, reprenez les indices de A1.3 à trois décimales. À incidence normale, calculez <em>d</em><sub>H</sub> = 550/(4<em>n</em><sub>H</sub>), <em>d</em><sub>L</sub> = 550/(4<em>n</em><sub>L</sub>) et 2<em>d</em><sub>H</sub> en nm. Complétez <code>Bandes!D20:D37</code> du substrat BK7 vers l’air. Une couche double compte pour une seule couche.</p>
+</div>
+</li>
+<li class="step" id="qD1-2">
+<span class="step-id">D1.2</span>
+<div class="step-body">
+<p>Cliquez sur Charger la référence Fresnel. Vérifiez les 18 épaisseurs dans Phys.(nm) au dixième de nm près, λ₀ réf. = 550 nm et les deux angles à 0°. Gardez la face arrière décochée. Affichez <em>T</em> de 430 à 700 nm. Comparez le profil entre 535 et 565 nm à votre esquisse.</p>
+<p>Cherchez <em>T</em><sub>max</sub> entre 510 et 590 nm. Le maximum peut être décalé par rapport à 550 nm. Réglez le repère à mi-hauteur. Partez de 550 nm et retenez le premier croisement à gauche puis à droite. Un creux au-dessus du seuil reste dans la bande.</p>
+<p>Dans <code>Bandes!C42:C44</code>, entrez le centre (λ₁ + λ₂)/2 en nm, la largeur λ₂ − λ₁ en nm puis <em>T</em><sub>max</sub> en %. Enregistrez l’image de A. Cliquez sur Exporter mon travail et conservez le fichier <code>Fresnel_A.json</code>.</p>
+</div>
+</li>
+<li class="step" id="qD1-3">
+<span class="step-id">D1.3</span>
+<div class="step-body">
+<ol class="actions">
+<li>Comme en <a href="#qC3-1">C3.1</a>, cliquez sur Copier λ et T pour Excel. Collez en <code>Spectres!D9</code>. Si vous utilisez le fichier XLSX, copiez A2:A2702 en D9 puis E2:E2702 en E9. Vérifiez I6 = 541.</li>
+<li>Dans Bandes, copiez E9:E11 en F9:F11. Remplacez dans les trois formules <code>$H$6</code> par <code>$I$6</code> et <code>$H$9:$H$549</code> par <code>$I$9:$I$549</code>. Gardez <code>$G$9:$G$549</code> pour λ. Calculez <em>Q</em><sub>r</sub> en F13 comme en C3.2.</li>
+<li>Dans l’analyseur, cliquez sur Bandes par défaut. Reportez les moyennes en G9:G11 dans l’ordre bleu, passante, rouge, de 0 à 100 sans le signe %. Vérifiez que chaque Écart (pts) est proche de zéro.</li>
+</ol>
+</div>
+</li></ol>
+</article>
+<p class="notice">Comparez dans Word le Fabry-Pérot de C3 et le filtre A. Lequel transmet le mieux la bande utile ? Appuyez votre conclusion sur les spectres et les moyennes. A satisfait-il déjà les deux exigences ?</p>
+</section>
 
-  <section class="sheet repere-sheet s2-accent" id="r5" aria-labelledby="titre-r5">
+<section class="part s2" id="amelioration" aria-labelledby="titre-amelioration">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Chapitre 3 · Choix avant dépôt</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-amelioration">Faut-il encore augmenter la réjection ?</h2>
+<p class="context">Deux filtres peuvent transmettre la même proportion de lumière utile et se comporter différemment dans les bandes de rejet. Reprenez l’expression de <em>Q</em><sub>r</sub> en <a href="#qC3-2">C3.2</a>. Dans quelles conditions ce rapport pourrait-il augmenter alors même que la transmission utile diminue ?</p>
+<article class="task" id="d2">
+<div class="task-head"><div class="task-title"><span class="task-code">D2</span><h3>Ajuster les trois dernières couches</h3></div>
+<div class="task-meta"><span class="tool-chip">D2 · Optimisation de B</span><a class="ref-link" href="#r4">R4 · p. 7</a></div></div>
+<p>En B2, vous avez modifié les épaisseurs pour diminuer la réflexion moyenne. Vous allez maintenant chercher à augmenter <em>Q</em><sub>r</sub>. Le cahier des charges impose de conserver les matériaux, leur ordre et les 18 couches. Les couches 1 à 15 ont des épaisseurs imposées.</p>
+<ol class="steps"><li class="step" id="qD2-1">
+<span class="step-id">D2.1</span>
+<div class="step-body">
+<p>Vérifiez que <code>Fresnel_A.json</code> est enregistré. Ouvrez D2 · Optimisation de B. Choisissez Maximiser Qr (Projet Fresnel). Contrôlez la borne basse BFGS de 2 nm. Choisissez Couches spécifiques et saisissez <code>16-18</code>.</p>
+<div id="verrous"><img src="figures/capture-couches.png" alt="Champ Numéros rempli avec 16-18.">
+<table><thead><tr><th>Lignes de la table</th><th>Colonne Figer</th></tr></thead><tbody><tr><th>1 à 15</th><td>Cases cochées</td></tr><tr><th>16, 17 et 18</th><td>Cases décochées, lignes vertes</td></tr></tbody></table></div>
+<p>Cliquez sur Optimiser les épaisseurs. Vérifiez le nombre et l’ordre des couches, puis les 15 épaisseurs fixes. Dans <code>Bandes!E35:E37</code>, entrez en nm les épaisseurs finales des trois couches libres. L’une d’elles peut sembler inchangée à la précision de lecture.</p>
+</div>
+</li>
+<li class="step" id="qD2-2">
+<span class="step-id">D2.2</span>
+<div class="step-body">
+<p>Pour ce modèle B, mesurez de nouveau le centre, la largeur à mi-hauteur et le maximum comme en <a href="#qD1-2">D1.2</a>. Reportez-les dans <code>Bandes!D42:D44</code>. Entrez les moyennes de l’analyseur en D45:D47 (bleu, passante, rouge). Calculez <em>Q</em><sub>r</sub> en D48. L’arrondi des moyennes peut modifier légèrement le rapport.</p>
+<p>Enregistrez l’image de B, puis cliquez sur Exporter mon travail. Conservez le fichier <code>Fresnel_B.json</code>.</p>
+</div>
+</li>
+<li class="step" id="qD2-3">
+<span class="step-id">D2.3</span>
+<div class="step-body">
+<p>Comparez les performances de A et B aux deux exigences, <em>Q</em><sub>r</sub> ≥ 30 et <em>T̄</em><sub>passante</sub> ≥ 85 %. Distinguez ce qui change dans les bandes de rejet et dans la bande utile. Votre prévision sur le facteur de réjection est-elle compatible avec les résultats ?</p>
+<p>Si le dépôt reproduisait exactement les épaisseurs calculées, quel modèle proposeriez-vous ? Inscrivez ce premier choix dans Word avec le critère qui le motive. Conservez-le pour <a href="#qD4-3">D4.3</a>.</p>
+</div>
+</li></ol>
+</article>
+<p class="notice">En B1, vous aviez modifié l’épaisseur d’une seule couche. Comparez maintenant les plus petites épaisseurs de A et B. Pour une même erreur en nm, sur quelle couche l’erreur relative sera-t-elle la plus forte ? Prévoyez la conséquence pour le dépôt.</p>
+<p>Pour éprouver cette prévision, commencez par <a href="#r5">un exemple de fabrication simulée</a>.</p>
+</section>
+
+<section class="sheet repere-sheet s2-accent" id="r5" aria-labelledby="titre-r5">
     <div class="sheet-kicker">
       <span class="badge s2">Fiche R5</span>
       <span class="badge soft s2">Repère · Activités D3 et D4</span>
       <a class="sommaire" href="#debut">Sommaire</a>
     </div>
     <h2 id="titre-r5">Un dépôt simulé, puis mille</h2>
-    <p class="repere"><strong>Imaginez 1&nbsp;000 dépôts du même filtre.</strong> Les épaisseurs varient un peu à chaque fabrication. Si 930 filtres sur 1&nbsp;000 respectent tous les critères à la fois, le rendement estimé vaut 930/1&nbsp;000 = <strong>93&nbsp;%</strong>. C’est le principe de la simulation Monte-Carlo.</p>
+    <p class="repere"><strong>Que représente un tirage ?</strong> À chaque dépôt simulé, les épaisseurs varient un peu. Si 930 filtres sur 1000 respectent tous les critères à la fois, le rendement estimé vaut 930/1000 = 93&nbsp;%. C’est le principe de la simulation Monte-Carlo.</p>
     <figure class="figure croquis">
       <img src="figures/croquis-monte-carlo-tirages.png" width="1845" height="528" alt="Un empilement nominal donne trois dépôts simulés. L’ordre des couches est le même dans chaque dépôt et leurs épaisseurs changent. Chaque dépôt est déclaré conforme ou non conforme.">
       <figcaption><strong>Un tirage représente un dépôt simulé.</strong> Le logiciel ajoute une erreur à chaque épaisseur, recalcule le spectre et teste les critères. Un seul critère manqué suffit pour déclarer le tirage non conforme. Le croquis illustre trois tirages fictifs.</figcaption>
     </figure>
     <figure class="figure croquis">
       <img src="figures/croquis-monte-carlo-erreurs.png" width="1845" height="528" alt="Courbe gaussienne des erreurs d’épaisseur centrée sur zéro. La zone entre moins delta d et plus delta d contient environ 95 pour cent des erreurs. L’écart-type vaut delta d sur deux.">
-      <figcaption><strong>Pourquoi les erreurs diffèrent-elles&nbsp;?</strong> On tire une erreur par couche, indépendamment des autres. La loi gaussienne favorise les petites erreurs. Avec un écart-type <em>σ</em> = Δ<em>d</em>/2, environ 95&nbsp;% des erreurs d’une couche sont comprises entre −Δ<em>d</em> et +Δ<em>d</em>. Des erreurs plus grandes restent possibles.</figcaption>
+      <figcaption><strong>Pourquoi les erreurs diffèrent-elles&nbsp;?</strong> On tire pour chaque couche une erreur centrée sur zéro, indépendante des autres. La loi gaussienne favorise les petites erreurs. Avec un écart-type <em>σ</em> = Δ<em>d</em>/2, environ 95&nbsp;% des erreurs d’une couche sont comprises entre −Δ<em>d</em> et +Δ<em>d</em>. Des erreurs plus grandes restent possibles.</figcaption>
     </figure>
     <figure class="figure croquis">
       <img src="figures/croquis-monte-carlo-verdict.png" width="1845" height="528" alt="Trois intervalles fictifs autour du seuil de 90 pour cent. De 83 à 88 pour cent, le verdict est non qualifié. De 88 à 93 pour cent, il est à confirmer. De 92 à 96 pour cent, il est qualifié.">
-      <figcaption><strong>Le rendement est une estimation.</strong> L’intervalle de confiance à 95&nbsp;% (IC 95&nbsp;%, méthode de Wilson) indique sa précision pour un nombre donné de tirages. Comparez <strong>les deux bornes</strong> au seuil de 90&nbsp;%. Si une borne touche ce seuil, le verdict reste « À confirmer ».</figcaption>
+      <figcaption><strong>Le rendement est une estimation.</strong> L’intervalle de confiance à 95&nbsp;% (IC 95&nbsp;%, méthode de Wilson) indique sa précision pour un nombre donné de tirages. Comparez les deux bornes au seuil de 90&nbsp;%. Si une borne touche ce seuil, le verdict reste « À confirmer ».</figcaption>
     </figure>
-    <div class="notice"><strong>Fabricabilité</strong> · Part de tous les tirages où chaque couche mesure au moins 1&nbsp;nm. <strong>P05</strong> · Valeur atteinte ou dépassée par environ 95&nbsp;% des tirages fabricables. Lisez séparément le P05 de <em>Q</em><sub>r</sub> et celui de <em>T̄</em><sub>passante</sub>. Le rendement, lui, compte tous les tirages au dénominateur.</div>
+    <div class="notice">Fabricabilité · Part de tous les tirages où chaque couche mesure au moins 1&nbsp;nm. P05 · Valeur atteinte ou dépassée par environ 95&nbsp;% des tirages fabricables. Lisez séparément le P05 de <em>Q</em><sub>r</sub> et celui de <em>T̄</em><sub>passante</sub>. Le rendement, lui, compte tous les tirages au dénominateur.</div>
     <p class="retour"><a href="#r6">R6 · Manipulation</a> · <a href="#d3">D3 · Simuler</a> · <a href="#d4">D4 · Décider</a></p>
   </section>
 
-  <section class="sheet repere-sheet s2-accent" id="r6" aria-labelledby="titre-r6">
+<section class="sheet repere-sheet s2-accent" id="r6" aria-labelledby="titre-r6">
     <div class="sheet-kicker">
       <span class="badge s2">Fiche R6</span>
       <span class="badge soft s2">Mode opératoire D3 · Comparateur A/B</span>
@@ -1113,144 +1082,123 @@
     <h2 id="titre-r6">Garder les deux résultats à 2&nbsp;nm</h2>
     <p class="role-swap"><strong>Gardez le même onglet du navigateur ouvert.</strong> Terminez les trois essais de A avant d’importer B. Les captures restent en mémoire quand vous importez le second projet.</p>
     <figure class="figure capture capture-qualification">
-      <img src="figures/capture-monte-carlo.png" alt="Capture du module Monte-Carlo avec Δd = 2 nm, N = 1 000, le bouton Évaluer la robustesse et le choix des décimales près du bouton Copier la ligne Excel.">
-      <figcaption><strong>1 · Pour chaque essai, réglez puis copiez.</strong> Vérifiez le projet, la tolérance Δ<em>d</em> et <em>N</em> = 1&nbsp;000. Cliquez sur <strong>Évaluer la robustesse</strong> et attendez la fin du calcul. Près de <strong>Copier la ligne Excel</strong>, choisissez la virgule si votre Excel écrit 1,5 ou le point s’il écrit 1.5. Cliquez sur le bouton de copie.</figcaption>
+      <img src="figures/capture-monte-carlo.png" alt="Capture du module Monte-Carlo avec Δd = 2 nm, N = 1000, les boutons Ligne XLSX et Copier la ligne Excel.">
+<figcaption>1 · Vérifiez le projet, la tolérance Δ<em>d</em> et <em>N</em> = 1000. Cliquez sur Évaluer la robustesse et attendez la fin du calcul. Cliquez sur Ligne XLSX. Ouvrez le fichier obtenu et copiez A2:G2. Les sept cellules contiennent des nombres.</figcaption>
     </figure>
-    <p>Dans l’onglet <strong>Monte-Carlo</strong>, cliquez une seule fois sur la cellule de départ indiquée <a href="#qD3-3">page&nbsp;14</a> et collez. Les sept valeurs remplissent <strong>C à I</strong> (pourcentages de 0 à 100). Si Excel signale des nombres stockés en texte, contrôlez le séparateur. Le classeur reconnaît les deux formats. Le verdict s’affiche en <strong>J</strong>.</p>
+<p>Dans Monte-Carlo, collez les valeurs dans la cellule indiquée <a href="#qD3-3">page&nbsp;16</a>. Elles occupent les colonnes C à I. Le verdict s’affiche en J. Si vous utilisez Copier la ligne Excel, choisissez au préalable le séparateur de votre tableur. Vérifiez que le collage conserve Δ<em>d</em> et le rendement.</p>
     <figure class="figure capture capture-qualification">
       <img src="figures/capture-comparateur.png" alt="Capture du comparateur avec les boutons Capturer en A, Capturer en B et la case de superposition des spectres.">
-      <figcaption><strong>2 · À 2&nbsp;nm, capturez avant de passer à 5&nbsp;nm.</strong> Dans le comparateur, nommez l’empilement A et cliquez sur <strong>Capturer en A</strong> à 2&nbsp;nm. Terminez ensuite A à 5&nbsp;nm. Importez <code>Fresnel_B.json</code>, testez B à 1&nbsp;nm, puis à 2&nbsp;nm. Nommez l’empilement B et cliquez sur <strong>Capturer en B</strong>. Vérifiez la comparaison, puis terminez B à 5&nbsp;nm.</figcaption>
+      <figcaption>2 · À 2&nbsp;nm, capturez avant de passer à 5&nbsp;nm. Dans le comparateur, nommez l’empilement A et cliquez sur Capturer en A. Terminez ensuite A à 5&nbsp;nm. Importez <code>Fresnel_B.json</code>, testez B à 1&nbsp;nm, puis à 2&nbsp;nm. Nommez l’empilement B et cliquez sur Capturer en B. Vérifiez la comparaison, puis terminez B à 5&nbsp;nm.</figcaption>
     </figure>
-    <div class="notice"><strong>Une capture manque&nbsp;?</strong> Importez le projet concerné, remettez Δ<em>d</em> = 2&nbsp;nm, <em>N</em> = 1&nbsp;000 et les mêmes critères. Relancez le calcul et capturez dans la bonne colonne. La graine 42 permet de rejouer les mêmes erreurs pour A et B. <a href="#qD3-3">Reprendre le tableau D3.3</a>.</div>
+    <div class="notice"><strong>Une capture manque&nbsp;?</strong> Importez le projet concerné, remettez Δ<em>d</em> = 2&nbsp;nm, <em>N</em> = 1000 et les mêmes critères. Relancez le calcul et capturez dans la bonne colonne. La graine 42 permet de rejouer les mêmes erreurs pour A et B. <a href="#qD3-3">Reprendre le tableau D3.3</a>.</div>
   </section>
 
-  <section class="part s2" id="partie-d-qualif" aria-labelledby="titre-partie-d-qualif">
-    <div class="sheet-kicker">
-      <span class="badge s2">Séance 2</span>
-      <span class="badge soft s2">2&nbsp;h&nbsp;25 – 3&nbsp;h&nbsp;10 · Chapitre 3</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-partie-d-qualif">Tester les erreurs de dépôt sur A et B</h2>
-    <p class="repere"><strong>Commencez par l’exemple de la <a href="#r5">fiche R5, page&nbsp;12</a>.</strong> Chaque tirage est une fabrication simulée. Nous voulons savoir si le filtre respecte encore les critères lorsque ses épaisseurs s’écartent du modèle.</p>
-    <article class="task" id="d3">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">D3</span><h3>Simuler six séries de dépôts</h3></div>
-        <div class="task-meta"><span class="tool-chip">D3–D4 · Qualification Fresnel</span><a class="ref-link" href="#r5">R5 · p.&nbsp;12</a><a class="ref-link" href="#r6">R6 · p.&nbsp;13</a></div>
-      </div>
-      <ol class="steps">
-        <li class="step" id="qD3-1">
-          <span class="step-id">D3.1</span>
-          <div class="step-body">
-            <p><strong>Essayez d’abord six tirages dans Excel.</strong> Dans l’onglet <strong>Monte-Carlo</strong>, lisez la formule de <strong>F9</strong>. Recopiez-la jusqu’en <strong>F14</strong>. Vérifiez à la main un verdict à partir des seuils de la ligne 5.</p>
-            <p>En <strong>C16</strong>, utilisez <strong>NB.SI</strong> pour compter les cellules de F9:F14 qui contiennent exactement « Conforme ». Divisez ce nombre par 6. La cellule est déjà au format pourcentage.</p>
-            <p class="question">De combien de points le rendement change-t-il si un seul verdict bascule&nbsp;? Pourquoi six tirages donnent-ils une estimation peu précise&nbsp;?</p>
-          </div>
-        </li>
-        <li class="step" id="qD3-2">
-          <span class="step-id">D3.2</span>
-          <div class="step-body">
-            <p><strong>Préparez la qualification.</strong> Cliquez sur <strong>Importer</strong> et ouvrez <code>Fresnel_A.json</code>. Choisissez <strong>D3–D4 · Qualification Fresnel</strong>. Vérifiez les réglages ci-dessous après chaque import.</p>
-            <table>
-                          <thead><tr><th scope="col">Réglage</th><th scope="col">Valeur à vérifier</th><th scope="col">Sens du contrôle</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Réjection</th><td><em>Q</em><sub>r</sub> ≥ 30</td><td>Limiter la transmission hors bande.</td></tr>
-                            <tr><th scope="row">Bande passante</th><td><em>T̄</em><sub>passante</sub> ≥ 85&nbsp;%</td><td>Laisser passer la lumière utile.</td></tr>
-                            <tr><th scope="row">Épaisseur minimale</th><td>1&nbsp;nm pour chaque couche</td><td>Les 2&nbsp;nm de D2 concernent BFGS.</td></tr>
-                            <tr><th scope="row">Rendement exigé</th><td>90&nbsp;%</td><td>Comparer l’intervalle entier au seuil.</td></tr>
-                            <tr><th scope="row">Nombre de tirages</th><td><em>N</em> = 1&nbsp;000 par essai</td><td>Graine fixée à 42 pour comparer A et B.</td></tr>
-                          </tbody>
-            </table>
-            <p>Un tirage est conforme si les <strong>trois premiers critères</strong> sont satisfaits ensemble. Le logiciel applique des erreurs gaussiennes indépendantes d’écart-type <em>σ</em> = Δ<em>d</em>/2 aux <strong>18 couches</strong>, y compris celles figées pendant l’optimisation.</p>
-          </div>
-        </li>
-        <li class="step" id="qD3-3">
-          <span class="step-id">D3.3</span>
-          <div class="step-body">
-            <p><strong>Faites les six essais dans cet ordre.</strong> Pour chaque ligne, vérifiez le projet, <em>N</em> et Δ<em>d</em>. Cliquez sur <strong>Évaluer la robustesse</strong>. Attendez le résultat, choisissez le séparateur décimal de votre Excel et cliquez sur <strong>Copier la ligne Excel</strong>.</p>
-            <p>Collez dans la cellule indiquée de <strong>Monte-Carlo</strong>. Vérifiez les sept valeurs en C:I et le verdict en J. À 2&nbsp;nm, utilisez aussi le comparateur <strong>avant de changer Δ<em>d</em></strong>.</p>
-            <table class="campagne">
+<section class="part s2" id="partie-d-qualif" aria-labelledby="titre-partie-d-qualif">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Chapitre 3 · Dépôts simulés</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-partie-d-qualif">Quelle proportion des filtres pourra-t-on accepter ?</h2>
+<p class="context">La borne de 2 nm imposée en D2 limite les épaisseurs choisies par l’optimiseur. Lors du dépôt, l’épaisseur obtenue peut être plus faible. Pour cet exercice, on considère qu’un filtre est fabricable si chacune des 18 couches atteint au moins 1 nm.</p>
+<article class="task" id="d3">
+<div class="task-head"><div class="task-title"><span class="task-code">D3</span><h3>Simuler les erreurs de dépôt</h3></div>
+<div class="task-meta"><span class="tool-chip">D3–D4 · Qualification Fresnel</span><a class="ref-link" href="#r5">R5 · p. 14</a><a class="ref-link" href="#r6">R6 · p. 15</a></div></div>
+<p>Reprenez <a href="#r5">l’exemple de la fiche R5</a>. Pour accepter un dépôt, il faut à la fois pouvoir réaliser toutes les couches et respecter les deux exigences optiques de C3.</p>
+<ol class="steps"><li class="step" id="qD3-1">
+<span class="step-id">D3.1</span>
+<div class="step-body">
+<p>Dans Monte-Carlo, lisez les seuils de la ligne 5. Classez à la main les tirages fictifs 4 et 6. Une valeur égale au seuil est admise. Lisez ensuite la formule de F9 et recopiez-la jusqu’en F14. Vos verdicts concordent-ils ?</p>
+<p>En C16, utilisez NB.SI (COUNTIF en anglais) pour compter les cellules de F9:F14 qui contiennent exactement « Conforme ». Divisez par 6. La cellule est au format pourcentage. De combien de points le rendement change-t-il si un seul verdict bascule ? Que pouvez-vous conclure sur la précision obtenue avec six tirages ?</p>
+</div>
+</li>
+<li class="step" id="qD3-2">
+<span class="step-id">D3.2</span>
+<div class="step-body">
+<p>Pour comparer A et B, vous allez leur appliquer les mêmes erreurs, couche par couche, y compris aux couches figées en D2. Prévoyez quel modèle sera le plus souvent fabricable à Δ<em>d</em> = 2 nm.</p>
+<p>Cliquez sur Importer et ouvrez <code>Fresnel_A.json</code>. Sélectionnez D3–D4 · Qualification Fresnel. Vérifiez les réglages ci-dessous après chaque import.</p>
+<table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Valeur</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Réjection</th><td><em>Q</em><sub>r</sub> ≥ 30</td><td>Limiter la transmission hors bande.</td></tr>
+<tr><th scope="row">Bande passante</th><td><em>T̄</em><sub>passante</sub> ≥ 85 %</td><td>Transmettre la lumière utile.</td></tr>
+<tr><th scope="row">Épaisseur minimale</th><td>1 nm</td><td>Contrôler chaque couche déposée.</td></tr>
+<tr><th scope="row">Rendement exigé</th><td>90 %</td><td>Comparer l’intervalle entier au seuil.</td></tr>
+<tr><th scope="row">Tirages par essai</th><td><em>N</em> = 1000</td><td>Graine fixée à 42 pour apparier A et B.</td></tr>
+</tbody></table>
+</div>
+</li>
+<li class="step" id="qD3-3">
+<span class="step-id">D3.3</span>
+<div class="step-body">
+<p>Pour chaque essai, réglez Δ<em>d</em>. L’écart-type des erreurs gaussiennes indépendantes vaut Δ<em>d</em>/2. Cliquez sur Évaluer la robustesse, puis sur Ligne XLSX. Comme en <a href="#r6">R6</a>, copiez A2:G2 et collez les valeurs dans Monte-Carlo. Contrôlez les sept nombres en C:I et le verdict en J.</p>
+<table class="campagne">
                           <thead><tr><th scope="col">Essai</th><th scope="col">Projet actif</th><th scope="col">Δ<em>d</em></th><th scope="col">Coller en</th><th scope="col">À faire avant la ligne suivante</th></tr></thead>
                           <tbody>
-                            <tr><th scope="row">1</th><td><code>Fresnel_A.json</code></td><td>1&nbsp;nm</td><td><strong>C20</strong></td><td>Garder le même projet.</td></tr>
-                            <tr><th scope="row">2</th><td><code>Fresnel_A.json</code></td><td>2&nbsp;nm</td><td><strong>C21</strong></td><td><strong>Capturer en A maintenant</strong></td></tr>
-                            <tr><th scope="row">3</th><td><code>Fresnel_A.json</code></td><td>5&nbsp;nm</td><td><strong>C22</strong></td><td>Importer <code>Fresnel_B.json</code>.</td></tr>
-                            <tr><th scope="row">4</th><td><code>Fresnel_B.json</code></td><td>1&nbsp;nm</td><td><strong>C23</strong></td><td>Garder le même projet.</td></tr>
-                            <tr><th scope="row">5</th><td><code>Fresnel_B.json</code></td><td>2&nbsp;nm</td><td><strong>C24</strong></td><td><strong>Capturer en B maintenant</strong></td></tr>
-                            <tr><th scope="row">6</th><td><code>Fresnel_B.json</code></td><td>5&nbsp;nm</td><td><strong>C25</strong></td><td>Vérifier les six verdicts.</td></tr>
+                            <tr><th scope="row">1</th><td><code>Fresnel_A.json</code></td><td>1&nbsp;nm</td><td>C20</td><td>Garder le même projet.</td></tr>
+                            <tr><th scope="row">2</th><td><code>Fresnel_A.json</code></td><td>2&nbsp;nm</td><td>C21</td><td>Capturer en A maintenant</td></tr>
+                            <tr><th scope="row">3</th><td><code>Fresnel_A.json</code></td><td>5&nbsp;nm</td><td>C22</td><td>Importer <code>Fresnel_B.json</code>.</td></tr>
+                            <tr><th scope="row">4</th><td><code>Fresnel_B.json</code></td><td>1&nbsp;nm</td><td>C23</td><td>Garder le même projet.</td></tr>
+                            <tr><th scope="row">5</th><td><code>Fresnel_B.json</code></td><td>2&nbsp;nm</td><td>C24</td><td>Capturer en B maintenant</td></tr>
+                            <tr><th scope="row">6</th><td><code>Fresnel_B.json</code></td><td>5&nbsp;nm</td><td>C25</td><td>Vérifier les six verdicts.</td></tr>
                           </tbody>
             </table>
-            <p>Après la capture de B, cherchez <strong>« Comparaison appariée valide »</strong>. Sinon, vérifiez les deux projets et leurs réglages à 2&nbsp;nm avec la <a href="#r6">fiche R6</a>. Faites une capture d’écran du comparateur pour Word.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="notice"><strong>À insérer maintenant dans Word</strong> · Le résultat sur six tirages et son interprétation, les paramètres de simulation et le comparateur A/B à 2&nbsp;nm. Enregistrez le classeur.</div>
-    </article>
-  </section>
+<p>À 2 nm, capturez A puis B aux étapes indiquées. Vérifiez la mention « Comparaison appariée valide ». Sinon, reprenez les réglages de R6. Faites une capture d’écran du comparateur pour Word.</p>
+</div>
+</li></ol>
+</article>
+<p class="notice">Dans Word, donnez le résultat sur six tirages et son interprétation, les hypothèses du calcul et la comparaison à 2 nm. Enregistrez le classeur.</p>
+</section>
 
-  <section class="part s2" id="conclusion" aria-labelledby="titre-conclusion">
-    <div class="sheet-kicker">
-      <span class="badge s2">Séance 2</span>
-      <span class="badge soft s2">3&nbsp;h&nbsp;10 – 4&nbsp;h · Chapitre 3 et remise</span>
-      <a class="sommaire" href="#debut">Sommaire</a>
-    </div>
-    <h2 id="titre-conclusion">Quel filtre déposer à l’Institut Fresnel&nbsp;?</h2>
-    <div class="notice"><strong>Décidez avec l’IC à 95&nbsp;% du rendement.</strong> Comparez ses deux bornes au seuil de 90&nbsp;%. Un rendement ponctuel supérieur à 90&nbsp;% ne suffit pas pour donner le verdict.</div>
-    <table>
-      <thead><tr><th scope="col">Position de l’intervalle de confiance</th><th scope="col">Verdict</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Borne basse strictement supérieure à 90&nbsp;%</th><td><strong>Qualifié</strong></td></tr>
-        <tr><th scope="row">Borne haute strictement inférieure à 90&nbsp;%</th><td><strong>Non qualifié</strong></td></tr>
-        <tr><th scope="row">Le seuil de 90&nbsp;% est dans l’intervalle ou sur une borne.</th><td><strong>À confirmer</strong></td></tr>
-      </tbody>
-    </table>
-    <article class="task" id="d4">
-      <div class="task-head">
-        <div class="task-title"><span class="task-code">D4</span><h3>Comparer et recommander</h3></div>
-        <div class="task-meta"><span class="tool-chip">Excel et Word · 35&nbsp;min</span><a class="ref-link" href="#r5">R5 · p.&nbsp;12</a></div>
-      </div>
-      <ol class="steps">
-        <li class="step" id="qD4-1">
-          <span class="step-id">D4.1</span>
-          <div class="step-body">
-            <p><strong>Tracez les deux rendements sur la même figure.</strong> Dans <strong>Monte-Carlo</strong>, sélectionnez <strong>B28:D31</strong>. Dans <strong>Insertion</strong>, choisissez <strong>Nuage de points (XY)</strong> avec marqueurs.</p>
-            <p>Vérifiez que l’axe horizontal donne Δ<em>d</em> en&nbsp;nm (1, 2 et 5) et l’axe vertical le rendement en&nbsp;%. Identifiez A et B dans la légende. Chaque série doit comporter trois points.</p>
-            <p>Insérez dans Word le graphique et le tableau des six essais avec les deux bornes de chaque IC. À 2&nbsp;nm, comparez les P05 de <em>Q</em><sub>r</sub> et de <em>T̄</em><sub>passante</sub>, puis la fabricabilité. Quel modèle est le plus favorable pour chaque indicateur&nbsp;? Y a-t-il des égalités&nbsp;?</p>
-          </div>
-        </li>
-        <li class="step" id="qD4-2">
-          <span class="step-id">D4.2</span>
-          <div class="step-body">
-            <p><strong>Discutez la précision de la simulation.</strong> Donnez une réponse courte par question.</p>
-            <ol class="actions lettres">
-              <li>Un autre binôme trouve un rendement de <strong>92&nbsp;%</strong> et un IC de <strong>89 à 95&nbsp;%</strong>. Quel verdict doit-il donner&nbsp;? Justifiez avec les deux bornes.</li>
-              <li>Citez une limite du modèle d’erreurs utilisé et son effet possible sur la conclusion.</li>
-              <li><span class="bonus">Bonus</span> Environ 95&nbsp;% des erreurs d’une couche restent dans ±Δ<em>d</em>. Pourquoi ce nombre ne donne-t-il pas directement le rendement du filtre complet&nbsp;?</li>
-              <li>Après dépôt, quelle mesure optique feriez-vous&nbsp;? Précisez la grandeur et le critère à contrôler. <span class="bonus">Bonus</span> Que deviendrait le spectre si toutes les épaisseurs ou tous les indices augmentaient dans la même proportion&nbsp;?</li>
-            </ol>
-          </div>
-        </li>
-        <li class="step" id="qD4-3">
-          <span class="step-id">D4.3</span>
-          <div class="step-body">
-            <p><strong>Terminez par une synthèse pour Antonin Moreau et l’équipe de l’Institut Fresnel.</strong> Présentez les deux modèles dans un tableau comparatif. Pour chacun, donnez les 18 épaisseurs en&nbsp;nm dans l’ordre du dépôt, le centre, la largeur à mi-hauteur, <em>T</em><sub>max</sub>, les trois moyennes de <em>T</em> et <em>Q</em><sub>r</sub>. Joignez le spectre du candidat retenu.</p>
-            <ol class="actions decision">
-              <li><strong>Quel modèle retenez-vous, A ou B&nbsp;?</strong> Citez une différence de conception.</li>
-              <li><strong>Quelles performances attendez-vous&nbsp;?</strong> Comparez les valeurs simulées aux seuils optiques.</li>
-              <li><strong>Quelle tolérance de dépôt recommandez-vous&nbsp;?</strong> Donnez Δ<em>d</em>, le rendement, son IC à 95&nbsp;% et le verdict correspondant.</li>
-              <li><strong>Lancer ou reporter le dépôt&nbsp;?</strong> Signalez le principal risque et le contrôle à effectuer. En cas de report, nommez le critère à satisfaire avant de lancer le dépôt.</li>
-            </ol>
-          </div>
-        </li>
-        <li class="step" id="qD4-4">
-          <span class="step-id">D4.4</span>
-          <div class="step-body">
-            <p><strong>À 3&nbsp;h&nbsp;45, réservez 15&nbsp;min à la remise.</strong> Relisez à deux les trois chapitres. Vérifiez vos noms, les numéros des réponses, les légendes, les unités et la lisibilité des captures. Dans Word, exportez en PDF, puis ouvrez le PDF pour vérifier les figures.</p>
-            <p><strong>Remettez un seul PDF par binôme avant la fin des 4&nbsp;h.</strong> Conservez le document Word, le classeur et les deux fichiers JSON.</p>
-          </div>
-        </li>
-      </ol>
-    </article>
-  </section>
+<section class="part s2" id="conclusion" aria-labelledby="titre-conclusion">
+<div class="sheet-kicker"><span class="badge s2">Séance 2</span><span class="badge soft s2">Chapitre 3 · Recommandation et remise</span><a class="sommaire" href="#debut">Sommaire</a></div>
+<h2 id="titre-conclusion">Quel filtre déposer à l’Institut Fresnel ?</h2>
+<p class="context">Un autre binôme pourrait obtenir un rendement légèrement différent avec une autre série d’erreurs. Pour décider, comparez les deux bornes de l’intervalle de confiance à 95 % du rendement au seuil de 90 %.</p>
+<table>
+<thead><tr><th scope="col">Position de l’intervalle de confiance</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Borne basse strictement supérieure à 90 %</th><td>Qualifié</td></tr>
+<tr><th scope="row">Borne haute strictement inférieure à 90 %</th><td>Non qualifié</td></tr>
+<tr><th scope="row">Le seuil de 90 % est dans l’intervalle ou sur une borne.</th><td>À confirmer</td></tr>
+</tbody></table>
+<article class="task" id="d4">
+<div class="task-head"><div class="task-title"><span class="task-code">D4</span><h3>Reprendre votre choix de D2</h3></div>
+<div class="task-meta"><span class="tool-chip">Excel et Word</span><a class="ref-link" href="#r5">R5 · p. 14</a></div></div>
+
+<ol class="steps"><li class="step" id="qD4-1">
+<span class="step-id">D4.1</span>
+<div class="step-body">
+<p>Dans Monte-Carlo, sélectionnez B28:D31. Dans Insertion, choisissez Nuage de points (XY) avec marqueurs. Placez Δ<em>d</em> en nm en abscisse (1, 2 et 5) et le rendement en % en ordonnée. Identifiez A et B dans la légende. Chaque série comporte trois points.</p>
+<p>Joignez le graphique et les six essais avec les deux bornes de chaque intervalle. À 2 nm, comparez les P05 de <em>Q</em><sub>r</sub> et de <em>T̄</em><sub>passante</sub>, puis la fabricabilité. Quel modèle est le plus favorable pour chaque indicateur ? Signalez les égalités éventuelles.</p>
+<p>Pour chaque modèle, comparez la fabricabilité au rendement. Parmi les filtres fabricables, certains sont-ils refusés pour leurs performances optiques ? Reliez votre réponse aux épaisseurs de D2.</p>
+</div>
+</li>
+<li class="step" id="qD4-2">
+<span class="step-id">D4.2</span>
+<div class="step-body">
+<ol class="actions lettres">
+<li>Un binôme obtient un rendement de 92 % et un intervalle de 89 à 95 %. Quel verdict doit-il donner ? Justifiez avec les deux bornes.</li>
+<li>Citez une limite du modèle d’erreurs. Quel effet pourrait-elle avoir sur la décision ?</li>
+<li><span class="bonus">Bonus</span> Environ 95 % des erreurs d’une couche restent dans ±Δ<em>d</em>. Pourquoi cette proportion ne donne-t-elle pas directement le rendement du filtre ?</li>
+<li>Après dépôt, quelle mesure optique feriez-vous ? Précisez la grandeur et le critère à contrôler. <span class="bonus">Bonus</span> Que deviendrait le spectre si toutes les épaisseurs ou tous les indices augmentaient dans la même proportion ?</li>
+</ol>
+</div>
+</li>
+<li class="step" id="qD4-3">
+<span class="step-id">D4.3</span>
+<div class="step-body">
+<p>Rédigez une synthèse pour Antonin Moreau et l’équipe de l’Institut Fresnel. À partir de Bandes, présentez côte à côte les 18 épaisseurs de A et B en nm dans l’ordre du dépôt, le centre, la largeur à mi-hauteur, <em>T</em><sub>max</sub>, les trois moyennes de <em>T</em> et <em>Q</em><sub>r</sub>. Joignez le spectre simulé du candidat retenu.</p>
+<ol class="actions decision">
+<li>Maintenez-vous votre choix de D2.3 ? Citez une différence de conception et ses conséquences sur les performances attendues au regard des seuils optiques.</li>
+<li>Quelle tolérance recommandez-vous parmi les trois essais ? Donnez Δ<em>d</em>, le rendement, son intervalle à 95 % et le verdict.</li>
+<li>Proposez-vous de lancer ou de reporter le dépôt ? Précisez le principal risque, le contrôle à effectuer et, en cas de report, la condition à satisfaire.</li>
+</ol>
+</div>
+</li>
+<li class="step" id="qD4-4">
+<span class="step-id">D4.4</span>
+<div class="step-body">
+<p>Relisez à deux les trois chapitres. Vérifiez vos noms, les numéros des réponses, les légendes, les unités et la lisibilité des figures. Dans Word, exportez en PDF et ouvrez-le pour le contrôler. Remettez un seul PDF par binôme à la fin de la séance 2. Conservez Word, le classeur et les deux projets JSON.</p>
+</div>
+</li></ol>
+</article>
+</section>
 </main>
 </body>
 </html>

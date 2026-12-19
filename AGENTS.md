@@ -1,5 +1,7 @@
 # TP de couches minces optiques
 
+> **Guides de style et de conception** : lire [`Annexe_locale_guides.md`](Annexe_locale_guides.md), [`Fabien_Lemarchand_Style_cours_FR.md`](Fabien_Lemarchand_Style_cours_FR.md) (§ 3.1 et § 3.3) et [`Fabien_Lemarchand_Style_TP_TD_quizz_examens_FR.md`](Fabien_Lemarchand_Style_TP_TD_quizz_examens_FR.md) avant toute rédaction ou relecture d'énoncé, d'aide repliable ou de corrigé.
+
 ## Parcours IUT 2027
 
 - Public de référence : BUT 3 FI, parcours MCPC. Organiser le TP en deux séances de quatre heures et prévoir un échange des rôles entre simulation et tableur. Faire rédiger progressivement dans Word un document par binôme, remis en PDF à la fin de la séance 2.

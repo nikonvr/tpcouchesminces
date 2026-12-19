@@ -138,3 +138,70 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
 [data-iut-etape="qualification"] [data-panel="tools"] .cq-auto {
     grid-template-columns: minmax(0, 1fr);
 }
+
+/* Navigation du parcours et commandes de transfert */
+.iut-seances { display: grid; gap: .35rem; }
+.iut-seance { gap: .28rem; }
+.iut-seance a { padding: .3rem .48rem; }
+.iut-seance strong { min-width: 4.5rem; }
+.iut-seance a[aria-current="step"] { background: #085c4b; border-color: #085c4b; }
+.iut-rappel { display:flex; gap:.75rem; align-items:baseline; margin-top:.5rem; }
+#iutPage { color:#234080; font-weight:700; white-space:nowrap; text-decoration:underline; text-underline-offset:2px; }
+#iutConsigne {margin:0;line-height:1.42}
+#iutNavigation { padding:.7rem 1rem; }
+#iutTransfert:not([hidden]) {
+    display:flex; gap:.5rem .85rem; flex-wrap:wrap; align-items:center;
+    padding:.5rem .75rem; margin:.6rem 0 0; border-radius:.45rem;
+    color:#13473f; background:#e9f6f1;
+}
+#iutCopieEtat {font-weight:650;}
+#iutCopieManuelle {flex-basis:100%;}
+#iutTransfert select {background:white; border:1px solid #85b4aa; padding:.2rem .4rem; border-radius:.3rem;}
+#btnCopierSpectre,#btnMcXlsx:not(:disabled) {
+    background:#076651; color:white; font-weight:650; border-radius:.35rem; padding:.36rem .7rem;
+}
+#btnCopierSpectre:hover,#btnMcXlsx:not(:disabled):hover {background:#07483c;}
+#btnExportCSV {background:#f1fff9; color:#075343; border-color:#a6e3d3;font-weight:700;}
+#btnExportCSV:hover {background:#c9f3e5;}
+#btnUndoWork,#btnRedoWork {min-height:1.9rem; white-space:nowrap;}
+#btnUndoWork:disabled,#btnRedoWork:disabled {opacity:.65;}
+#btnUndoWork:not(:disabled),#btnRedoWork:not(:disabled) {background:#fff;color:#252667;}
+#btnUndoWork:hover:not(:disabled),#btnRedoWork:hover:not(:disabled) {background:#cbf2ed;}
+#btnRedoWork {margin-left:.16rem;}
+#btnUndoWork::after,#btnRedoWork::after {display:inline-block;font-size:.68rem;font-weight:500; margin-left:.3rem;}
+@media (min-width:1280px) {
+    #btnUndoWork::after {content:"Ctrl Z";}
+    #btnRedoWork::after {content:"Ctrl Y";}
+}
+#btnExportBands,#btnCopyMonteCarloExcel,#btnMcXlsx,#txtMonteCarloResult,#txtOptiResult,#txtMeritNow {font-size:.77rem;line-height:1.45}
+[data-iut-etape="fresnel"] [data-panel="optimizer"],
+[data-iut-etape="reglage"] [data-panel="mc"],
+[data-iut-etape="reglage"] [data-panel="review"],
+[data-iut-etape="reglage"] #txtMeritGridNote {display:none!important;}
+[data-iut-etape="reglage"] #layersTableBody tr:has(.chkLayerLock:not(:checked)) {background:#dff4e9;}
+[data-iut-etape="qualification"] [data-panel="bands"] {display:none!important;}
+#exportTable {width:min(94vw,31rem);max-height:90vh;padding:1.3rem;color:#172e47;border:0;border-radius:.9rem;box-shadow:0 12px 50px #04182a35;}
+#exportTable::backdrop {background:#11223b77;}
+#exportTable form {display:grid;gap:.7rem;font-size:.9rem;}
+#exportTable h2 {font-size:1.18rem; font-weight:750;}
+#exportTable button,#exportTable select,#exportTable summary {padding:.6rem;border-radius:.4rem;border:1px solid #c5d1df;background:#f3f6fa;font-weight:600;cursor:pointer;}
+#exportTable #saveXlsx {background:#075f51;border-color:#075f51;color:white;}
+#exportTable summary {color:#212b79;}
+#exportTable label {display:flex;align-items:center;justify-content:space-between;margin:.5rem 0;}
+#exportTable #saveCsv {margin-top:.7rem; width:100%;color:#252667;}
+#exportTable .iut-dimensions {padding:.6rem .8rem; color:#154c44; background:#e8f5f0; border-radius:.4rem;}
+#exportTable .iut-attention {color:#753302; background:#fff0d3;}
+#exportTable button:hover {filter:brightness(.93);}
+#iutNavigation :focus-visible,#exportTable :focus-visible,button:focus-visible {outline:3px solid #bc781d;outline-offset:2px}
+.iut-choix { display:none; }
+@media (max-width:760px) {
+    #iutNavigation .iut-seances {display:none;}
+    .iut-choix {display:flex;align-items:center;gap:.5rem;font-weight:650;}
+    #iutActivite {min-width:0; flex:1; padding:.45rem; color:#173667; border:1px solid #85b4aa; border-radius:.4rem; background:#fff; font-size:.85rem;}
+    .iut-seance strong {width:100%;}
+    .iut-rappel {flex-wrap:wrap;gap:.25rem;}
+    #iutNavigation {margin:.5rem; padding:.6rem;}
+    .iut-seance a {font-size:.76rem;}
+    header.sticky {position:static;}
+}
+

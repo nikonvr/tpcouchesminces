@@ -1,8 +1,9 @@
-# TP Couches Minces Optiques — simulation et salle blanche
+# TP Couches Minces Optiques : simulation et salle blanche
 
-Dispositif de travaux pratiques de simulation de couches minces optiques,
-adossé au dépôt sous vide à l'Institut Fresnel.
-Public : BUT 3 FI Parcours MCPC — étudiants L2 · L3 · M1 · M2.
+Ce dépôt héberge **deux TP distincts**, tous deux adossés au dépôt sous vide à l'Institut Fresnel :
+
+1. **Parcours en autonomie (racine du dépôt)** : **volontariat, autonomie, temps non limité, français et anglais**, avec explications détaillées pour **doctorants et stagiaires**, et approfondissement facultatif au-delà des notions évaluées pour **Europhotonics** (`tp_couches_minces_fr.html`, `tp_couches_minces_en.html`, `simulateur_couches_minces.html`, `theorie en francais.html` / `theorie en anglais.html`).
+2. **TP IUT 2027 (`IUT 2027/` et `iut-2027.html`)** : **TP encadré en 8 h (2 × 4 h), noté, en français**, dédié aux étudiants de **BUT 3 FI, parcours MCPC** (`IUT 2027/tp_couches_minces_iut_2027.pdf`, `IUT 2027/simulateur_couches_minces_iut_2027.html`, `IUT 2027/classeur_iut_2027.xlsx`).
 
 Portail en ligne : <https://tpcouchesminces.vercel.app>
 

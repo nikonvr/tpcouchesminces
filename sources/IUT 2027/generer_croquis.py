@@ -63,12 +63,12 @@ def gen_schema_empilement():
     y0, h = 0.95, 1.05
     # Blocs : Substrat BK7, 1(H), 2(L), 3(H), 4(L), Air (avec d_H < d_L réaliste)
     blocs = [
-        (0.55, 1.85, BK7_BG, "#17243b", "Substrat\nBK7\n(n ≈ 1,52)", 10.5),
+        (0.55, 1.85, BK7_BG, "#17243b", "Substrat\nBK7\n(n ≈ 1.52)", 10.5),
         (2.44, 0.56, INDIGO, "white", "1\nH", 10.5),
         (3.04, 0.92, "#9bd2c1", "#0f3d33", "2\nL", 10.5),
         (4.00, 0.56, INDIGO, "white", "3\nH", 10.5),
         (4.60, 0.92, "#9bd2c1", "#0f3d33", "4\nL", 10.5),
-        (5.56, 2.25, AIR_BG, "#17243b", "Air\n(n = 1,00)", 10.5),
+        (5.56, 2.25, AIR_BG, "#17243b", "Air\n(n = 1.00)", 10.5),
     ]
     for x, w, fc, tc, lbl, fs in blocs:
         rect = Rectangle((x, y0), w, h, facecolor=fc, edgecolor="#cbd5e1" if fc == AIR_BG else fc, lw=0.8)
@@ -175,7 +175,7 @@ def gen_schema_spectres():
 
     ax1.set_title("Bande d’arrêt · seuil fixe à 90 %", color=INDIGO, fontsize=11, fontweight="bold", pad=8)
     ax1.set_xlabel("Longueur d’onde λ (nm)", fontsize=9.5)
-    ax1.set_ylabel("Réflectance R (%)", fontsize=9.5)
+    ax1.set_ylabel("Facteur de réflexion R (%)", fontsize=9.5)
     ax1.set_xlim(440, 760)
     ax1.set_ylim(0, 105)
     ax1.grid(axis="y", color="#e2e8f0", lw=0.7)

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="revision" content="2026-12-06">
+    <meta name="revision" content="2026-12-17">
     <title>Simulateur de couches minces optiques — IUT 2027</title>
     <link rel="stylesheet" href="vendor/css/tailwind.min.css">
     <link rel="stylesheet" href="vendor/css/offline-fonts.css">
@@ -253,6 +253,19 @@
         #lvfRngSpot { width: 8.5rem; }
         .lvf-dark-stage .flex-1 { min-width: 220px; }
     </style>
+<style>@media(max-width:640px){canvas{max-width:100%} .chart-container{min-width:0} header a{min-height:44px}}</style><style>
+#exportTable{font:15px/1.48 system-ui,sans-serif;position:fixed;inset:0;max-height:92dvh;width:min(92vw,440px);padding:24px;color:#143654;border-radius:16px;background:white;margin:auto;box-shadow:0 12px 50px #12274355;border:0}
+#exportTable::backdrop{background:#071e36a6}
+#exportTable h2{color:#102a47;font-size:21px;font-weight:650}
+#exportTable p{margin:12px 0;color:#41576c;font-size:14px}
+#exportTable button,#exportTable select{padding:10px;border-radius:7px;background:#edf3fa;color:#143654;font-size:14px;font-weight:600;cursor:pointer}
+#exportTable button{width:100%}#exportTable #saveXlsx{background:#007462;color:white}
+#exportTable summary{padding:15px 0;color:#184d76;cursor:pointer;font-weight:600}
+#exportTable label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#exportTable details[open]{margin-bottom:18px}#exportTable #saveCsv{background:#154876;color:white}
+input[aria-invalid=true]{outline:2px solid #bb2646}
+@media(max-width:600px){input[inputmode=decimal]{min-width:0}canvas{max-width:100%}}
+</style><script src="donnees.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
@@ -268,13 +281,13 @@
                         Simulateur Couches Minces Optiques
                         <span id="txtAudienceBadge" class="text-xs bg-indigo-500/40 text-indigo-200 font-semibold px-2 py-0.5 rounded-full border border-indigo-400/30">IUT 2027 · BUT 3 MCPC</span>
                     </h1>
-                    <p class="text-xs text-indigo-300"><span>Méthode matricielle d'Abelès (TMM)</span> · Deux séances de 4 h</p>
+                    <p class="text-xs text-indigo-300"><span>Méthode matricielle d'Abelès (TMM)</span> · Deux séances en binôme</p>
                 </div>
             </div>
 
             <!-- Actions Rapides & Presets TP -->
             <div class="flex items-center flex-wrap gap-2 text-xs">
-                <a href="tp_couches_minces_iut_2027.pdf" target="_blank" rel="noopener" class="bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600">Énoncé PDF</a>
+                <a href="tp_couches_minces_iut_2027.pdf" target="_blank" rel="noopener" class="bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600">Énoncé PDF</a><a id="iutAides" href="aides.html" target="_blank" rel="noopener" class="bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600">Aide de l’activité</a>
                 <a href="classeur_iut_2027.xlsx" download class="bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600">Classeur Excel</a>
                 <!-- Ces contrôles du banc commun restent disponibles pour le script de base. -->
                 <div class="flex items-center bg-indigo-950/90 p-0.5 rounded-lg border border-indigo-700/60 shadow-inner mr-1">
@@ -309,8 +322,8 @@
                     <i data-lucide="x" class="w-3 h-3"></i> Effacer Mém.
                 </button>
 
-                <button id="btnExportCSV" title="Exporter toutes les colonnes du spectre (R, T, A — Moy, S, P) au format CSV" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
-                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> <span id="lblExportCsv">CSV spectre</span>
+                <button id="btnExportCSV" title="Exporter toutes les colonnes du spectre (R, T, A — Moy, S, P) au format XLSX ou CSV" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> <span id="lblExportCsv">Spectre XLSX / CSV</span>
                 </button>
                 <button id="btnExportPNG" title="Exporter le graphique au format Image PNG" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
                     <i data-lucide="image" class="w-3.5 h-3.5"></i> Image
@@ -323,8 +336,8 @@
                     ?
                 </button>
                 <div class="flex items-center bg-indigo-950/80 rounded-lg p-0.5 border border-indigo-700/50">
-                    <button id="btnUndoWork" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↶ Annuler</button>
-                    <button id="btnRedoWork" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↷</button>
+                    <button id="btnUndoWork" aria-keyshortcuts="Control+z Meta+z" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↶ Annuler</button>
+                    <button id="btnRedoWork" aria-keyshortcuts="Control+y Control+Shift+z Meta+Shift+z" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↷ Rétablir</button>
                 </div>
                 <button id="btnHelp" title="Afficher les formules matricielles et le guide — raccourci : H" class="flex items-center gap-1 bg-indigo-700 hover:bg-indigo-600 text-white px-2.5 py-1.5 rounded-lg transition font-medium">
                     <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Aide & Théorie
@@ -343,6 +356,7 @@
     </header>
 
     <nav id="iutNavigation" aria-label="Parcours du TP IUT 2027">
+        <label class="iut-choix">Activité <select id="iutActivite"></select></label>
         <div class="iut-seances">
             <div class="iut-seance">
                 <strong>Séance 1</strong>
@@ -350,25 +364,39 @@
                 <a href="#dioptre">A2 · Dioptre</a>
                 <a href="#monocouche">A3 · Monocouche</a>
                 <a href="#bicouche">B1 · Antireflet bicouche</a>
-                <a href="#bragg">B2–B3 · Miroir de Bragg</a>
+                <a href="#synthese">B2 · Optimisation de l’antireflet</a>
+                <a href="#bragg">B3–B4 · Miroir de Bragg</a>
+                <a href="#cavite">C1.1 · Couche centrale</a>
             </div>
             <div class="iut-seance">
                 <strong>Séance 2</strong>
-                <a href="#cavite">C1–C2 · Fabry-Pérot</a>
-                <a href="#synthese">C3 · Méthode des aiguilles</a>
-                <a href="#fresnel">D1–D2 · Filtre Fresnel</a>
+                <a href="#largeur">C1.2 · Largeur du pic</a>
+                <a href="#raie">C2 · Passe-bande à 600 nm</a>
+                <a href="#bandes">C3 · Bandes et réjection</a>
+                <a href="#fresnel">D1 · Filtre Fresnel</a>
+                <a href="#reglage">D2 · Optimisation de B</a>
                 <a href="#qualification">D3–D4 · Qualification Fresnel</a>
             </div>
         </div>
-        <p id="iutConsigne" role="status"></p>
+        <div class="iut-rappel">
+            <a id="iutPage" href="tp_couches_minces_iut_2027.pdf" target="_blank" rel="noopener">Énoncé</a>
+            <p id="iutConsigne" role="status"></p>
+        </div>
+        <div id="iutTransfert" hidden>
+            <button type="button" id="btnCopierSpectre">Copier λ et T pour Excel</button>
+            <label>Décimales <select id="selExportDecimalSpectre"><option value=",">1,5</option><option value=".">1.5</option></select></label>
+            <span id="iutDestination"></span>
+            <span id="iutCopieEtat" role="status"></span>
+            <textarea hidden id="iutCopieManuelle" readonly rows="2" aria-label="Longueurs d’onde et transmissions à copier"></textarea>
+        </div>
     </nav>
 
     <!-- Sauvegarde automatique du travail -->
     <div id="projectBar" class="max-w-7xl mx-auto px-4 pt-2 w-full">
         <div class="flex items-center flex-wrap gap-2 text-[11px] text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
-            <span id="txtProjectStatus" class="flex-grow">💾 Votre travail est enregistré automatiquement dans ce navigateur.</span>
-            <button id="btnProjectExport" type="button" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700" title="Télécharger tout votre travail (couches, milieux, face arrière, cible, bandes, exercice) dans un fichier .json, pour le rendre ou le reprendre sur un autre ordinateur">⬇ Exporter mon travail</button>
-            <button id="btnProjectImport" type="button" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700" title="Recharger un fichier de travail exporté auparavant. Votre travail actuel n'est remplacé que si le fichier est entièrement valide">⬆ Importer</button>
+            <span id="txtProjectStatus" class="flex-grow">Enregistrement automatique dans ce navigateur.</span>
+            <button id="btnProjectExport" type="button" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700" title="Télécharger tout votre travail (couches, milieux, face arrière, cible, bandes, exercice) dans un fichier .json, pour le rendre ou le reprendre sur un autre ordinateur">⬇ Exporter mon travail (JSON)</button>
+            <button id="btnProjectImport" type="button" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700" title="Recharger un fichier de travail exporté auparavant. Votre travail actuel n'est remplacé que si le fichier est entièrement valide">⬆ Importer (JSON)</button>
             <button id="btnProjectReset" type="button" class="bg-white hover:bg-rose-50 border border-rose-300 rounded px-2 py-0.5 font-semibold text-rose-700" title="Vider l'empilement et revenir aux réglages de départ. Vos matériaux personnels sont conservés">↺ Repartir de zéro</button>
         </div>
     </div>
@@ -376,13 +404,7 @@
     <dialog id="dialogCsvExcel" aria-labelledby="titreCsvExcel">
         <h2 id="titreCsvExcel">Plage du classeur Excel</h2>
         <p>L’onglet <strong>Spectres</strong> attend la plage <strong>430–700 nm</strong> au pas de <strong>0,1 nm</strong>. L’export recalcule le spectre de l’empilement courant à l’angle d’incidence choisi.</p>
-        <label class="flex items-center gap-2 text-xs mb-3 text-slate-700">
-            <span class="font-semibold">Séparateur décimal Excel :</span>
-            <select id="selExportDecimalCsv" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs">
-                <option value=",">Virgule (,) — Excel FR</option>
-                <option value=".">Point (.) — Excel EN / US</option>
-            </select>
-        </label>
+        <p>Choisissez ensuite le classeur XLSX. Vous pourrez aussi régler les séparateurs pour un fichier texte.</p>
         <form method="dialog">
             <button type="submit" value="cancel">Annuler</button>
             <button type="submit" value="current">Exporter le spectre courant</button>
@@ -493,7 +515,7 @@
                 <div id="divCleanStack" class="hidden px-3 py-2 bg-amber-50 border-b border-amber-200 text-[10px] text-amber-950 space-y-1.5">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span id="lblCleanThresh" class="font-semibold">Supprimer les couches sous</span>
-                        <input type="number" id="inpCleanThreshold" value="2" min="0" max="50" step="0.5" class="w-14 text-center border border-amber-300 rounded py-0.5 font-mono">
+                        <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpCleanThreshold" value="2" min="0" max="50" step="0.5" class="w-14 text-center border border-amber-300 rounded py-0.5 font-mono">
                         <span>nm</span>
                         <span id="tipClean" class="tip" tabindex="0" role="button" data-tip="Les couches trop fines sont supprimées, puis les couches voisines de même matériau sont fusionnées. Le mérite est réévalué : vérifiez ce que le nettoyage vous coûte." aria-label="Les couches trop fines sont supprimées, puis les couches voisines de même matériau sont fusionnées. Le mérite est réévalué : vérifiez ce que le nettoyage vous coûte.">i</span>
                         <button id="btnDoClean" class="ml-auto bg-amber-600 hover:bg-amber-700 text-white font-bold px-2 py-0.5 rounded">Appliquer</button>
@@ -506,12 +528,12 @@
                 <div class="p-3 bg-slate-50 border-b border-slate-200 text-xs flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
                         <span class="font-medium text-slate-600">$\lambda_0$ <span class="refLabel">réf. :</span></span>
-                        <input type="number" id="inpL0Design" title="Longueur d'onde de référence pour calculer l'épaisseur physique à partir du QWOT" value="550" step="10" min="200" max="2000" class="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-center">
+                        <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpL0Design" title="Longueur d'onde de référence pour calculer l'épaisseur physique à partir du QWOT" value="550" step="10" min="200" max="2000" class="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-center">
                         <span class="text-slate-500">nm</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <span class="font-medium text-slate-600">$\theta_0$ <span class="refLabel">réf. :</span></span>
-                        <input type="number" id="inpIncDesign" title="Angle de référence pour l'épaisseur QWOT (souvent 0°)" value="0" step="1" min="0" max="89" class="w-12 bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-center">
+                        <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpIncDesign" title="Angle de référence pour l'épaisseur QWOT (souvent 0°)" value="0" step="1" min="0" max="89" class="w-12 bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-center">
                         <span class="text-slate-500">°</span>
                     </div>
                     <div class="text-slate-500">
@@ -603,11 +625,11 @@
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-slate-600 font-medium block">$\lambda_{min}$ (nm)</label>
-                            <input type="number" id="inpLMin" value="350" step="20" min="200" max="2500" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
+                            <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpLMin" value="350" step="20" min="200" max="2500" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">$\lambda_{max}$ (nm)</label>
-                            <input type="number" id="inpLMax" value="850" step="20" min="200" max="2500" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
+                            <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpLMax" value="850" step="20" min="200" max="2500" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">Pas $\Delta\lambda$</label>
@@ -628,11 +650,11 @@
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-slate-600 font-medium block">$\theta_{min}$ (°)</label>
-                            <input type="number" id="inpAMin" value="0" step="5" min="0" max="89" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
+                            <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpAMin" value="0" step="5" min="0" max="89" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">$\theta_{max}$ (°)</label>
-                            <input type="number" id="inpAMax" value="89" step="1" min="1" max="89.9" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
+                            <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpAMax" value="89" step="1" min="1" max="89.9" class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-center font-semibold">
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">Pas $\Delta\theta$</label>
@@ -709,7 +731,7 @@
                                     <span id="lblArWindow" class="text-[9px] font-semibold text-indigo-900">Fenêtres évaluées (nm)</span>
                                     <button id="btnAddArWindow" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-1.5 py-0.5 font-bold" title="Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; ce qui n'est couvert par aucune d'elles est indifférent.">+ Fenêtre</button>
                                     <label id="lblArThreshold" class="text-[9px] font-semibold text-indigo-900 ml-auto">Seuil R̄ (%)</label>
-                                    <input type="number" id="inpArThreshold" value="0.5" min="0.01" max="50" step="0.1" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
+                                    <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpArThreshold" value="0.5" min="0.01" max="50" step="0.1" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
                                 </div>
                                 <div id="arWindowList" class="space-y-0.5"></div>
                             </div>
@@ -823,10 +845,10 @@
                                     <div class="font-bold text-amber-900 mb-0.5 flex items-center gap-1"><span id="lblAcceptTitle">Critères de conformité :</span><span id="tipAccept" class="tip" tabindex="0" role="button" data-tip="Un tirage est conforme s'il reste dans ces tolérances. Le rendement est la fraction des tirages conformes : sans tolérances écrites, il n'est pas défini." aria-label="Un tirage est conforme s'il reste dans ces tolérances. Le rendement est la fraction des tirages conformes : sans tolérances écrites, il n'est pas défini.">i</span></div>
                                     <div id="divAcceptQr" class="hidden flex items-center gap-1 flex-wrap">
                                         <span>$Q_r \ge$</span>
-                                        <input id="inpAcceptQr" type="number" value="30" min="1" max="500" step="1" class="w-12 text-center border border-amber-300 rounded py-0.5 font-mono text-[9px]">
+                                        <input id="inpAcceptQr" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" value="30" min="1" max="500" step="1" class="w-12 text-center border border-amber-300 rounded py-0.5 font-mono text-[9px]">
                                         <span id="lblAcceptAnd">et</span>
                                         <span>$\overline{T}_{pass} \ge$</span>
-                                        <input id="inpAcceptTpass" type="number" value="85" min="0" max="100" step="1" class="w-12 text-center border border-amber-300 rounded py-0.5 font-mono text-[9px]">
+                                        <input id="inpAcceptTpass" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" value="85" min="0" max="100" step="1" class="w-12 text-center border border-amber-300 rounded py-0.5 font-mono text-[9px]">
                                         <span>%</span>
                                     </div>
                                     <div id="txtAcceptOther" class="hidden text-amber-950"></div>
@@ -857,7 +879,7 @@
                                     </select>
                                 </label>
                                 <label><span class="flex items-center gap-1"><span>Rendement exigé</span><span id="tipVerdict" class="tip" tabindex="0" role="button" data-tip="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes." aria-label="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes.">i</span></span>
-                                    <div class="mt-0.5 flex items-center gap-1"><input id="inpRequiredYield" type="number" value="90" min="0" max="100" step="0.5" class="w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px] font-mono"><span>%</span></div>
+                                    <div class="mt-0.5 flex items-center gap-1"><input id="inpRequiredYield" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" value="90" min="0" max="100" step="0.5" class="w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px] font-mono"><span>%</span></div>
                                 </label>
                             </div>
                         </div>
@@ -867,7 +889,7 @@
                         </button>
                         <p id="txtMonteCarloResult" data-empty="true" class="text-[9px] leading-relaxed text-amber-950 bg-white/80 border border-amber-200 rounded px-1.5 py-1" style="white-space: pre-line;">—</p>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button>
+                            <button type="button" disabled id="btnMcXlsx" class="px-2 py-1 rounded bg-white border border-amber-300 text-amber-900 font-semibold disabled:opacity-50">Ligne XLSX</button><button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button>
                             <label class="inline-flex items-center gap-1 text-[9px] text-amber-950">
                                 <span>Décimales :</span>
                                 <select id="selExportDecimalMc" class="bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]">
@@ -955,9 +977,9 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <button id="btnAddTargetSeg" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-2 py-0.5 font-bold">+ Segment</button>
                                     <label id="lblTgStep" class="text-[9px] text-slate-600 font-semibold ml-auto">Pas</label>
-                                    <input type="number" id="inpTargetStep" value="5" min="0.5" max="20" step="0.5" class="w-11 text-center border border-slate-300 rounded py-0.5 text-[9px] font-mono">
+                                    <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpTargetStep" value="5" min="0.5" max="20" step="0.5" class="w-11 text-center border border-slate-300 rounded py-0.5 text-[9px] font-mono">
                                     <label id="lblTgThr" class="text-[9px] text-slate-600 font-semibold">Seuil RMSE</label>
-                                    <input type="number" id="inpTargetThreshold" value="5" min="0.1" max="100" step="0.5" class="w-11 text-center border border-slate-300 rounded py-0.5 text-[9px] font-mono">
+                                    <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpTargetThreshold" value="5" min="0.1" max="100" step="0.5" class="w-11 text-center border border-slate-300 rounded py-0.5 text-[9px] font-mono">
                                 </div>
                                 <p id="txtCustomTargetNote" class="text-[9px] text-slate-500 leading-tight"></p>
                             </div>
@@ -972,7 +994,7 @@
                         <div class="flex gap-1">
                             <button id="btnAddBand" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-1.5 py-0.5 font-bold" title="Ajouter une bande de mesure">+ Bande</button>
                             <button id="btnResetQrBands" class="text-[9px] text-indigo-600 hover:underline font-bold" title="Rétablir les trois bandes de mesure de référence (460–500, 535–565, 620–680 nm)">Bandes par défaut</button>
-                            <button id="btnExportBands" class="text-[9px] text-indigo-600 hover:underline font-bold" title="Exporter le tableau des moyennes de bandes en CSV">CSV moyennes</button>
+                            <button id="btnExportBands" class="text-[9px] text-indigo-600 hover:underline font-bold" title="Exporter le tableau des moyennes de bandes en XLSX ou CSV">Moyennes XLSX / CSV</button>
                         </div>
                     </div>
                     <div class="overflow-x-auto mobile-scroll-x">
@@ -1017,8 +1039,8 @@
                         <button id="btnToggleR" title="Afficher la Réflectivité (R) — raccourci : R" class="px-2.5 py-1 rounded font-bold bg-indigo-100 text-indigo-800 border border-indigo-300 transition">R</button>
                         <button id="btnToggleT" title="Afficher la Transmission (T) — raccourci : T" class="px-2.5 py-1 rounded font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">T</button>
                         <button id="btnToggleA" title="Afficher l'Absorption (A) — raccourci : A" class="px-2.5 py-1 rounded font-medium bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition">A</button>
-                        <button id="btnChartCsv" class="ml-1 px-2 py-1 rounded font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1" title="Exporter les courbes actuellement tracées sur ce graphique en CSV (clic droit sur la courbe, ou appui long sur mobile)">
-                            <i data-lucide="download" class="w-3 h-3"></i><span id="lblChartCsv">CSV courbes</span>
+                        <button id="btnChartCsv" class="ml-1 px-2 py-1 rounded font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1" title="Exporter les séries tracées et les courbes mémorisées. Pour le classeur IUT, choisissez Spectre XLSX / CSV.">
+                            <i data-lucide="download" class="w-3 h-3"></i><span id="lblChartCsv">Courbes XLSX / CSV</span>
                         </button>
                         <button id="btnResetChartView" class="px-2 py-1 rounded font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1" title="Rétablir les échelles initiales du graphique">
                             <i data-lucide="scan" class="w-3 h-3"></i><span id="lblResetChartView">Vue initiale</span>
@@ -1184,8 +1206,8 @@
                             <button id="btnTogglePasteMat" type="button" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] px-2 py-1 rounded font-semibold transition" title="Coller des colonnes depuis Excel, un fichier texte/CSV ou refractiveindex.info">
                                 📋 Coller / Importer CSV-TXT
                             </button>
-                            <button id="btnExportMatCsv" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] px-2 py-1 rounded font-medium transition" title="Exporter la table (λ, n, k) au format CSV">
-                                Exporter CSV
+                            <button id="btnExportMatCsv" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] px-2 py-1 rounded font-medium transition" title="Exporter la table (λ, n, k) au format XLSX ou CSV">
+                                Exporter XLSX / CSV
                             </button>
                             <input type="file" id="inpImportMatFile" accept=".csv,.txt,.tsv,.dat" class="hidden">
                         </div>
@@ -1262,7 +1284,7 @@
                         <code id="lvfFormulaBadge" class="bg-white border border-slate-300 px-2 py-0.5 rounded font-mono font-bold text-indigo-700 text-[11px]">[(HL)^3 2H (LH)^3] L [(HL)^3 2H (LH)^3]</code>
                         <span id="lvfLayerCountBadge" class="text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">27 couches</span>
                         <button id="lvfBtnExportCsv" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded font-semibold transition flex items-center gap-1 text-[11px]">
-                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> <span id="lvfLblExportCsv">CSV spectre</span>
+                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> <span id="lvfLblExportCsv">Spectre XLSX / CSV</span>
                         </button>
                         <button id="lvfBtnExportPng" type="button" class="bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded font-semibold transition flex items-center gap-1 text-[11px]">
                             <i data-lucide="image" class="w-3.5 h-3.5"></i> <span id="lvfLblExportPng">PNG spectre</span>
@@ -1315,11 +1337,11 @@
                     </div>
                     <div class="lvf-config-group">
                         <label for="lvfInpL1" class="font-bold text-slate-700">λ₁ (nm)</label>
-                        <input id="lvfInpL1" type="number" min="300" max="4000" step="10" value="400" class="lvf-num">
+                        <input id="lvfInpL1" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" min="300" max="4000" step="10" value="400" class="lvf-num">
                         <label for="lvfInpL2" class="font-bold text-slate-700">λ₂ (nm)</label>
-                        <input id="lvfInpL2" type="number" min="350" max="4500" step="10" value="1700" class="lvf-num">
+                        <input id="lvfInpL2" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" min="350" max="4500" step="10" value="1700" class="lvf-num">
                         <label for="lvfInpLen" class="font-bold text-slate-700">L (mm)</label>
-                        <input id="lvfInpLen" type="number" min="5" max="200" step="0.1" value="100" class="lvf-num">
+                        <input id="lvfInpLen" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" min="5" max="200" step="0.1" value="100" class="lvf-num">
                     </div>
                     <div class="lvf-config-group ml-auto">
                         <button id="lvfPreWide" type="button" class="lvf-pill lvf-on">400–1700 nm · 100 mm</button>
@@ -1981,11 +2003,7 @@
         "AR_Theorique": {
             name: "Matériau AR n=1.225",
             type: "dielectric",
-            // ATTENTION : 1,22474 = sqrt(1,50), donc l'indice idéal d'un substrat
-            // d'indice exactement 1,50 — PAS celui du BK7, dont n(550) = 1,5185
-            // et pour lequel l'optimum serait sqrt(1,5185) = 1,2323. L'écart est
-            // volontaire et fait l'objet de la question Q10.
-            description: "Indice idéal d'un verre d'indice 1,50 : n = sqrt(1,50) = 1,2247. Le BK7 réel (n = 1,5185 à 550 nm) exigerait 1,2323 : l'écart résiduel est à quantifier en Q10.",
+            description: "Couche théorique transparente, d’indice constant dans la fenêtre étudiée.",
             getN: (lambda_nm) => Complex.new(1.22474, 0.0)
         },
         "Nb2O5_H800": {
@@ -2613,9 +2631,9 @@
         const rows = appState.bands.map((b, i) => {
             const avg = bandAverage(b, null);
             return `<tr class="border-b border-slate-100">
-              <td><input data-bd="lmin" data-i="${i}" type="number" step="1" value="${escapeReviewText(b.lmin)}" class="w-12 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
-              <td><input data-bd="lmax" data-i="${i}" type="number" step="1" value="${escapeReviewText(b.lmax)}" class="w-12 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
-              <td><input data-bd="step" data-i="${i}" type="number" step="0.1" min="0.05" value="${escapeReviewText(b.step)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
+              <td><input data-bd="lmin" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" value="${escapeReviewText(b.lmin)}" class="w-12 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
+              <td><input data-bd="lmax" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" value="${escapeReviewText(b.lmax)}" class="w-12 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
+              <td><input data-bd="step" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="0.1" min="0.05" value="${escapeReviewText(b.step)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 font-mono"></td>
               <td><select data-bd="qty" data-i="${i}" class="border border-slate-300 rounded px-0.5 py-0.5">
                     ${['T', 'R', 'A'].map(q => `<option value="${q}" ${b.qty === q ? 'selected' : ''}>${q}</option>`).join('')}
                   </select></td>
@@ -2702,9 +2720,9 @@
         const fr = currentLang === 'fr';
         box.innerHTML = appState.arWindows.map((w, i) => `
             <div class="flex items-center gap-1">
-              <input data-ar="lmin" data-i="${i}" type="number" value="${w.lmin}" min="200" max="1500" step="10" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
+              <input data-ar="lmin" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" value="${w.lmin}" min="200" max="1500" step="10" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
               <span class="text-[9px]">–</span>
-              <input data-ar="lmax" data-i="${i}" type="number" value="${w.lmax}" min="200" max="1500" step="10" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
+              <input data-ar="lmax" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" value="${w.lmax}" min="200" max="1500" step="10" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
               <span class="text-[9px] text-slate-500">nm</span>
               ${appState.arWindows.length > 1 ? `<button data-ardel="${i}" class="text-rose-600 hover:text-rose-800 font-bold px-1 text-[10px]" title="${fr ? 'Supprimer cette fenêtre' : 'Remove this window'}">✕</button>` : ''}
             </div>`).join('');
@@ -2948,15 +2966,16 @@
         try {
             const ch = new Intl.NumberFormat().format(1.1).charAt(1);
             if (ch === ',' || ch === '.') return ch;
+                if(ch==='٫')return '.';
         } catch (_e) { /* Intl indisponible */ }
-        return currentLang === 'fr' ? ',' : '.';
+        return ',';
     }
 
     function setExportDecimalSep(sep) {
         const next = sep === '.' ? '.' : ',';
         appState.exportDecimalSep = next;
         try { localStorage.setItem('iut2027_export_decimal', next); } catch (_e) { /* stockage indisponible */ }
-        ['selExportDecimalCsv', 'selExportDecimalMc'].forEach(id => {
+        ['selExportDecimalCsv', 'selExportDecimalMc', 'selExportDecimalSpectre'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = next;
         });
@@ -2981,7 +3000,7 @@
             d.data.forEach(p => { if (p && Number.isFinite(p.x)) m.set(p.x, p.y); });
             return m;
         });
-        const xLabel = (chart.options?.scales?.x?.title?.text) || 'x';
+        const xLabel = String(chart.options?.scales?.x?.title?.text || 'x').replace(/[;\r\n]/g,' ');
         const head = [xLabel, ...sets.map(d => (d.label || 'serie').replace(/[;\r\n]/g, ' '))].join(';');
         const rows = xs.map(x => [csvNum(x), ...maps.map(m => {
             const v = m.get(x);
@@ -2996,17 +3015,12 @@
             return;
         }
         // BOM UTF-8 : Excel ouvre correctement les accents et le point-virgule.
-        const blob = new Blob(['﻿' + payload.text], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${payload.title}.csv`;
-        a.click();
-        URL.revokeObjectURL(a.href);
+        LabData.offer(payload.text, payload.title);
     }
 
     function flashExportHint(canvas) {
         const hint = document.createElement('div');
-        hint.textContent = currentLang === 'fr' ? '✓ CSV exporté' : '✓ CSV exported';
+        hint.textContent = currentLang === 'fr' ? 'Choisissez un format' : 'Choose a format';
         hint.style.cssText = 'position:absolute;z-index:60;background:#065f46;color:#fff;font:600 11px Inter,sans-serif;' +
             'padding:5px 10px;border-radius:7px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:1;transition:opacity .5s .6s';
         const host = canvas.parentElement;
@@ -3077,7 +3091,7 @@
     function refreshChartCsvTooltips() {
         const tip = currentLang === 'fr'
             ? 'Clic droit : exporter ce graphique en CSV'
-            : 'Right-click: export this chart as CSV';
+            : 'Right-click: export this chart as XLSX or CSV';
         Object.keys(CHART_CSV_TARGETS).forEach(id => {
             const c = document.getElementById(id);
             if (c) c.title = tip;
@@ -3102,17 +3116,17 @@
         const QTY = { T: fr ? 'T (transmis)' : 'T (transmitted)', R: fr ? 'R (réfléchi)' : 'R (reflected)', A: fr ? 'A (absorbé)' : 'A (absorbed)' };
         tbody.innerHTML = appState.customTarget.segments.map((s, i) => `
             <tr class="border-b border-slate-100">
-              <td><input data-tg="lmin" data-i="${i}" type="number" step="1" value="${escapeReviewText(s.lmin)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
-              <td><input data-tg="lmax" data-i="${i}" type="number" step="1" value="${escapeReviewText(s.lmax)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
+              <td><input data-tg="lmin" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" value="${escapeReviewText(s.lmin)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
+              <td><input data-tg="lmax" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" value="${escapeReviewText(s.lmax)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
               <td><select data-tg="quantity" data-i="${i}" class="border border-slate-300 rounded px-0.5 py-0.5 text-[9px]">
                     ${['T', 'R', 'A'].map(q => `<option value="${q}" ${s.quantity === q ? 'selected' : ''}>${QTY[q]}</option>`).join('')}
                   </select></td>
-              <td><input data-tg="angle" data-i="${i}" type="number" step="1" min="0" max="89" value="${escapeReviewText(s.angle ?? 0)}" class="w-10 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
+              <td><input data-tg="angle" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" min="0" max="89" value="${escapeReviewText(s.angle ?? 0)}" class="w-10 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
               <td><select data-tg="pol" data-i="${i}" class="border border-slate-300 rounded px-0.5 py-0.5 text-[9px]">
                     ${[['moy', POL.moy], ['s', 'S'], ['p', 'P']].map(([v, lbl]) => `<option value="${v}" ${(s.pol || 'moy') === v ? 'selected' : ''}>${lbl}</option>`).join('')}
                   </select></td>
-              <td><input data-tg="value" data-i="${i}" type="number" step="1" min="0" max="100" value="${escapeReviewText(s.value)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
-              <td><input data-tg="weight" data-i="${i}" type="number" step="0.5" min="0" value="${escapeReviewText(s.weight)}" class="w-10 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
+              <td><input data-tg="value" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="1" min="0" max="100" value="${escapeReviewText(s.value)}" class="w-11 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
+              <td><input data-tg="weight" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="0.5" min="0" value="${escapeReviewText(s.weight)}" class="w-10 border border-slate-300 rounded px-0.5 py-0.5 text-[9px] font-mono"></td>
               <td><button data-tgdel="${i}" class="text-rose-600 hover:text-rose-800 font-bold px-1" title="${fr ? 'Supprimer' : 'Delete'}">✕</button></td>
             </tr>`).join('');
 
@@ -3356,7 +3370,8 @@
         }
         if (o === 'qr') {
             const qrMin = parseFloat(document.getElementById('inpAcceptQr')?.value) || ACCEPTANCE.qr.qr;
-            const tpMin = parseFloat(document.getElementById('inpAcceptTpass')?.value) || ACCEPTANCE.qr.tpass;
+            const tpInput = parseDecimalInput(document.getElementById('inpAcceptTpass')?.value);
+            const tpMin = Number.isFinite(tpInput) ? tpInput : ACCEPTANCE.qr.tpass;
             txt = fr
                 ? `Mérite Qr figé : T̄(535–565) ÷ moyenne[T̄(460–500), T̄(620–680)], pas ${MERIT_GRIDS.qr.step} nm. Critère : Qr ≥ ${qrMin} et Tpass ≥ ${tpMin} %.`
                 : `Fixed Qr merit: T̄(535–565) ÷ mean[T̄(460–500), T̄(620–680)], ${MERIT_GRIDS.qr.step} nm step. Criterion: Qr ≥ ${qrMin} and Tpass ≥ ${tpMin}%.`;
@@ -3679,7 +3694,8 @@
         const copy = document.getElementById('btnCopyMonteCarloExcel');
         const copyField = document.getElementById('txtMonteCarloExcel');
         if (copy) copy.disabled = !!mcEnCours || appState.lastQualification?.objective !== 'qr';
-        if (copy?.disabled) copyField?.classList.add('hidden');
+        if (document.getElementById('btnMcXlsx')) document.getElementById('btnMcXlsx').disabled=!!copy?.disabled;
+            if (copy?.disabled) copyField?.classList.add('hidden');
         const tbody = document.getElementById('tbodyReview');
         const note = document.getElementById('txtReviewPairing');
         const captureA = document.getElementById('btnCaptureReviewA');
@@ -4424,6 +4440,16 @@
         const ref = parseStackFormula(FRESNEL18_FORMULA);
         return appState.layers.length === ref.length
             && appState.layers.every((l, i) => l.matId === ref[i].matId);
+    }
+
+    // A correspond au dépôt nominal. Dans B, seules les trois dernières épaisseurs ont été ajustées.
+    function iutModeleFresnel() {
+        if (!fresnelPresetActive()) return '';
+        const ref = parseStackFormula(FRESNEL18_FORMULA);
+        const d = l => getPhysicalThicknessNm(l, appState.designL0, appState.designIncDeg, 1);
+        const change = ref.map((l,i) => Math.abs(d(l) - d(appState.layers[i])) > 1e-6);
+        if (change.slice(0, 15).some(Boolean)) return '';
+        return change.some(Boolean) ? 'B' : 'A';
     }
 
     function analyzeNeedlePosition() {
@@ -5267,6 +5293,9 @@
                 ? (fr ? ` Couche(s) ${pinnedLayers.join(', ')} en butée basse (${formatStat(boundMin, 1)} nm) : utilisez « Nettoyer » pour la retirer puis réoptimisez.`
                       : ` Layer(s) ${pinnedLayers.join(', ')} at lower bound (${formatStat(boundMin, 1)} nm): use “Clean” to remove and re-optimize.`)
                 : '';
+            if (objective === 'qr' && appState.exercise === 8) {
+                return 'Optimisation terminée. Relevez les trois transmissions moyennes et calculez le facteur de réjection dans Bandes.';
+            }
             if (!totalRemoved && !totalMerged) {
                 return `${label}${fr ? ' :' : ':'} ${fixed(initialValue)} → ${fixed(meritFinal)} — ${elapsedMs.toFixed(0)} ms — ${nFree} ${fr ? 'couche(s) libre(s)' : 'free layer(s)'}.${projNote}${pinNote}`;
             }
@@ -5292,7 +5321,7 @@
 
         const symbols = materialFormulaSymbols();
         const keys = Object.keys(symbols).sort((a, b) => b.length - a.length);
-        const input = str.toUpperCase();
+        const input = str.normalize('NFKC').replace(/٫/g,',').toUpperCase();
         let pos = 0;
         const fail = () => { throw new Error(currentLang === 'fr'
             ? `Formule invalide près de « ${str.slice(pos, pos + 20)} ». Utilisez des codes de matériaux connus et au plus 2000 couches.`
@@ -5476,7 +5505,7 @@
     const SUBSTRATE_ONLY = ['BK7', 'Si'];
     const MAT_SHORT = {
         ZnS_fresnel: 'ZnS (H)', YF3_fresnel: 'YF3 (L)', Nb2O5_H800: 'Nb2O5 (H800)', Ta2O5_H800: 'Ta2O5 (H800)', SiO2_H800: 'SiO2 (H800)',
-        TiO2: 'TiO2', Si3N4: 'Si3N4', Al2O3: 'Al2O3', FusedSilica: 'SiO2', AR_Theorique: 'AR (n=1,225)', BK7: 'BK7', Si: 'Si'
+        TiO2: 'TiO2', Si3N4: 'Si3N4', Al2O3: 'Al2O3', FusedSilica: 'SiO2', AR_Theorique: 'AR (n=1.225)', BK7: 'BK7', Si: 'Si'
     };
 
     function updateBacksideAvailability() {
@@ -5546,15 +5575,15 @@
                 ${layers.length ? `<div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="text-[10px] text-slate-500"><tr><th>#</th><th>${t('Matériau', 'Material')}</th><th>${t('Épaisseur (nm)', 'Thickness (nm)')}</th><th></th></tr></thead><tbody>${layers.map((l, i) => `
                     <tr class="border-b border-slate-100"><td class="py-1.5 text-slate-400">${i+1}</td>
                     <td><select data-rear-index="${i}" data-rear-prop="matId" aria-label="${t('Matériau arrière, couche', 'Rear material, layer')} ${i+1}" class="w-full border border-slate-300 rounded px-1 py-1">${rearMaterialOptions(l.matId)}</select></td>
-                    <td><input type="number" step="any" min="0" max="1000000" value="${l.val}" data-rear-index="${i}" data-rear-prop="val" aria-label="${t('Épaisseur arrière, couche', 'Rear thickness, layer')} ${i+1}" class="w-20 border border-slate-300 rounded px-1 py-1 font-mono"></td>
+                    <td><input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="any" min="0" max="1000000" value="${l.val}" data-rear-index="${i}" data-rear-prop="val" aria-label="${t('Épaisseur arrière, couche', 'Rear thickness, layer')} ${i+1}" class="w-20 border border-slate-300 rounded px-1 py-1 font-mono"></td>
                     <td><button type="button" data-rear-action="delete" data-rear-index="${i}" class="text-red-600 px-2 py-1" aria-label="${t('Supprimer la couche arrière', 'Delete rear layer')} ${i+1}">✕</button></td></tr>`).join('')}</tbody></table></div>`
                     : `<p class="bg-slate-50 rounded-lg p-2 text-slate-600">${t('Le substrat donne directement sur le milieu de sortie : aucune couche arrière.', 'The substrate meets the exit medium directly: no rear coating.')}</p>`}
                 <button type="button" data-rear-action="add" class="text-emerald-800 font-semibold">${t('+ Ajouter une couche', '+ Add a layer')}</button>
                 <details ${advancedOpen ? 'open' : ''} class="border-t border-slate-100 pt-2"><summary class="cursor-pointer text-[11px] font-semibold text-slate-600">${t('Réglages avancés', 'Advanced settings')}</summary>
                     <div class="space-y-2 pt-2">
                         <label class="block">${t('Milieu après la face arrière', 'Medium after the rear surface')}<select id="selBackMedium" class="block w-full border border-slate-300 rounded px-2 py-1 mt-1">${options}</select></label>
-                        ${appState.backMedium === 'Custom' ? `<div class="flex gap-2"><label>n <input id="inpBackN" type="number" step="any" min="0.1" max="20" value="${appState.backCustomN}" class="w-20 border rounded px-1 py-1"></label><label>k <input id="inpBackK" type="number" step="any" min="0" max="30" value="${appState.backCustomK}" class="w-20 border rounded px-1 py-1"></label></div>` : ''}
-                        <label class="block">${t('λ₀ pour créer des quarts d’onde (nm)', 'λ₀ for creating quarter-wave layers (nm)')}<input id="inpBackL0" type="number" min="200" max="2500" step="any" value="${appState.backDesignL0}" class="block w-24 border border-slate-300 rounded px-2 py-1 mt-1"></label>
+                        ${appState.backMedium === 'Custom' ? `<div class="flex gap-2"><label>n <input id="inpBackN" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="any" min="0.1" max="20" value="${appState.backCustomN}" class="w-20 border rounded px-1 py-1"></label><label>k <input id="inpBackK" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" step="any" min="0" max="30" value="${appState.backCustomK}" class="w-20 border rounded px-1 py-1"></label></div>` : ''}
+                        <label class="block">${t('λ₀ pour créer des quarts d’onde (nm)', 'λ₀ for creating quarter-wave layers (nm)')}<input id="inpBackL0" type="text" inputmode="decimal" autocomplete="off" data-stepper="1" min="200" max="2500" step="any" value="${appState.backDesignL0}" class="block w-24 border border-slate-300 rounded px-2 py-1 mt-1"></label>
                         <label class="block">${t('Formule arrière en QWOT', 'Rear formula in QWOT')}<input id="inpBackFormula" type="text" placeholder="H L H" title="${t('Exemples : (HL)^3 ou M1 L', 'Examples: (HL)^3 or M1 L')}" value="${escapeReviewText(oldFormula)}" class="block w-full border border-slate-300 rounded px-2 py-1 mt-1 font-mono"></label>
                         <button type="button" data-rear-action="formula" class="${button}">${t('Appliquer la formule', 'Apply formula')}</button>
                         <p class="text-[10px] text-slate-500">${t('La formule est convertie en nm à incidence normale. Changer λ₀ ne modifie pas les couches déjà saisies.', 'The formula is converted to nm at normal incidence. Changing λ₀ does not change existing layers.')}</p>
@@ -5611,7 +5640,7 @@
         const fr = currentLang === 'fr';
         const opt = (id, disabled) =>
             `<option value="${id}" ${current === id ? 'selected' : ''} ${disabled && current !== id ? 'disabled' : ''}>`
-            + `${id === 'AR_Theorique' ? (fr ? 'Antireflet idéal (n ≈ 1,225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' — substrat' : ' — substrate') : ''}</option>`;
+            + `${id === 'AR_Theorique' ? (fr ? 'Antireflet idéal (n ≈ 1.225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' — substrat' : ' — substrate') : ''}</option>`;
         const customList = (appState.customMaterials || []).map(m =>
             `<option value="${m.id}" ${current === m.id ? 'selected' : ''}>★ ${escapeReviewText(m.name || m.id)}${m.sym ? ' (' + m.sym + ')' : ''}</option>`
         ).join('');
@@ -6618,12 +6647,14 @@
         const rows = [];
         const numericToken = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i;
         let headerUnit = null, seenHeader = false;
-        const lines = String(raw).replace(/^\uFEFF/, '').split(/\r?\n/);
+        const lines = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g,'\n').split('\n');
+            let expectedWidth=0;
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
             if (!line || /^(#|\/\/)/.test(line)) continue;
-            const spaceParts = line.split(/\s+/);
-            const spaceNumbers = spaceParts.length >= 2 && spaceParts.length <= 3 && spaceParts.every(p => numericToken.test(p));
+            if(/^sep=[;,\t]$/i.test(line)&&!rows.length&&!seenHeader)continue;
+                const spaceParts = line.split(/\s+/);
+            const spaceNumbers = (/^(lambda|wavelength|wl|λ)\S*\s+n(?:\s+k)?$/i.test(line)||(!line.includes(', ')&&spaceParts.length >= 2 && spaceParts.length <= 3 && spaceParts.every(p => numericToken.test(p))));
             const separator = line.includes(';') ? ';' : line.includes('\t') ? '\t' : spaceNumbers ? null : ',';
             let parts;
             if (separator === null) {
@@ -6641,7 +6672,9 @@
                 if (quoted) fail(i + 1, fr ? 'Guillemet non fermé.' : 'Unclosed quote.');
                 parts.push(field.trim());
             }
-            if (/^(lambda|wavelength|wl|λ)/i.test(parts[0])) {
+            if (expectedWidth && parts.length!==expectedWidth) fail(i+1,fr?'Le nombre de colonnes a changé. Vérifiez le séparateur.':'Column count changed. Check the delimiter.');
+                expectedWidth=parts.length;
+                if (/^(lambda|wavelength|wl|λ)/i.test(parts[0])) {
                 if (rows.length || seenHeader || parts.length < 2 || parts.length > 3 || !/^n$/i.test(parts[1])
                     || (parts.length === 3 && !/^k$/i.test(parts[2]))) {
                     fail(i + 1, fr ? 'En-tête inattendu. Utilisez une seule table λ, n, k.' : 'Unexpected header. Use a single wavelength, n, k table.');
@@ -6651,7 +6684,8 @@
                 else if (/(um|µm|μm)/i.test(parts[0])) headerUnit = 'um';
                 continue;
             }
-            if (parts.length < 2 || parts.length > 3 || parts.some(p => !numericToken.test(p))) {
+            if(typeof LabData!=='undefined')parts=parts.map(LabData.decimal);
+                if (parts.length < 2 || parts.length > 3 || parts.some(p => !numericToken.test(p))) {
                 fail(i + 1, fr ? 'Deux ou trois nombres requis : λ, n et éventuellement k.' : 'Two or three numbers required: wavelength, n and optionally k.');
             }
             const values = parts.map(p => Number(p.replace(',', '.')));
@@ -6705,7 +6739,7 @@
         } catch (_err) {
             if (!appState.customMaterialStorageError) alert(currentLang === 'fr'
                 ? 'Sauvegarde locale indisponible. Les matériaux restent utilisables pendant cette session : exportez vos tables en CSV pour les conserver.'
-                : 'Local storage unavailable. Materials remain usable this session: export your tables as CSV to keep them.');
+                : 'Local storage unavailable. Materials remain usable this session: export your tables as XLSX or CSV to keep them.');
             appState.customMaterialStorageError = true;
             return false;
         }
@@ -6945,7 +6979,8 @@
     }
 
     function parseDecimalInput(text) {
-        const s = String(text ?? '').trim().replace(/\s/g, '').replace(',', '.');
+        if(typeof LabData!=='undefined')return LabData.value(text);
+            const s = String(text ?? '').trim().replace(',', '.');
         return s === '' || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? NaN : Number(s);
     }
 
@@ -7330,16 +7365,9 @@
         document.getElementById('btnExportMatCsv')?.addEventListener('click', () => {
             const mat = getActiveCustomMat();
             if (!mat) return;
-            let csv = 'lambda_nm,n,k\n';
-            (mat.table || []).forEach(pt => {
-                csv += `${pt.l},${pt.n},${pt.k || 0}\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `materiau_${mat.sym || mat.id}.csv`;
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            const rows = (mat.table || []).map(pt => [pt.l,pt.n,pt.k || 0].join(';'));
+            LabData.offer(['lambda_nm;n;k',...rows].join('\n'), 'materiau_'+(mat.sym || mat.id));
+            
         });
 
         document.getElementById('btnUseCustomAsSub')?.addEventListener('click', () => {
@@ -7703,7 +7731,7 @@
         if (!ex) { sAlert.classList.add('hidden'); return; }
         let msg = '', btnAttr = '', btnLbl = '';
         if (ex.id === 2 && appState.layers.length > 0) {
-            msg = fr ? `⚠ ${appState.layers.length} couche(s) héritée(s) d’un autre exercice (tableau masqué en Ex. II).`
+            msg = fr ? `⚠ ${appState.layers.length} couche(s) héritée(s) d’un autre exercice (tableau masqué en A2).`
                      : `⚠ ${appState.layers.length} layer(s) inherited from another exercise (stack table hidden in Ex. II).`;
             btnAttr = 'data-single-interface';
             btnLbl = fr ? 'Retirer les couches' : 'Remove layers';
@@ -7711,21 +7739,21 @@
             const badMode = appState.mode !== 'spectral';
             const badSuper = appState.superstrat !== 'Air';
             const badSub = ex.id !== 3 && appState.substrat !== 'BK7';
-            const badInc = Math.abs(appState.incSpecDeg || 0) > 0.01;
+            const badInc = ex.id !== 6 && Math.abs(appState.incSpecDeg || 0) > 0.01;
             const badAr = ex.id === 5 && (appState.arWindows.length !== 1 || Number(appState.arWindows[0].lmin) !== 400 || Number(appState.arWindows[0].lmax) !== 750);
             if (badMode || badSuper || badSub || badInc) {
                 const items = [];
                 if (badMode) items.push(fr ? 'mode Angle θ' : 'Angle θ mode');
                 if (badSuper || badSub) items.push(`${appState.superstrat}/${appState.substrat}`);
                 if (badInc) items.push(`θ = ${formatStat(appState.incSpecDeg, 1)}°`);
-                msg = fr ? `⚠ Réglage hérité actif (${items.join(', ')}) : vérifiez les conditions de l’énoncé.`
+                msg = fr ? `Réglage conservé (${items.join(', ')}). Vérifiez les conditions de cette activité.`
                          : `⚠ Inherited setting active (${items.join(', ')}): check the handout conditions.`;
                 btnAttr = 'data-reset-ex-context';
                 btnLbl = fr ? 'Rétablir Spectre λ · Air/BK7 · 0°' : 'Reset Spectrum λ · Air/BK7 · 0°';
             } else if (badAr) {
                 const wTxt = appState.arWindows.map(w => `${w.lmin}–${w.lmax}`).join(' + ');
-                msg = fr ? `⚠ Fenêtre AR active (${wTxt} nm) différente du large bande 400–750 nm (Q17–Q18).`
-                         : `⚠ Active AR window (${wTxt} nm) differs from broadband 400–750 nm (Q17–Q18).`;
+                msg = fr ? `⚠ Fenêtre AR active (${wTxt} nm) différente du large bande 400–750 nm (B2).`
+                         : `⚠ Active AR window (${wTxt} nm) differs from broadband 400–750 nm (B2).`;
                 btnAttr = 'data-reset-ar-400-750';
                 btnLbl = fr ? 'Rétablir 400–750 nm' : 'Reset to 400–750 nm';
             }
@@ -8227,9 +8255,17 @@
                 requiredYieldPct: parseFloat(document.getElementById('inpRequiredYield').value) || 0
             });
         });
-        document.getElementById('btnCopyMonteCarloExcel').addEventListener('click', copyMonteCarloExcel);
+        document.getElementById('btnMcXlsx').addEventListener('click',()=>{
+                const q = appState.lastQualification;
+                if (mcEnCours || q?.objective!=='qr')return;
+                const cols=['Δd (nm)','Rendement (%)','IC bas (%)','IC haut (%)','P05 Qr','P05 T (%)','Fabricabilité (%)'];
+                const vals=[q.toleranceNm,q.yieldPct,q.yieldLowPct,q.yieldHighPct,q.p05,q.p05Tpass,q.feasibilityPct].map(v=>Number.isFinite(v)?v:'');
+                const modele = iutModeleFresnel();
+                LabData.save(LabData.xlsx([cols,vals]),'Monte_Carlo_'+(modele ? modele+'_' : '')+q.toleranceNm+'nm.xlsx');
+            });
+            document.getElementById('btnCopyMonteCarloExcel').addEventListener('click', copyMonteCarloExcel);
         setExportDecimalSep(appState.exportDecimalSep);
-        ['selExportDecimalCsv', 'selExportDecimalMc'].forEach(id => {
+        ['selExportDecimalCsv', 'selExportDecimalMc', 'selExportDecimalSpectre'].forEach(id => {
             document.getElementById(id)?.addEventListener('change', e => setExportDecimalSep(e.target.value));
         });
 
@@ -8370,7 +8406,7 @@
         const csvDialog = document.getElementById('dialogCsvExcel');
         document.getElementById('btnExportCSV').addEventListener('click', () => {
             const stage = document.documentElement?.dataset?.iutEtape;
-            const excelImport = stage === 'cavite' || stage === 'fresnel';
+            const excelImport = stage === 'bandes' || stage === 'fresnel';
             const { mode, lMin, lMax, lStep } = appState;
             if (excelImport && (mode !== 'spectral' || lMin !== 430 || lMax !== 700 || lStep !== 0.1)) {
                 csvDialog.returnValue = '';
@@ -8413,12 +8449,12 @@
             ].join(sep) + '\n';
         }
 
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
         const mode = isSpec ? 'spectral' : (fr ? 'angulaire' : 'angular');
-        link.download = fr ? `Simulation_Couches_Minces_${mode}.csv` : `Thin_Film_Simulation_${mode}.csv`;
-        link.click();
+        const stage = document.documentElement.dataset.iutEtape;
+        LabData.offer(csv, (fr ? 'Simulation_Couches_Minces_' : 'Thin_Film_Simulation_') + mode, {
+            stage, isSpec, unit: isSpec ? 'nm' : '°',
+            avertissement: typeof iutControleExport === 'function' ? iutControleExport(stage) : ''
+        });
     }
 
     async function copyMonteCarloExcel() {
@@ -8465,13 +8501,15 @@
        texte, et la liste est consultable par « ? ».
        ================================================================== */
     const SHORTCUTS = [
+        { key: 'Ctrl + Z', fr: 'Annuler', en: 'Undo' },
+        { key: 'Ctrl + Y', fr: 'Rétablir (ou Ctrl + Maj + Z)', en: 'Redo (or Ctrl + Shift + Z)' },
         { key: '?', fr: 'Afficher / masquer cette liste', en: 'Show / hide this list' },
         { key: 'H', fr: 'Aide & théorie', en: 'Help & theory' },
         { key: 'R', fr: 'Afficher ou masquer R', en: 'Toggle R' },
         { key: 'T', fr: 'Afficher ou masquer T', en: 'Toggle T' },
         { key: 'A', fr: 'Afficher ou masquer A', en: 'Toggle A' },
         { key: 'M', fr: 'Mémoriser la courbe courante', en: 'Memorize current curve' },
-        { key: 'E', fr: 'Exporter le spectre en CSV', en: 'Export spectrum as CSV' },
+        { key: 'E', fr: 'Exporter le spectre en XLSX ou CSV', en: 'Export spectrum as XLSX or CSV' },
         { key: 'O', fr: 'Lancer l’optimiseur', en: 'Run the optimizer' },
         { key: 'N', fr: 'Analyser l’aiguille (Needle)', en: 'Analyze needle' },
         { key: 'G', fr: 'Basculer spectre λ / angle θ', en: 'Toggle spectrum / angle mode' },
@@ -8543,6 +8581,7 @@
         };
         const click = id => { const el = document.getElementById(id); if (actionable(el)) el.click(); };
         window.addEventListener('keydown', ev => {
+            if (ev.defaultPrevented || ev.isComposing || document.querySelector('dialog[open]')) return;
             if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && !isTypingTarget(document.activeElement)) {
                 const k = ev.key.toLowerCase();
                 if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); stepHistory(-1); return; }
@@ -8555,7 +8594,7 @@
             if (k === 'Escape') { toggleShortcutPanel(false); return; }
             const map = {
                 h: 'btnHelp', r: 'btnToggleR', t: 'btnToggleT', a: 'btnToggleA',
-                m: 'btnStoreMemory', e: 'btnChartCsv', o: 'btnRunOptimizer', n: 'btnAnalyzeNeedle'
+                m: 'btnStoreMemory', e: 'btnExportCSV', o: 'btnRunOptimizer', n: 'btnAnalyzeNeedle'
             };
             const low = k.toLowerCase();
             if (low === 'd') {
@@ -8769,14 +8808,42 @@
        Annuler revient à l'état précédent — couches, milieux, cible, réglages —
        sans changer de mode ni d'exercice. Les résultats sont recalculés. */
     const workHistory = { past: [], future: [], restoring: false };
+    // Les courbes en mémoire sont immuables. Seules leurs références restent
+    // dans l’historique local, sans alourdir les projets JSON.
+    // Le champ de saisie n’est une description de la pile que si la formule
+    // redonne les matériaux et les épaisseurs de la table, dans le même ordre.
+    function iutFormuleCourante(texte) {
+        const couches = appState.layers;
+        if (!couches.length || couches.some(l => l.unit !== 'QWOT')) return '';
+        if (texte) {
+            try {
+                const f = parseStackFormula(texte);
+                if (f.length === couches.length && f.every((l,i) =>
+                    l.matId === couches[i].matId && l.val === couches[i].val)) return texte;
+            } catch { /* Une saisie non validée reste un brouillon. */ }
+        }
+        const codes = { ZnS_fresnel: 'H', YF3_fresnel: 'L' };
+        if (couches.some(l => !Object.hasOwn(codes, l.matId) || l.val <= 0 || /e/i.test(String(l.val)))) return '';
+        return couches.map(l => (l.val === 1 ? '' : l.val) + codes[l.matId]).join(' ');
+    }
+    function historySnapshot() {
+        const snap = captureProject();
+        snap.memories = appState.savedMemories.slice();
+        snap.formula = iutFormuleCourante(document.getElementById('inpFormulaStr')?.value);
+        return snap;
+    }
     const historyKey = proj => JSON.stringify({ s: proj.state, t: proj.targetSegments, o: proj.objective,
         st: proj.targetStep, th: proj.targetThreshold, ar: proj.arThreshold });
     function recordHistory() {
         if (workHistory.restoring) return;
-        const snap = captureProject();
+        const snap = historySnapshot();
         const key = historyKey(snap);
         const last = workHistory.past[workHistory.past.length - 1];
-        if (last && last.key === key) return;
+        if (last && last.key === key && last.snap.memories.length === snap.memories.length &&
+            snap.memories.every((m,i) => m === last.snap.memories[i])) return;
+        const field = document.getElementById('inpFormulaStr');
+        if (field && last && field.value === last.snap.formula && snap.formula !== last.snap.formula)
+            field.value = snap.formula;
         workHistory.past.push({ key, snap });
         if (workHistory.past.length > 50) workHistory.past.shift();
         workHistory.future = [];
@@ -8790,16 +8857,22 @@
         const to = direction < 0 ? workHistory.future : workHistory.past;
         if (direction < 0 && workHistory.past.length < 2) return;
         if (direction > 0 && !workHistory.future.length) return;
-        if (direction < 0) to.push(from.pop()); else to.push(from.pop());
+        to.push(from.pop());
         const target = workHistory.past[workHistory.past.length - 1];
         const project = { ...target.snap, uiMode: appState.uiMode, exercise: appState.exercise };
         workHistory.restoring = true;
         try {
-            applyProject(validateProject(project));
+            const valid = validateProject(project);
+            appState.savedMemories = target.snap.memories.slice();
+            document.getElementById('btnClearMemories')?.classList.toggle('hidden', !appState.savedMemories.length);
+            applyProject(valid);
+            const field = document.getElementById('inpFormulaStr');
+            if (field) field.value = target.snap.formula;
+            notify(direction < 0 ? 'Modification annulée.' : 'Modification rétablie.');
             // L'état relu après restauration peut différer de l'instantané par
             // de simples normalisations : il remplace l'entrée au lieu de
             // s'empiler comme une nouvelle modification.
-            const snap = captureProject();
+            const snap = historySnapshot();
             workHistory.past[workHistory.past.length - 1] = { key: historyKey(snap), snap };
             saveProjectNow();
         } finally { workHistory.restoring = false; }
@@ -8837,7 +8910,7 @@
         const fr = currentLang === 'fr';
         const when = projectStatus.savedAt ? new Date(projectStatus.savedAt).toLocaleString(fr ? 'fr-FR' : 'en-US') : '';
         el.textContent = ({
-            saved: fr ? '💾 Votre travail est enregistré automatiquement dans ce navigateur.'
+            saved: fr ? 'Enregistrement automatique dans ce navigateur.'
                       : '💾 Your work is saved automatically in this browser.',
             restored: fr ? `💾 Travail du ${when} restauré. Il continue d'être enregistré automatiquement.`
                          : `💾 Work from ${when} restored. It keeps being saved automatically.`,
@@ -8955,6 +9028,7 @@
         document.getElementById('divCustomSub')?.classList.toggle('hidden', appState.substrat !== 'Custom');
         set('inpCustomSuperN', appState.customSuperN); set('inpCustomSubN', appState.customSubN); set('inpCustomSubK', appState.customSubK);
         set('inpL0Design', appState.designL0); set('inpIncDesign', appState.designIncDeg);
+        set('inpFormulaStr', iutFormuleCourante(''));
         set('inpLMin', appState.lMin); set('inpLMax', appState.lMax);
         set('inpAMin', appState.aMin); set('inpAMax', appState.aMax);
         set('rngIncSpec', appState.incSpecDeg); set('rngLAng', appState.lAngNm);
@@ -9009,6 +9083,17 @@
     }
 
     function wireProjectBar() {
+        // Regrouper les frappes et le déplacement continu d’un curseur,
+        // mais garder chaque commande et chaque saisie validée, même rapides.
+        const commit = () => {
+            if (projectAutosaveReady && !workHistory.restoring) recordHistory();
+        };
+        document.addEventListener('change', e => {
+            if (e.target.matches('select, input')) commit();
+        });
+        document.addEventListener('click', e => {
+            if (e.target.closest('button')) commit();
+        });
         document.getElementById('btnProjectExport')?.addEventListener('click', () => {
             workExported = true;
             if (typeof renderFreeGuide === 'function') setTimeout(renderFreeGuide, 0);
@@ -9017,6 +9102,8 @@
             a.href = URL.createObjectURL(blob);
             const day = new Date().toISOString().slice(0, 10);
             a.download = currentLang === 'fr' ? `mon_travail_couches_minces_${day}.json` : `my_thin_film_work_${day}.json`;
+            const modele = iutModeleFresnel();
+            if (modele) a.download = 'Fresnel_' + modele + '.json';
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 0);
         });
@@ -9459,7 +9546,7 @@
         const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches;
         const useful = byId('btnUsefulLayer');
         if (useful) { useful.textContent = freeT('useful'); useful.title = freeT('usefulTip'); }
-        const undo = byId('btnUndoWork'); if (undo) undo.textContent = narrow ? freeT('undoShort') : freeT('undo');
+        const undo = byId('btnUndoWork'); if (undo) undo.textContent = freeT('undo');
         const tgt = byId('ttlFreeTarget'); if (tgt) tgt.textContent = freeT('target');
         const sw = byId('sumWork'); if (sw) sw.textContent = narrow ? freeT('workShort') : freeT('work');
         const se = byId('sumChartExport'); if (se) se.textContent = freeT('exportMenu');
@@ -11149,7 +11236,7 @@
             'Optics Continuum 5(12):3831 (2026) · UV–MWIR (252–5250 nm) · Semi-infinite fused silica (AR-coated rear)');
         setT('lvfLblMatH', 'Mat. 1 (H) :', 'Mat. 1 (H):');
         setT('lvfSegSpH', `H (${mH})`, `H (${mH})`);
-        setT('lvfLblExportCsv', 'CSV spectre', 'Spectrum CSV');
+        setT('lvfLblExportCsv', 'Spectre XLSX / CSV', 'Spectrum XLSX / CSV');
         setT('lvfLblExportPng', 'PNG spectre', 'Spectrum PNG');
         setT('lvfBtnClassicMode', 'Banc classique', 'Classic bench');
         setT('lvfLblCav', 'Cavités :', 'Cavities:');
@@ -11233,12 +11320,7 @@
             if (spec.zArr) spec.zArr.forEach(a => cols.push(a ? csvNum(a[i] * 100, 4) : ''));
             csv += cols.join(';') + '\n';
         }
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `lvf_spectrum_x${spec.x0.toFixed(1)}mm.csv`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        LabData.offer(csv, 'lvf_spectrum_x'+spec.x0.toFixed(1)+'mm');
     }
 
     function exportLvfSpectrumPng() {
@@ -11819,8 +11901,8 @@
         ["5. Départ Needle : YF3, 150 nm", "5. Needle starting point: YF3, 150 nm"],
         ["Mémoriser la courbe", "Save curve"],
         ["Effacer Mém.", "Clear saved"],
-        ["CSV spectre", "Spectrum CSV"],
-        ["CSV courbes", "Chart CSV"],
+        ["Spectre XLSX / CSV", "Spectrum XLSX / CSV"],
+        ["Courbes XLSX / CSV", "Chart CSV"],
         ["CSV moyennes", "Bands CSV"],
         ["Image", "Image"],
         ["Aide & Théorie", "Help & theory"],
@@ -11964,7 +12046,7 @@
         ["Indice constant (1 pt)", "Constant index (1 pt)"],
         ["Grille 350–800 nm", "Grid 350–800 nm"],
         ["📋 Coller / Importer CSV-TXT", "📋 Paste / Import CSV-TXT"],
-        ["Exporter CSV", "Export CSV"],
+        ["Exporter XLSX / CSV", "Export XLSX / CSV"],
         ["Coller un tableau (Excel, CSV, TXT, refractiveindex.info) ou importer un fichier :", "Paste a table (Excel, CSV, TXT, refractiveindex.info) or import a file:"],
         ["📂 Choisir un fichier (.csv, .txt)", "📂 Choose a file (.csv, .txt)"],
         ["Remplacer la table par ces points", "Replace table with these points"],
@@ -12000,7 +12082,7 @@
         ["Tout ce qui n'est couvert par aucun segment est « indifférent » et n'entre pas dans le score. La note est une RMSE pondérée par les poids des segments.",
          "Anything not covered by a segment is a don't-care region and does not enter the score. The score is an RMSE weighted by the segment weights."],
         ["Ctrl + molette : zoom centré · glisser : zoom par zone · Maj + glisser : déplacer · clic puis ← → : avancer pas à pas (Maj : ×10) · « Vue initiale » : revenir au cadrage de départ · clic droit (appui long sur mobile) : exporter les courbes en CSV.",
-         "Ctrl + wheel: centered zoom · drag: box zoom · Shift + drag: pan · click then ← →: step by step (Shift: ×10) · ‘Reset view’: back to the starting frame · right-click (long press on mobile): export the curves as CSV."],
+         "Ctrl + wheel: centered zoom · drag: box zoom · Shift + drag: pan · click then ← →: step by step (Shift: ×10) · ‘Reset view’: back to the starting frame · right-click (long press on mobile): export the curves as XLSX or CSV."],
         ["Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; ce qui n'est couvert par aucune d'elles est indifférent.",
          "Add a spectral window to evaluate. The merit is the mean of R over all declared windows; anything outside them does not count."],
         ["Comparer deux empilements qualifiés sur des hypothèses strictement identiques",
@@ -12014,7 +12096,7 @@
         ["Modèles de départ", "Starting templates"],
         ["Mémoriser le spectre actuel pour le superposer à d'autres calculs", "Save the current spectrum for comparison with other calculations"],
         ["Effacer les courbes mémorisées", "Clear saved curves"],
-        ["Exporter les données du spectre au format CSV", "Export spectrum data as CSV"],
+        ["Exporter les données du spectre au format XLSX ou CSV", "Export spectrum data as XLSX or CSV"],
         ["Exporter le graphique au format Image PNG", "Export the chart as a PNG image"],
         ["Afficher les formules matricielles et le guide — raccourci : H", "Show matrix formulas and user guide — shortcut: H"],
         ["Milieu d'où provient la lumière (généralement l'Air)", "Medium from which light arrives (usually air)"],
@@ -12044,9 +12126,9 @@
         ["Rétablir les bandes de référence du TP (550nm)", "Restore the lab reference bands (550 nm)"],
         ["Rétablir les trois bandes de mesure de référence (460–500, 535–565, 620–680 nm)", "Restore the three reference measurement bands (460–500, 535–565, 620–680 nm)"],
         ["Ajouter une bande de mesure", "Add a measurement band"],
-        ["Exporter le tableau des moyennes en CSV", "Export the table of averages as CSV"],
+        ["Exporter le tableau des moyennes en CSV", "Export the table of averages as XLSX or CSV"],
         ["Nettoyer l'empilement : supprimer les couches trop fines et fusionner les couches voisines de même matériau (indispensable après plusieurs cycles d'aiguille)", "Clean the stack: remove layers that are too thin and merge adjacent layers of the same material (essential after several needle cycles)"],
-        ["Exporter ce graphique en CSV (clic droit sur la courbe, ou appui long sur mobile)", "Export this chart as CSV (right-click the curve, or long-press on mobile)"],
+        ["Exporter ce graphique en CSV (clic droit sur la courbe, ou appui long sur mobile)", "Export this chart as XLSX or CSV (right-click the curve, or long-press on mobile)"],
         ["Définir votre propre cahier des charges spectral et optimiser dessus — raccourci : D", "Define your own spectral specification and optimize against it — shortcut: D"],
         ["Raccourcis clavier (touche ?)", "Keyboard shortcuts (press ?)"],
         ["Charger un exemple de cible", "Load an example target"],
@@ -12084,8 +12166,8 @@
          "Generate a regular grid from 350 to 800 nm (50 nm step) by sampling the current curve"],
         ["Coller des colonnes depuis Excel, un fichier texte/CSV ou refractiveindex.info",
          "Paste columns from Excel, a text/CSV file, or refractiveindex.info"],
-        ["Exporter la table (λ, n, k) au format CSV",
-         "Export (λ, n, k) table as CSV"]
+        ["Exporter la table (λ, n, k) au format XLSX ou CSV",
+         "Export (λ, n, k) table as XLSX or CSV"]
     ];
 
     const HELP_COPY = {
@@ -12415,7 +12497,7 @@
         setText('btnSetMatConstant', 'Indice constant (1 pt)', 'Constant index (1 pt)');
         setText('btnGenMatGrid', 'Grille 350–800 nm', 'Grid 350–800 nm');
         setText('btnTogglePasteMat', '📋 Coller / Importer CSV-TXT', '📋 Paste / Import CSV-TXT');
-        setText('btnExportMatCsv', 'Exporter CSV', 'Export CSV');
+        setText('btnExportMatCsv', 'Exporter XLSX / CSV', 'Export XLSX / CSV');
         setText('btnDeleteCustomMat', 'Supprimer', 'Delete');
         setText('lblMatImportUnit', 'Unité des longueurs d’onde :', 'Wavelength unit:');
         setText('txtMatImportHelp',

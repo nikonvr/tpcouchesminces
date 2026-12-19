@@ -33,8 +33,10 @@ enseignant/
 # anciens corrigés.
 audit*.md
 AUDIT*.md
-# Aide-mémoire local de reprise (Claude Code)
+# Aide-mémoire local de reprise et guides personnels (non publiés)
 CLAUDE.md
+Annexe_locale_guides.md
+Fabien_Lemarchand_*.md
 
 # Outils locaux
 .claude/
