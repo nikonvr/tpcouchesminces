@@ -13,7 +13,7 @@
 [data-iut-etape="bicouche"] [data-panel="mc"],
 [data-iut-etape="fresnel"] [data-panel="review"],
 [data-iut-etape="fresnel"] [data-panel="mc"],
-[data-iut-etape="qualification"] [data-panel="optimizer"] {
+:is([data-iut-etape="qualification"],[data-iut-etape="decision"]) [data-panel="optimizer"] {
     display: none !important;
 }
 
@@ -135,7 +135,7 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
 }
 #dialogCsvExcel .iut-primary { background: #252667; color: #fff; }
 
-[data-iut-etape="qualification"] [data-panel="tools"] .cq-auto {
+:is([data-iut-etape="qualification"],[data-iut-etape="decision"]) [data-panel="tools"] .cq-auto {
     grid-template-columns: minmax(0, 1fr);
 }
 
@@ -179,7 +179,7 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
 [data-iut-etape="reglage"] [data-panel="review"],
 [data-iut-etape="reglage"] #txtMeritGridNote {display:none!important;}
 [data-iut-etape="reglage"] #layersTableBody tr:has(.chkLayerLock:not(:checked)) {background:#dff4e9;}
-[data-iut-etape="qualification"] [data-panel="bands"] {display:none!important;}
+:is([data-iut-etape="qualification"],[data-iut-etape="decision"]) [data-panel="bands"] {display:none!important;}
 #exportTable {width:min(94vw,31rem);max-height:90vh;padding:1.3rem;color:#172e47;border:0;border-radius:.9rem;box-shadow:0 12px 50px #04182a35;}
 #exportTable::backdrop {background:#11223b77;}
 #exportTable form {display:grid;gap:.7rem;font-size:.9rem;}
@@ -205,3 +205,64 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
     header.sticky {position:static;}
 }
 
+
+/* Repères en regard de la consigne et du spectre. */
+#iutVigilance:not([hidden]) { margin-top:.4rem; border-left:3px solid #aa570e; background:#fff5e4; color:#783809; padding:.32rem .62rem; font-size:.82rem; }
+#iutColonnes:not([hidden]) { flex-basis:100%; }
+#iutTrajet:not([hidden]) {margin:3px 0 6px; background:#f6fafb; border-radius:6px; }
+#iutTrajet svg {display:block; width:100%; max-height:72px; min-height:42px}
+#iutTrajet text {font-family:Inter,Arial,sans-serif; font-size:13px;font-weight:650;}
+#iutTrajet .film {font-size:11.5px}
+#iutTrajet .repere {font-size:12px; font-weight:500;fill:#41566d}
+#iutTrajet [data-rang]:hover rect,#iutTrajet .actif rect {stroke:#e79019;stroke-width:3}
+#layersTableBody .iut-selection {outline:2px solid #c67511; outline-offset:-2px;}
+@media (min-width:761px) and (max-width:1279px) {
+  #iutNavigation .iut-seances {display:none}
+  .iut-choix {display:flex;align-items:center;gap:.65rem}
+  #iutActivite {background:white;color:#193967;border:1px solid #8a9db7;padding:.25rem;border-radius:.28rem}
+}
+@media(min-width:1280px){.iut-seance a{padding:.26rem .38rem;font-size:.775rem}}
+@media(min-width:1024px) and (max-height:850px){#mainChartWrap {min-height:316px}}
+
+#iutTrajet .numero { font-size:11px; font-weight:700; font-variant-numeric:tabular-nums }
+#stackVisualBar { flex-direction:row-reverse; min-height:2.1rem; height:auto }
+#stackVisualBar>div { min-height:2.1rem;line-height:1.04; text-align:center }
+#stackVisualBar .iut-rang { display:flex; flex-direction:column; gap:2px; min-width:0 }
+#stackVisualBar .iut-rang b {font-weight:700; font-size:9px}
+@media (max-width:560px){
+  #iutTrajet {overflow-x:auto}
+  #iutTrajet svg {min-width:465px}
+}
+
+.iut-actions { display:flex; flex-wrap:wrap; gap:.3rem .9rem; align-items:center; margin-top:.42rem }
+.iut-actions [hidden]{display:none!important}
+.iut-actions a {font-weight:650;color:#234080;text-decoration:underline;text-underline-offset:2px}
+.iut-actions #iutSuivant {margin-left:auto;color:#076651}
+#iutEtatBanc:empty {display:none}
+#iutBanc {background:#075f55;color:white;padding:.32rem .65rem;border-radius:.32rem;font-weight:650;}
+#iutNavigation .iut-rappel {margin-top:.45rem}
+#iutNavigation {scroll-margin-top:9rem}
+
+/* Un seul choix d’activité à la fois, au clavier ou à la souris. */
+#iutNavigation .iut-seances {display:none}
+#iutNavigation .iut-choix {display:flex;align-items:center;gap:.45rem;font-weight:650}
+#iutActivite {min-width:0;background:white;max-width:100%;border:1px solid #879fb3;color:#193967;border-radius:.32rem;padding:.38rem .55rem;font-size:.86rem;}
+@media (min-width:850px) {
+  #iutNavigation {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:1.1rem;}
+  #iutNavigation .iut-rappel{margin:0}
+  #iutNavigation .iut-actions,#iutVigilance,#iutTransfert {grid-column:1/-1}
+}
+#iutAvant:not([hidden]) {max-width:1020px;margin:2.5rem auto;display:flex;align-items:center;gap:2.25rem;background:#fff;border:1px solid #d6e0e9;border-radius:12px;padding:2rem;color:#162e4b;}
+#iutAvant svg {width:44%;flex-shrink:0}
+#iutAvant h2 {font-size:1.4rem;line-height:1.25;font-weight:750}
+#iutAvant p {margin-top:.8rem;line-height:1.5}
+#iutCommencer {margin-top:1.1rem;background:#006f68;color:white;font-weight:650;padding:.65rem 1rem;border-radius:.45rem;}
+[data-iut-depart] :is(main,#projectBar,#exerciseBanner,#headerResults,#iutNavigation .iut-actions,#iutConsigne) {display:none!important}
+[data-iut-etape] #btnShortcuts,[data-iut-etape] #btnHelp {display:none!important}
+[data-iut-etape]:is([data-iut-exercice="1"],[data-iut-exercice="2"],[data-iut-exercice="3"],[data-iut-exercice="4"],[data-iut-exercice="5"]) :is(#btnStoreMemory,#btnChartCsv,#btnExportCSV){display:none!important}
+[data-iut-etape="dioptre"] :is(#btnExportPNG,#mainReadout .iut-cursor-indices,#lblActiveStackReadout,#btnToggleA,#btnCursorDesign,.iut-chart-control) {display:none!important}
+[data-iut-etape]:not([data-iut-etape="bandes"]):not([data-iut-exercice="8"]) header a[href$=".xlsx"] {display:none!important}
+@media (max-width:760px) {#iutAvant:not([hidden]){flex-direction:column;margin:1rem;padding:1.15rem;gap:1rem} #iutAvant svg{width:100%;max-width:350px}}
+
+[data-iut-depart] #btnUndoWork,[data-iut-depart] #btnRedoWork {display:none!important}
+[data-iut-depart] #iutAvant:not([hidden]) {margin-block:auto; margin-top:clamp(2rem,10vh,6rem); margin-bottom:clamp(2rem,12vh,8rem)}

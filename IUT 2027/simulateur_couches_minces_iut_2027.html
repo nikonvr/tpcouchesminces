@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="revision" content="2026-12-17">
-    <title>Simulateur de couches minces optiques — IUT 2027</title>
+    <title>Simulateur de couches minces optiques · IUT 2027</title>
     <link rel="stylesheet" href="vendor/css/tailwind.min.css">
     <link rel="stylesheet" href="vendor/css/offline-fonts.css">
     <link rel="stylesheet" href="parcours_iut_2027.css">
@@ -297,7 +297,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 <!-- L'accueil étudiant invite à choisir l'exercice avant
                      d'afficher ses outils. La conception libre reste accessible. -->
                 <div class="flex items-center bg-indigo-950/80 rounded-lg p-0.5 border border-indigo-700/50">
-                    <button id="btnModeLibre" class="px-2.5 py-1 rounded-md text-xs font-bold transition" title="Outil de conception complet, sans échafaudage pédagogique">🎛 Libre</button>
+                    <button id="btnModeLibre" class="px-2.5 py-1 rounded-md text-xs font-bold transition" title="Outil de conception complet, sans guidage">🎛 Libre</button>
                     <button id="btnModeEtudiant" class="px-2.5 py-1 rounded-md text-xs font-medium transition" title="Interface simplifiée, adaptée exercice par exercice">🎓 Étudiant</button>
                 </div>
                 <div id="wrapExercise" class="hidden flex items-center bg-indigo-950/80 rounded-lg p-1 border border-indigo-700/50">
@@ -322,14 +322,14 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <i data-lucide="x" class="w-3 h-3"></i> Effacer Mém.
                 </button>
 
-                <button id="btnExportCSV" title="Exporter toutes les colonnes du spectre (R, T, A — Moy, S, P) au format XLSX ou CSV" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
+                <button id="btnExportCSV" title="Exporter toutes les colonnes du spectre (R, T, A · Moy, S, P) au format XLSX ou CSV" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
                     <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> <span id="lblExportCsv">Spectre XLSX / CSV</span>
                 </button>
                 <button id="btnExportPNG" title="Exporter le graphique au format Image PNG" class="flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2.5 py-1.5 rounded-lg border border-indigo-600 transition font-medium">
                     <i data-lucide="image" class="w-3.5 h-3.5"></i> Image
                 </button>
                 </div>
-                <button id="btnFreeDesign" title="Définir votre propre cahier des charges spectral et optimiser dessus — raccourci : D" class="flex items-center gap-1 bg-fuchsia-600 hover:bg-fuchsia-500 text-white px-2.5 py-1.5 rounded-lg border border-fuchsia-400 transition font-semibold shadow-sm">
+                <button id="btnFreeDesign" title="Définir votre propre cahier des charges spectral et optimiser dessus · raccourci : D" class="flex items-center gap-1 bg-fuchsia-600 hover:bg-fuchsia-500 text-white px-2.5 py-1.5 rounded-lg border border-fuchsia-400 transition font-semibold shadow-sm">
                     <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> <span id="lblFreeDesign">Ma cible</span>
                 </button>
                 <button id="btnShortcuts" title="Raccourcis clavier (touche ?)" class="hidden sm:flex items-center gap-1 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 px-2 py-1.5 rounded-lg border border-indigo-600 transition font-mono font-bold">
@@ -339,7 +339,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <button id="btnUndoWork" aria-keyshortcuts="Control+z Meta+z" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↶ Annuler</button>
                     <button id="btnRedoWork" aria-keyshortcuts="Control+y Control+Shift+z Meta+Shift+z" type="button" disabled class="px-2 py-1 rounded-md text-xs font-bold text-indigo-100 hover:bg-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent">↷ Rétablir</button>
                 </div>
-                <button id="btnHelp" title="Afficher les formules matricielles et le guide — raccourci : H" class="flex items-center gap-1 bg-indigo-700 hover:bg-indigo-600 text-white px-2.5 py-1.5 rounded-lg transition font-medium">
+                <button id="btnHelp" title="Afficher les formules matricielles et le guide · raccourci : H" class="flex items-center gap-1 bg-indigo-700 hover:bg-indigo-600 text-white px-2.5 py-1.5 rounded-lg transition font-medium">
                     <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Aide & Théorie
                 </button>
             </div>
@@ -360,39 +360,68 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         <div class="iut-seances">
             <div class="iut-seance">
                 <strong>Séance 1</strong>
-                <a href="#indices">A1 · Matériaux</a>
-                <a href="#dioptre">A2 · Dioptre</a>
-                <a href="#monocouche">A3 · Monocouche</a>
-                <a href="#bicouche">B1 · Antireflet bicouche</a>
-                <a href="#synthese">B2 · Optimisation de l’antireflet</a>
-                <a href="#bragg">B3–B4 · Miroir de Bragg</a>
-                <a href="#cavite">C1.1 · Couche centrale</a>
+                <a href="#dioptre">A1 · Verre nu</a>
+                <a href="#monocouche">A2 · Monocouche</a>
+                <a href="#indices">A3 · Matériaux</a>
+                <a href="#bicouche">B1 · Bicouche</a>
+                <a href="#synthese">B2 · Antireflet</a>
+                <a href="#bragg">B3 · Miroir</a>
+                <a href="#polarisations">B4 · Polarisations</a>
+                <a href="#incidence">B5 · Incidence</a>
+                <a href="#cavite">C1.1 · Cavité</a>
             </div>
             <div class="iut-seance">
                 <strong>Séance 2</strong>
                 <a href="#largeur">C1.2 · Largeur du pic</a>
-                <a href="#raie">C2 · Passe-bande à 600 nm</a>
+                <a href="#raie">C2 · Raie à 600 nm</a>
                 <a href="#bandes">C3 · Bandes et réjection</a>
                 <a href="#fresnel">D1 · Filtre Fresnel</a>
                 <a href="#reglage">D2 · Optimisation de B</a>
-                <a href="#qualification">D3–D4 · Qualification Fresnel</a>
+                <a href="#qualification">D3 · Qualification</a>
+                <a href="#decision">D4 · Décision</a>
             </div>
         </div>
         <div class="iut-rappel">
             <a id="iutPage" href="tp_couches_minces_iut_2027.pdf" target="_blank" rel="noopener">Énoncé</a>
             <p id="iutConsigne" role="status"></p>
         </div>
+        <div class="iut-actions"><button type="button" id="iutBanc" hidden></button><span id="iutEtatBanc" role="status"></span>
+            <a id="iutSuitePage" target="_blank" rel="noopener" hidden></a>
+            <a href="tp_couches_minces_iut_2027.pdf#page=30" target="_blank" rel="noopener">Lexique</a>
+            <a href="tp_couches_minces_iut_2027.pdf#page=22" target="_blank" rel="noopener">Plan</a>
+            <a id="iutSuivant" hidden></a></div>
+        <p id="iutVigilance" role="status" hidden></p>
         <div id="iutTransfert" hidden>
             <button type="button" id="btnCopierSpectre">Copier λ et T pour Excel</button>
             <label>Décimales <select id="selExportDecimalSpectre"><option value=",">1,5</option><option value=".">1.5</option></select></label>
             <span id="iutDestination"></span>
+            <span id="iutColonnes" hidden><b>Changer</b> H → I pour le nombre et la transmission. <b>Garder</b> G pour λ.</span>
             <span id="iutCopieEtat" role="status"></span>
             <textarea hidden id="iutCopieManuelle" readonly rows="2" aria-label="Longueurs d’onde et transmissions à copier"></textarea>
         </div>
     </nav>
 
     <!-- Sauvegarde automatique du travail -->
-    <div id="projectBar" class="max-w-7xl mx-auto px-4 pt-2 w-full">
+    <section id="iutAvant" hidden>
+    <svg class="diagram" viewBox="0 0 360 160" role="img" aria-label="Une partie de la lumière de la lampe est réfléchie par la vitre vers votre œil, une autre traverse la vitre.">
+<defs><marker id="flecheI" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ad5d0c"/></marker>
+<marker id="flecheR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#125ca1"/></marker>
+<marker id="flecheT" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006f68"/></marker></defs>
+<rect width="360" height="160" fill="#fffaf2" rx="8"/><path d="M196 0h156q8 0 8 8v144q0 8-8 8H196Z" fill="#ecf5fc"/>
+<path d="M180 0h16v160h-16Z" fill="#bcd4eb"/><g stroke-width="2.1" fill="none">
+<path d="M42 37L180 87" stroke="#ad5d0c" marker-end="url(#flecheI)"/>
+<path d="M180 87L63 130" stroke="#125ca1" marker-end="url(#flecheR)"/>
+<path d="M180 87L196 91 333 141" stroke="#006f68" marker-end="url(#flecheT)"/>
+<circle cx="27" cy="33" r="11" fill="#ffda76" stroke="#293b51"/><path d="M22 48h10m-9 4h8" stroke="#293b51"/>
+<path d="M24 134Q39 118 54 134Q39 150 24 134Z" fill="white" stroke="#293b51"/><circle cx="43" cy="134" r="6" fill="#125ca1"/></g>
+<g font-family="Inter, sans-serif" font-size="13" fill="#152e4c" text-anchor="middle">
+<text x="96" y="33">Lampe</text><text x="188" y="25">Vitre</text><text x="115" y="135" fill="#125ca1">Reflet</text><text x="271" y="88" fill="#006f68">Lumière transmise</text></g></svg>
+    <div><h2>Quelle part de la lumière revient vers vous ?</h2>
+    <p>Sur 100 unités de lumière qui arrivent sur le verre, combien seront réfléchies par sa première face ?</p>
+    <p>Notez votre estimation à deux avant de regarder le spectre.</p>
+    <button id="iutCommencer" type="button">Préparer le verre nu</button></div>
+</section>
+<div id="projectBar" class="max-w-7xl mx-auto px-4 pt-2 w-full">
         <div class="flex items-center flex-wrap gap-2 text-[11px] text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
             <span id="txtProjectStatus" class="flex-grow">Enregistrement automatique dans ce navigateur.</span>
             <button id="btnProjectExport" type="button" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700" title="Télécharger tout votre travail (couches, milieux, face arrière, cible, bandes, exercice) dans un fichier .json, pour le rendre ou le reprendre sur un autre ordinateur">⬇ Exporter mon travail (JSON)</button>
@@ -403,7 +432,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
     <dialog id="dialogCsvExcel" aria-labelledby="titreCsvExcel">
         <h2 id="titreCsvExcel">Plage du classeur Excel</h2>
-        <p>L’onglet <strong>Spectres</strong> attend la plage <strong>430–700 nm</strong> au pas de <strong>0,1 nm</strong>. L’export recalcule le spectre de l’empilement courant à l’angle d’incidence choisi.</p>
+        <p>L’onglet <strong>Spectres</strong> attend la plage <strong>430–700 nm</strong> au pas de <strong>0.1 nm</strong>. L’export recalcule le spectre de l’empilement courant à l’angle d’incidence choisi.</p>
         <p>Choisissez ensuite le classeur XLSX. Vous pourrez aussi régler les séparateurs pour un fichier texte.</p>
         <form method="dialog">
             <button type="submit" value="cancel">Annuler</button>
@@ -433,7 +462,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <div data-panel="media" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex justify-between items-center">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i> 1. Milieux Extérieurs
+                        <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i> 1. Milieux extérieurs
                     </span>
                     <label id="lblBacksideToggle" class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                         <input type="checkbox" id="chkBackside" class="rounded text-indigo-600 focus:ring-0">
@@ -494,13 +523,13 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <div data-panel="stack" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex justify-between items-center">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> 2. Empilement de Couches
+                        <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> 2. Empilement de couches
                     </span>
                     <div class="flex items-center gap-1 flex-wrap">
                         <button id="btnOpenMatFromStack" type="button" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded border border-emerald-300 transition font-medium flex items-center gap-1" title="Créer ou éditer un matériau personnalisé en mode table pour les couches ou le substrat">
                             <i data-lucide="table" class="w-3.5 h-3.5"></i> + Matériau
                         </button>
-                        <button id="btnCleanStack" class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded border border-amber-300 transition font-medium flex items-center gap-1" title="Nettoyer l'empilement : supprimer les couches trop fines et fusionner les couches voisines de même matériau (indispensable après plusieurs cycles d'aiguille)">
+                        <button id="btnCleanStack" class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded border border-amber-300 transition font-medium flex items-center gap-1" title="Nettoyer l'empilement : supprimer les couches trop fines et fusionner les couches voisines de même matériau (utile après plusieurs cycles d'aiguille)">
                             <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Nettoyer
                         </button>
                         <button id="btnScaleStack" type="button" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded border border-indigo-200 transition font-medium">× Échelle</button>
@@ -537,7 +566,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         <span class="text-slate-500">°</span>
                     </div>
                     <div class="text-slate-500">
-                        <span id="txtLayerCount" class="font-bold text-indigo-700">0</span> couche(s) — ordre : substrat → superstrat
+                        <span id="txtLayerCount" class="font-bold text-indigo-700">0</span> couche(s) · ordre : substrat → superstrat
                     </div>
                 </div>
 
@@ -564,7 +593,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         <span id="txtCumulativeScale" class="hidden text-[10px] font-mono font-bold text-indigo-800 bg-white border border-indigo-200 rounded px-1.5 py-0.5"></span>
                     </div>
                     <div class="flex gap-2 items-center flex-wrap">
-                        <input type="text" id="inpScaleFactor" inputmode="decimal" value="1,01" class="w-24 bg-white border border-indigo-300 rounded px-2 py-1.5 font-mono">
+                        <input type="text" id="inpScaleFactor" inputmode="decimal" value="1.01" class="w-24 bg-white border border-indigo-300 rounded px-2 py-1.5 font-mono">
                         <select id="selScaleMaterial" class="bg-white border border-indigo-300 rounded px-2 py-1.5"></select>
                         <button id="btnApplyScale" type="button" class="bg-indigo-600 text-white px-3 py-1.5 rounded font-bold hover:bg-indigo-700 transition">Multiplier</button>
                     </div>
@@ -599,7 +628,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 <!-- Aperçu Visuel des Couches (Profil Géométrique) -->
                 <div class="p-3 bg-slate-50 border-t border-slate-200">
                     <div class="flex justify-between items-center mb-1 text-[11px] font-semibold text-slate-600">
-                        <span>Profil de dépôt (Substrat $\to$ Superstrat) :</span>
+                        <span>Lumière →   ·   Dépôt ←</span>
                         <span id="txtTotalThickness" class="text-indigo-700 font-bold">Épaisseur totale : 0 nm</span>
                     </div>
                     <div id="stackVisualBar" class="h-6 w-full bg-slate-200 rounded-md overflow-hidden flex border border-slate-300 shadow-inner">
@@ -612,7 +641,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <div data-panel="sim" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-200 pb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-600"></i> 3. Paramètres de Simulation
+                        <i data-lucide="sliders" class="w-4 h-4 text-indigo-600"></i> 3. Paramètres de simulation
                     </span>
                     <div class="flex gap-2">
                         <button id="tabBtnSpectral" title="Basculer en mode spectre (λ variable, θ fixe)" class="text-xs px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition">Spectre $\lambda$</button>
@@ -633,7 +662,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">Pas $\Delta\lambda$</label>
-                            <div id="txtLStepFixed" class="w-full bg-slate-100 border border-slate-200 rounded px-2 py-1 text-center font-semibold text-slate-500" title="Pas figé à 0,1 nm : c'est la résolution nécessaire pour relever au curseur la largeur à mi-hauteur d'un filtre étroit.">0,1 nm — figé</div>
+                            <div id="txtLStepFixed" class="w-full bg-slate-100 border border-slate-200 rounded px-2 py-1 text-center font-semibold text-slate-500" title="Le pas de 0.1 nm est l’écart entre deux points simulés. Il ne fixe pas la résolution d’un spectromètre.">0.1 nm · figé</div>
                         </div>
                     </div>
                     <div>
@@ -658,7 +687,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         </div>
                         <div>
                             <label class="text-slate-600 font-medium block">Pas $\Delta\theta$</label>
-                            <div id="txtAStepFixed" class="w-full bg-slate-100 border border-slate-200 rounded px-2 py-1 text-center font-semibold text-slate-500" title="Pas figé à 0,1° : suffisant pour repérer l'angle de Brewster et l'angle limite au curseur.">0,1° — figé</div>
+                            <div id="txtAStepFixed" class="w-full bg-slate-100 border border-slate-200 rounded px-2 py-1 text-center font-semibold text-slate-500" title="Pas figé à 0.1° : suffisant pour repérer l'angle de Brewster et l'angle limite au curseur.">0.1° · figé</div>
                         </div>
                     </div>
                     <div>
@@ -684,7 +713,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         <input type="checkbox" id="chkShowP" checked title="Afficher la Polarisation P (TM)" class="rounded text-blue-600 focus:ring-0">
                         <span>Pola P (TM)</span>
                     </label>
-                    <span id="polDegenerateNote" class="tip hidden" tabindex="0" role="button" data-tip="θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés — une seule courbe est tracée. Inclinez le banc pour les séparer." aria-label="θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés — une seule courbe est tracée. Inclinez le banc pour les séparer.">i</span>
+                    <span id="polDegenerateNote" class="tip hidden" tabindex="0" role="button" data-tip="θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés : une seule courbe est tracée. Inclinez le banc pour les séparer." aria-label="θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés : une seule courbe est tracée. Inclinez le banc pour les séparer.">i</span>
                 </div>
                 <!-- À θ = 0 le plan d'incidence n'est plus défini : S et P sont
                      rigoureusement dégénérés. Tracer trois courbes identiques
@@ -695,7 +724,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <div data-panel="tools" class="cq bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3 text-xs">
                 <div class="flex justify-between items-center border-b border-slate-200 pb-2">
                     <span class="font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <i data-lucide="activity" class="w-4 h-4 text-indigo-600"></i> 4. Analyses Pédagogiques & Optimisation
+                        <i data-lucide="activity" class="w-4 h-4 text-indigo-600"></i> 4. Optimisation et robustesse
                     </span>
                 </div>
 
@@ -712,7 +741,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                     Optimiseur :
                                     <span id="icoOptiHelp" class="tip" tabindex="0" role="button" data-tip="OPTIMISATION : BFGS ajuste les épaisseurs des couches libres, à nombre de couches constant. Il est déterministe et converge vers un minimum local dépendant du point de départ. La méthode de l'aiguille modifie ensuite la structure en créant une couche." aria-label="OPTIMISATION : BFGS ajuste les épaisseurs des couches libres, à nombre de couches constant. Il est déterministe et converge vers un minimum local dépendant du point de départ. La méthode de l'aiguille modifie ensuite la structure en créant une couche.">i</span>
                                 </span>
-                                <span class="text-[10px] bg-indigo-200 text-indigo-900 font-semibold px-1.5 py-0.5 rounded" title="Approximation hessienne de 2nd ordre, déterministe, à nombre de couches constant">Quasi-Newton (BFGS)</span>
+                                <span class="text-[10px] bg-indigo-200 text-indigo-900 font-semibold px-1.5 py-0.5 rounded" title="Méthode locale qui ajuste les épaisseurs sans changer le nombre de couches">Quasi-Newton (BFGS)</span>
                             </div>
                             <div class="flex items-center gap-1.5 mt-1">
                                 <label for="selMeritObjective" class="text-[10px] font-bold text-indigo-900 shrink-0 whitespace-nowrap">Mérite :</label>
@@ -729,7 +758,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                             <div id="divArWindow" class="hidden mt-1 space-y-1">
                                 <div class="flex items-center gap-1 flex-wrap">
                                     <span id="lblArWindow" class="text-[9px] font-semibold text-indigo-900">Fenêtres évaluées (nm)</span>
-                                    <button id="btnAddArWindow" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-1.5 py-0.5 font-bold" title="Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; ce qui n'est couvert par aucune d'elles est indifférent.">+ Fenêtre</button>
+                                    <button id="btnAddArWindow" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-1.5 py-0.5 font-bold" title="Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; les longueurs d’onde hors de ces fenêtres ne comptent pas.">+ Fenêtre</button>
                                     <label id="lblArThreshold" class="text-[9px] font-semibold text-indigo-900 ml-auto">Seuil R̄ (%)</label>
                                     <input type="text" inputmode="decimal" autocomplete="off" data-stepper="1" id="inpArThreshold" value="0.5" min="0.01" max="50" step="0.1" class="w-12 text-center border border-indigo-300 rounded py-0.5 text-[9px] font-mono">
                                 </div>
@@ -789,12 +818,12 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                 <div id="stepNeedle" class="rounded border border-amber-300 bg-amber-50/60 p-1.5 transition">
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="w-4 h-4 shrink-0 rounded-full bg-amber-600 text-white text-[9px] font-bold flex items-center justify-center">2</span>
-                                        <span id="lblSynthesisTitle" class="text-[10px] font-bold text-amber-900">Créer une couche</span><span id="tipSynthesis" class="tip" tabindex="0" role="button" data-tip="La méthode de l'aiguille insère une couche de 0,1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS." aria-label="La méthode de l'aiguille insère une couche de 0,1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS.">i</span>
+                                        <span id="lblSynthesisTitle" class="text-[10px] font-bold text-amber-900">Créer une couche</span><span id="tipSynthesis" class="tip" tabindex="0" role="button" data-tip="La méthode de l'aiguille insère une couche de 0.1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS." aria-label="La méthode de l'aiguille insère une couche de 0.1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS.">i</span>
                                         <span id="tagStepNeedle" class="ml-auto text-[8px] bg-amber-200 text-amber-900 px-1 py-0.5 rounded font-semibold">synthèse</span>
                                     </div>
                                     <label id="lblNeedleMaterial" class="block text-[9px] font-semibold text-amber-900 mb-1">Matériau de l'aiguille
                                         <select id="selNeedleMaterial" class="mt-0.5 w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]">
-                                            <option value="auto">Automatique — partenaire technologique</option>
+                                            <option value="auto">Automatique (matériau différent)</option>
                                             <option value="ZnS_fresnel">ZnS (H)</option>
                                             <option value="YF3_fresnel">YF3 (L)</option>
                                             <option value="TiO2">TiO2</option>
@@ -803,7 +832,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                             <option value="Al2O3">Al2O3</option>
                                         </select>
                                     </label>
-                                    <button id="btnAnalyzeNeedle" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1 px-1.5 rounded transition shadow-sm flex items-center justify-center gap-1 text-[10px]" title="Calculer où l'insertion d'une couche ultra-fine ferait le plus baisser le mérite (analyse de perturbation π(z))">
+                                    <button id="btnAnalyzeNeedle" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1 px-1.5 rounded transition shadow-sm flex items-center justify-center gap-1 text-[10px]" title="Calculer où l'insertion d'une couche très fine ferait le plus baisser le mérite (analyse de perturbation π(z))">
                                         <i data-lucide="map-pin" class="w-3 h-3"></i> Analyser l'aiguille
                                     </button>
                                     <button id="btnUndoNeedle" disabled class="w-full mt-1 bg-white hover:bg-amber-100 border border-amber-400 text-amber-900 font-bold py-0.5 px-1.5 rounded transition text-[9px] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white" title="Restaurer l'empilement d'avant la dernière insertion d'aiguille (couches, verrous et portée BFGS)">↶ Annuler l'aiguille</button>
@@ -813,16 +842,16 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         <!-- Zone d'affichage du diagnostic Aiguille -->
                         <div id="divNeedleAdvice" class="hidden p-2 bg-amber-50 border border-amber-300 rounded text-[10px] text-amber-950 space-y-1">
                             <div class="font-bold flex items-center gap-1 text-amber-900">
-                                <i data-lucide="info" class="w-3 h-3 text-amber-700"></i> Diagnostic de l'Aiguille :
+                                <i data-lucide="info" class="w-3 h-3 text-amber-700"></i> Diagnostic de l'aiguille :
                             </div>
                             <p id="txtNeedleAdvice">--</p>
                             <div class="bg-white border border-amber-200 rounded p-1.5">
-                                <div id="txtNeedlePiCaption" class="text-[9px] text-amber-900 font-semibold mb-1 flex items-center gap-1"><span>Fonction π(z)</span><span id="tipNeedlePi" class="tip" tabindex="0" role="button" data-tip="Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0,1 nm ; les interfaces ne sont pas évaluées." aria-label="Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0,1 nm ; les interfaces ne sont pas évaluées.">i</span></div>
+                                <div id="txtNeedlePiCaption" class="text-[9px] text-amber-900 font-semibold mb-1 flex items-center gap-1"><span>Fonction π(z)</span><span id="tipNeedlePi" class="tip" tabindex="0" role="button" data-tip="Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0.1 nm ; les interfaces ne sont pas évaluées." aria-label="Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0.1 nm ; les interfaces ne sont pas évaluées.">i</span></div>
                                 <div class="relative h-40 w-full">
                                     <canvas id="needlePiChartCanvas"></canvas>
                                 </div>
                             </div>
-                            <button id="btnApplyNeedleSplit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-0.5 px-2 rounded transition text-[9px] mt-1" title="Insérer l'aiguille de 0,1 nm puis lancer automatiquement BFGS">
+                            <button id="btnApplyNeedleSplit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-0.5 px-2 rounded transition text-[9px] mt-1" title="Insérer l'aiguille de 0.1 nm puis lancer automatiquement BFGS">
                                 ⚡ Insérer + optimiser par BFGS
                             </button>
                         </div>
@@ -832,7 +861,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <div data-panel="mc" class="bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/80 space-y-1.5 flex flex-col justify-between">
                         <div>
                             <div class="font-bold text-amber-900 flex items-center justify-between">
-                                <span class="flex items-center gap-1"><span>Qualification fabrication :</span><span id="tipMcModel" class="tip" tabindex="0" role="button" data-tip="Modèle d'erreur : chaque couche déposée reçoit une erreur gaussienne indépendante, d'écart-type σ = Δd/2. Toutes les couches de face avant sont perturbées ; le traitement arrière connu reste fixe. Le verrouillage ne concerne que BFGS. Tirages reproductibles (graine figée)." aria-label="Modèle d'erreur : chaque couche déposée reçoit une erreur gaussienne indépendante, d'écart-type σ = Δd/2. Toutes les couches de face avant sont perturbées ; le traitement arrière connu reste fixe. Le verrouillage ne concerne que BFGS. Tirages reproductibles (graine figée).">i</span></span>
+                                <span class="flex items-center gap-1"><span>Qualification avant dépôt :</span><span id="tipMcModel" class="tip" tabindex="0" role="button" data-tip="Modèle d'erreur : chaque couche déposée reçoit une erreur gaussienne indépendante, d'écart-type σ = Δd/2. Toutes les couches de face avant sont perturbées ; le traitement arrière connu reste fixe. Le verrouillage ne concerne que BFGS. Tirages reproductibles (graine figée)." aria-label="Modèle d'erreur : chaque couche déposée reçoit une erreur gaussienne indépendante, d'écart-type σ = Δd/2. Toutes les couches de face avant sont perturbées ; le traitement arrière connu reste fixe. Le verrouillage ne concerne que BFGS. Tirages reproductibles (graine figée).">i</span></span>
                                 <span class="text-[10px] bg-amber-200 text-amber-900 font-semibold px-1.5 py-0.5 rounded" title="Rendement, intervalle de confiance et centiles sur des épaisseurs perturbées">Monte-Carlo</span>
                             </div>
                             <div class="grid grid-cols-2 gap-1.5 mt-1 text-[9px]">
@@ -856,7 +885,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                 <label>Tolérance $\Delta d$
                                 <select id="selMonteCarloSigma" class="mt-0.5 w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]">
                                     <option value="1">Δd = 1 nm</option>
-                                    <option value="1.5">Δd = 1,5 nm</option>
+                                    <option value="1.5">Δd = 1.5 nm</option>
                                     <option value="2" selected>Δd = 2 nm</option>
                                     <option value="3">Δd = 3 nm</option>
                                     <option value="4">Δd = 4 nm</option>
@@ -872,10 +901,10 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                 </label>
                                 <label>Épaisseur min.
                                     <select id="selMinimumThickness" class="mt-0.5 w-full bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]" title="Une réalisation contenant une couche plus mince est déclarée non fabricable">
-                                        <option value="0.5">0,5 nm</option>
-                                        <option value="1" selected>1,0 nm</option>
-                                        <option value="2">2,0 nm</option>
-                                        <option value="5">5,0 nm</option>
+                                        <option value="0.5">0.5 nm</option>
+                                        <option value="1" selected>1.0 nm</option>
+                                        <option value="2">2.0 nm</option>
+                                        <option value="5">5.0 nm</option>
                                     </select>
                                 </label>
                                 <label><span class="flex items-center gap-1"><span>Rendement exigé</span><span id="tipVerdict" class="tip" tabindex="0" role="button" data-tip="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes." aria-label="Qualifié si tout l’intervalle de confiance est au-dessus du seuil. Non qualifié si tout l’intervalle est au-dessous. À confirmer si le seuil est dans l’intervalle ou à l’une de ses bornes.">i</span></span>
@@ -883,7 +912,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                 </label>
                             </div>
                         </div>
-                        <p id="txtFabricationSummary" class="text-[9px] text-amber-950 bg-white/80 border border-amber-200 rounded px-1.5 py-1">Audit nominal en attente.</p>
+                        <p id="txtFabricationSummary" class="text-[9px] text-amber-950 bg-white/80 border border-amber-200 rounded px-1.5 py-1">Contrôle nominal en attente.</p>
+                        <p id="iutModeleActif" hidden role="status" class="font-semibold text-slate-800 mb-1"></p>
                         <button id="btnRunMonteCarlo" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1 px-2 rounded transition shadow-sm flex items-center justify-center gap-1">
                             <i data-lucide="shield-check" class="w-3 h-3"></i> Évaluer la robustesse
                         </button>
@@ -905,21 +935,19 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <div data-panel="review" class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 space-y-1.5 flex flex-col justify-between">
                         <div>
                             <div class="font-bold text-emerald-900 flex items-center justify-between gap-2">
-                                <span>Comparateur A/B — revue :</span>
-                                <span class="text-[10px] bg-emerald-200 text-emerald-900 font-semibold px-1.5 py-0.5 rounded" title="Comparer deux empilements qualifiés sur des hypothèses strictement identiques">Appariée</span>
+                                <span>Comparateur A/B · Captures à 2 nm</span>
                             </div>
                             <div class="grid grid-cols-1 gap-1.5 mt-1">
                                 <button id="btnLoadReviewA" class="text-[9px] bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 rounded px-1.5 py-1 font-bold">Charger la référence Fresnel · 18 couches</button>
                             </div>
                             <div class="flex items-end gap-1.5 mt-1 text-[9px]">
-                                <label class="flex-1">Nom de l’empilement
-                                    <input id="inpReviewDesignName" type="text" value="A" maxlength="40" class="mt-0.5 w-full bg-white border border-emerald-300 rounded px-1 py-0.5 text-[9px]">
+                                <label class="flex-1">Dernier essai
+                                    <input id="inpReviewDesignName" type="text" readonly value="—" maxlength="40" class="mt-0.5 w-full bg-white border border-emerald-300 rounded px-1 py-0.5 text-[9px]">
                                 </label>
                                 <button id="btnCaptureReviewA" disabled class="bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold rounded px-2 py-1">Capturer en A</button>
                                 <button id="btnCaptureReviewB" disabled class="bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold rounded px-2 py-1">Capturer en B</button>
                             </div>
-                            <p id="txtReviewPairing" class="mt-1 text-[9px] text-emerald-950 bg-white/80 border border-emerald-200 rounded px-1.5 py-1">Exécutez une qualification, puis capturez-la dans A ou B.</p>
-                            <p id="txtReviewSamePrescription" role="status" class="hidden mt-1 text-[9px] font-semibold text-orange-950 bg-orange-100 border border-orange-400 rounded px-1.5 py-1"></p>
+                            <p id="txtReviewPairing" role="status" class="mt-1 text-[9px] text-emerald-950 bg-white/80 border border-emerald-200 rounded px-1.5 py-1">À 2 nm, capturez le résultat du modèle A puis celui du modèle B.</p>
                             <!-- Comparer deux tableaux de chiffres sans voir les deux spectres
                                  revient à choisir un composant les yeux fermés. -->
                             <label class="flex items-center gap-1.5 mt-1 text-[9px] font-semibold text-emerald-900 cursor-pointer">
@@ -932,7 +960,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                                 <thead><tr class="text-slate-500 border-b border-emerald-200">
                                     <th class="text-left px-1 py-0.5">Indicateur</th><th class="text-right px-1">Empilement A</th><th class="text-right px-1">Empilement B</th>
                                 </tr></thead>
-                                <tbody id="tbodyReview"><tr><td colspan="3" class="text-center text-slate-400 px-1 py-2">Aucun instantané capturé.</td></tr></tbody>
+                                <tbody id="tbodyReview"><tr><td colspan="3" class="text-center text-slate-400 px-1 py-2">Aucun résultat capturé.</td></tr></tbody>
                             </table>
                         </div>
                         <!-- Profils de dépôt comparés, tracés À LA MÊME ÉCHELLE : deux
@@ -944,7 +972,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
                 </div>
 
-                <!-- ÉDITEUR DE CIBLE LIBRE — pleine largeur : c'est un flux de travail
+                <!-- ÉDITEUR DE CIBLE LIBRE · pleine largeur : c'est un flux de travail
                      principal, pas une option secondaire de l'optimiseur. -->
                 <div id="divCustomTarget" class="hidden p-3 bg-white border-2 border-indigo-400 rounded-lg space-y-2 shadow-sm">
                                 <div class="flex items-center justify-between">
@@ -990,7 +1018,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                      autre rapport restent a la charge de l'etudiant. -->
                 <div data-panel="bands" class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-[10px]">
                     <div class="flex justify-between items-center font-semibold text-slate-700 border-b border-slate-200 pb-1">
-                        <span class="flex items-center gap-1"><span id="lblBandAnalyzer">Analyseur de bandes spectrales</span><span id="tipBandNote" class="tip" tabindex="0" role="button" data-tip="Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées — facteur de réjection, contraste, rapport de bandes — sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo." aria-label="Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées — facteur de réjection, contraste, rapport de bandes — sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo.">i</span></span>
+                        <span class="flex items-center gap-1"><span id="lblBandAnalyzer">Analyseur de bandes spectrales</span><span id="tipBandNote" class="tip" tabindex="0" role="button" data-tip="Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées (facteur de réjection, contraste, rapport de bandes) sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo." aria-label="Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées (facteur de réjection, contraste, rapport de bandes) sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo.">i</span></span>
                         <div class="flex gap-1">
                             <button id="btnAddBand" class="text-[9px] bg-indigo-600 hover:bg-indigo-700 text-white rounded px-1.5 py-0.5 font-bold" title="Ajouter une bande de mesure">+ Bande</button>
                             <button id="btnResetQrBands" class="text-[9px] text-indigo-600 hover:underline font-bold" title="Rétablir les trois bandes de mesure de référence (460–500, 535–565, 620–680 nm)">Bandes par défaut</button>
@@ -1036,12 +1064,13 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <!-- Sélection des Grandeurs à afficher (R, T, A) -->
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span class="font-medium text-slate-500">Grandeurs :</span>
-                        <button id="btnToggleR" title="Afficher la Réflectivité (R) — raccourci : R" class="px-2.5 py-1 rounded font-bold bg-indigo-100 text-indigo-800 border border-indigo-300 transition">R</button>
-                        <button id="btnToggleT" title="Afficher la Transmission (T) — raccourci : T" class="px-2.5 py-1 rounded font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">T</button>
-                        <button id="btnToggleA" title="Afficher l'Absorption (A) — raccourci : A" class="px-2.5 py-1 rounded font-medium bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition">A</button>
+                        <button id="btnToggleR" title="Afficher la Réflectivité (R) · raccourci : R" class="px-2.5 py-1 rounded font-bold bg-indigo-100 text-indigo-800 border border-indigo-300 transition">R</button>
+                        <button id="btnToggleT" title="Afficher la Transmission (T) · raccourci : T" class="px-2.5 py-1 rounded font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">T</button>
+                        <button id="btnToggleA" title="Afficher l'Absorption (A) · raccourci : A" class="px-2.5 py-1 rounded font-medium bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition">A</button>
                         <button id="btnChartCsv" class="ml-1 px-2 py-1 rounded font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1" title="Exporter les séries tracées et les courbes mémorisées. Pour le classeur IUT, choisissez Spectre XLSX / CSV.">
                             <i data-lucide="download" class="w-3 h-3"></i><span id="lblChartCsv">Courbes XLSX / CSV</span>
                         </button>
+                        <button type="button" id="iutZoomPic" hidden class="px-2 py-1 rounded font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200" title="Afficher 540–560 nm sans changer le calcul">Agrandir le pic</button>
                         <button id="btnResetChartView" class="px-2 py-1 rounded font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1" title="Rétablir les échelles initiales du graphique">
                             <i data-lucide="scan" class="w-3 h-3"></i><span id="lblResetChartView">Vue initiale</span>
                         </button>
@@ -1053,7 +1082,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     </div>
                 </div>
 
-                <!-- Zone du Canvas Chart.js -->
+                <div id="iutTrajet" hidden></div>
+                        <!-- Zone du Canvas Chart.js -->
                 <div id="mainChartWrap" class="relative flex-grow min-h-[380px] w-full overflow-hidden">
                     <canvas id="mainChartCanvas" style="touch-action:none"></canvas>
                     <div id="chartZoomBox" class="hidden absolute pointer-events-none border border-indigo-500 bg-indigo-300/20 z-10"></div>
@@ -1128,7 +1158,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                             <option value="SiO2_H800">SiO2 (Helios 800)</option>
                         </select>
                         <div class="pt-1 text-[11px] text-slate-500 leading-tight" id="txtMatDescription">
-                            ZnS : Matériau à haut indice ($n \approx 2,37$ à 550 nm), transparent dans le visible.
+                            ZnS : Matériau à haut indice ($n \approx 2.37$ à 550 nm), transparent dans le visible.
                         </div>
                         <div class="pt-1 flex flex-wrap gap-1.5">
                             <button id="btnCloneInspectToCustom" type="button" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded px-2 py-1 font-semibold transition flex items-center gap-1" title="Copier ce matériau dans une nouvelle table (λ, n, k) modifiable librement">
@@ -1154,7 +1184,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <div class="flex items-center justify-between flex-wrap gap-2">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="font-bold text-emerald-950 uppercase tracking-wide text-[11px] flex items-center gap-1">
-                                <i data-lucide="table" class="w-3.5 h-3.5 text-emerald-700"></i> Éditeur de Matériau Personnalisé — Mode Table (λ, n, k)
+                                <i data-lucide="table" class="w-3.5 h-3.5 text-emerald-700"></i> Éditeur de matériau personnalisé · Mode Table (λ, n, k)
                             </span>
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
@@ -1257,7 +1287,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         </table>
                     </div>
                     <p id="txtMatTableHelp" class="text-[10px] text-slate-500 leading-tight">
-                        1 point = indice constant ; plusieurs points = interpolation PCHIP. Hors de la table, les valeurs de bord sont maintenues. Limites de saisie : 100–5000 nm, 0,01 ≤ n ≤ 20, 0 ≤ k ≤ 30. Le milieu incident doit rester transparent.
+                        1 point = indice constant ; plusieurs points = interpolation PCHIP. Hors de la table, les valeurs de bord sont maintenues. Limites de saisie : 100–5000 nm, 0.01 ≤ n ≤ 20, 0 ≤ k ≤ 30. Le milieu incident doit rester transparent.
                     </p>
                 </div>
             </div>
@@ -1274,7 +1304,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
                     <div class="flex flex-wrap items-center gap-2">
                         <span id="lvfTitleText" class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> <span id="lvfTitleSpan">Studio gradient LVF — Helios 800</span>
+                            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> <span id="lvfTitleSpan">Studio gradient LVF · Helios 800</span>
                         </span>
                         <span id="lvfSubTitleText" class="text-[11px] bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-full">
                             Optics Continuum 5(12):3831 (2026) · UV–MWIR (252–5250 nm) · Silice fondue semi-infinie (AR arrière)
@@ -1345,7 +1375,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     </div>
                     <div class="lvf-config-group ml-auto">
                         <button id="lvfPreWide" type="button" class="lvf-pill lvf-on">400–1700 nm · 100 mm</button>
-                        <button id="lvfPreH800" type="button" class="lvf-pill">400–1000 nm · 25,6 mm (H800)</button>
+                        <button id="lvfPreH800" type="button" class="lvf-pill">400–1000 nm · 25.6 mm (H800)</button>
                         <button id="lvfPreLab" type="button" class="lvf-pill">450–950 nm · 40 mm</button>
                     </div>
                 </div>
@@ -1358,11 +1388,11 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
                     <div class="flex items-center gap-2">
                         <span id="lvfBenchTitle" class="font-bold uppercase tracking-wider text-indigo-200 flex items-center gap-1.5">
-                            <i data-lucide="scan-line" class="w-4 h-4 text-sky-400"></i> <span id="lvfBenchTitleSpan">Coupe géométrique de l'empilement — Épaisseur fidèle au profil s(x) (glissez le faisceau)</span>
+                            <i data-lucide="scan-line" class="w-4 h-4 text-sky-400"></i> <span id="lvfBenchTitleSpan">Coupe géométrique de l'empilement · Épaisseur fidèle au profil s(x) (glissez le faisceau)</span>
                         </span>
                     </div>
                     <span id="lvfBenchReadout" class="font-mono font-bold text-amber-300 bg-slate-900/90 border border-slate-700 px-2.5 py-0.5 rounded-full text-[11px]">
-                        x₀ = 11,5 mm · λc = 550 nm · spot w = 10 µm
+                        x₀ = 11.5 mm · λc = 550 nm · spot w = 10 µm
                     </span>
                 </div>
 
@@ -1373,7 +1403,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     <div class="flex-1 min-w-[230px] flex items-center gap-2">
                         <label for="lvfRngPos" id="lvfLblPos" class="font-bold text-slate-200 whitespace-nowrap">Position x₀ :</label>
                         <input id="lvfRngPos" type="range" min="0" max="1000" step="1" value="115" class="w-full cursor-pointer">
-                        <span id="lvfTxtPos" class="font-mono font-bold text-sky-300 w-20 text-right whitespace-nowrap">11,5 mm</span>
+                        <span id="lvfTxtPos" class="font-mono font-bold text-sky-300 w-20 text-right whitespace-nowrap">11.5 mm</span>
                         <button id="lvfBtnPlay" type="button" aria-pressed="false" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded font-bold transition whitespace-nowrap">
                             <span id="lvfPlayIcon">▶</span> <span id="lvfPlayLabel">Balayer</span>
                         </button>
@@ -1413,7 +1443,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 </div>
 
                 <div id="lvfNaWarn" class="text-[11px] bg-sky-950/80 border border-sky-700/70 text-sky-200 rounded px-2.5 py-1.5">
-                    <span id="lvfNaText">ℹ Note physique (w ≤ 50 µm) : la convolution ci-dessous suppose une ouverture/pixel collée au LVF sous faisceau collimaté (θ = 0°). Un faisceau libre focalisé à 10 µm imposerait une ouverture numérique NA ≈ 1,22·λ/w (tache d'Airy, θ ≈ 3–12°), induisant un décalage vers le bleu supplémentaire.</span>
+                    <span id="lvfNaText">ℹ Note physique (w ≤ 50 µm) : la convolution ci-dessous suppose une ouverture/pixel collée au LVF sous faisceau collimaté (θ = 0°). Un faisceau libre focalisé à 10 µm imposerait une ouverture numérique NA ≈ 1.22·λ/w (tache d'Airy, θ ≈ 3–12°), induisant un décalage vers le bleu supplémentaire.</span>
                 </div>
             </div>
 
@@ -1423,7 +1453,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 <div class="lvf-card p-3 space-y-2">
                     <div class="flex flex-wrap justify-between items-center gap-1.5">
                         <span id="lvfGradTitle" class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                            <i data-lucide="pen-tool" class="w-4 h-4 text-indigo-600"></i> <span id="lvfGradTitleSpan">Profil d'épaisseur — Mat. 1 (H) &amp; Mat. 2 (L)</span>
+                            <i data-lucide="pen-tool" class="w-4 h-4 text-indigo-600"></i> <span id="lvfGradTitleSpan">Profil d'épaisseur · Mat. 1 (H) &amp; Mat. 2 (L)</span>
                         </span>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <div class="lvf-seg">
@@ -1562,7 +1592,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <!-- Rangée 6 : Indices dispersifs H800 repliables -->
             <details id="lvfDispDetails" class="lvf-card">
                 <summary id="lvfDispSummary" class="px-4 py-2.5 bg-slate-50 cursor-pointer text-xs font-bold text-slate-700 select-none">
-                    Courbes de dispersion n(λ) et extinction k(λ) — Nb₂O₅, Ta₂O₅ &amp; SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)
+                    Courbes de dispersion n(λ) et extinction k(λ) · Nb₂O₅, Ta₂O₅ &amp; SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)
                 </summary>
                 <div class="p-3 border-t border-slate-200">
                     <canvas id="lvfDispCanvas" aria-label="Courbes de dispersion n(λ) et k(λ)" class="lvf-canvas" style="height:190px; background:#ffffff;"></canvas>
@@ -1620,8 +1650,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
     <!-- Pied de Page -->
     <footer class="bg-slate-900 text-slate-400 py-4 px-6 text-center text-xs border-t border-slate-800">
-        <p class="font-medium text-slate-300">Simulateur Couches Minces • IUT 2027 · BUT 3 MCPC — Institut Fresnel 2026</p>
-        <p class="text-[11px] text-slate-500 mt-1">Conçu pour remplacer OpenFilters avec un environnement web direct et pédagogique.</p>
+        <p class="font-medium text-slate-300">Simulateur Couches Minces • IUT 2027 · BUT 3 MCPC · Institut Fresnel 2026</p>
+        <p class="text-[11px] text-slate-500 mt-1">Simulateur pédagogique de couches minces, utilisable hors ligne.</p>
     </footer>
 
     <!-- ========================================================================= -->
@@ -1716,7 +1746,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 premier: true
             });
             try {
-                console.error(`[GARDE-FOU] ${code} — ${this.texteDetail(this.journal.get(code).detail, 'fr')}`);
+                console.error(`[GARDE-FOU] ${code} · ${this.texteDetail(this.journal.get(code).detail, 'fr')}`);
             } catch (_e) { /* console indisponible : le journal suffit */ }
             if (typeof rafraichirBadgeGarde === 'function') rafraichirBadgeGarde();
         },
@@ -1750,8 +1780,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             if (T < -t || T > 1 + t) this.faute('T_hors_bornes', `${ou} : T = ${T}`);
             if (R + T > 1 + t) {
                 this.faute('energie_creee', {
-                    fr: `${ou} : R + T = ${R + T} > 1 — un empilement passif ne peut pas amplifier`,
-                    en: `${ou}: R + T = ${R + T} > 1 — a passive stack cannot amplify`
+                    fr: `${ou} : R + T = ${R + T} > 1 · un empilement passif ne peut pas amplifier`,
+                    en: `${ou}: R + T = ${R + T} > 1 · a passive stack cannot amplify`
                 });
             }
         },
@@ -1762,8 +1792,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             const t = this.tolerance;
             if (A < -t) {
                 this.faute('absorption_negative', {
-                    fr: `${ou} : 1 − R − T = ${A} — une couche passive ne peut pas émettre`,
-                    en: `${ou}: 1 − R − T = ${A} — a passive layer cannot emit`
+                    fr: `${ou} : 1 − R − T = ${A} · une couche passive ne peut pas émettre`,
+                    en: `${ou}: 1 − R − T = ${A} · a passive layer cannot emit`
                 });
             }
             // À incidence normale il n'existe pas de plan d'incidence : les deux
@@ -1876,7 +1906,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         "ZnS_fresnel": {
             name: "ZnS (Fresnel / H)",
             type: "dielectric",
-            description: "Sulfure de zinc déposé en salle blanche (Haut indice n ≈ 2,37 à 550 nm)",
+            description: "Sulfure de zinc déposé en salle blanche (Haut indice n ≈ 2.37 à 550 nm)",
             table: [
                 { l: 350, n: 2.713, k: 0.2379 },
                 { l: 400, n: 2.558, k: 0.0066 },
@@ -2223,7 +2253,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         lMax: 850,
         // Pas spectral et angulaire FIGES : ils ne sont plus des reglages.
         // 0,1 nm est la resolution qui rend possible le releve au curseur de la
-        // largeur a mi-hauteur d'un filtre etroit (~7,7 nm) ; la laisser reglable
+        // largeur a mi-hauteur d'un filtre etroit ; la laisser reglable
         // permettait de mesurer une FWHM avec un pas de 10 nm.
         cycleStage: 'optimize',
         reviewOverlay: false,
@@ -2637,15 +2667,15 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
               <td><select data-bd="qty" data-i="${i}" class="border border-slate-300 rounded px-0.5 py-0.5">
                     ${['T', 'R', 'A'].map(q => `<option value="${q}" ${b.qty === q ? 'selected' : ''}>${q}</option>`).join('')}
                   </select></td>
-              <td class="text-right font-bold text-slate-800" title="${Number.isFinite(avg) ? '' : (fr ? 'Bande invalide : λmax doit dépasser λmin, pas ≥ 0,05 nm, au plus 20 000 points.' : 'Invalid band: λmax must exceed λmin, step ≥ 0.05 nm, at most 20,000 points.')}">${Number.isFinite(avg) ? formatStat(avg, 3) + ' %' : (fr ? '⚠ invalide' : '⚠ invalid')}</td>
+              <td class="text-right font-bold text-slate-800" title="${Number.isFinite(avg) ? '' : (fr ? 'Bande invalide : λmax doit dépasser λmin, pas ≥ 0.05 nm, au plus 20 000 points.' : 'Invalid band: λmax must exceed λmin, step ≥ 0.05 nm, at most 20,000 points.')}">${Number.isFinite(avg) ? formatStat(avg, 3) + ' %' : (fr ? '⚠ invalide' : '⚠ invalid')}</td>
               <td><button data-bddel="${i}" class="text-rose-600 hover:text-rose-800 font-bold px-1" title="${fr ? 'Supprimer' : 'Delete'}">✕</button></td>
             </tr>`;
         }).join('');
-        tbody.innerHTML = rows || `<tr><td colspan="6" class="py-2 text-center text-slate-400">${fr ? 'Aucune bande — cliquez sur « + Bande ».' : 'No band — click "+ Band".'}</td></tr>`;
+        tbody.innerHTML = rows || `<tr><td colspan="6" class="py-2 text-center text-slate-400">${fr ? 'Aucune bande : cliquez sur « + Bande ».' : 'No band: click "+ Band".'}</td></tr>`;
 
         setTipText('tipBandNote',
-            "Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées — facteur de réjection, contraste, rapport de bandes — sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo.",
-            "Measurement only: select R, T or A and read its average over each band. Derived quantities — rejection factor, contrast, band ratios — must be calculated separately. These settings do not affect the optimizer or Monte-Carlo.");
+            "Instrument de mesure uniquement : choisissez R, T ou A et relevez sa moyenne sur chaque bande. Les grandeurs dérivées (facteur de réjection, contraste, rapport de bandes) sont à calculer séparément. Ces réglages n'agissent ni sur l'optimiseur ni sur le Monte-Carlo.",
+            "Measurement only: select R, T or A and read its average over each band. Derived quantities (rejection factor, contrast, band ratios) must be calculated separately. These settings do not affect the optimizer or Monte-Carlo.");
         updateQrBandWarning();
     }
 
@@ -2824,8 +2854,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             if (!Number.isFinite(x) || x < lo || x > hi) throw fail(fr, en);
             return x;
         };
-        const step = opt(o.step, 0.1, 50, 'pas hors de 0,1–50 nm.', 'step outside 0.1–50 nm.');
-        const threshold = opt(o.threshold, 0.01, 100, 'seuil hors de 0,01–100 %.', 'threshold outside 0.01–100%.');
+        const step = opt(o.step, 0.1, 50, 'pas hors de 0.1–50 nm.', 'step outside 0.1–50 nm.');
+        const threshold = opt(o.threshold, 0.01, 100, 'seuil hors de 0.01–100 %.', 'threshold outside 0.01–100%.');
         if (targetGridPoints(segs, step ?? 5) > GRID_LIMITS.maxPoints)
             throw fail(`plus de ${GRID_LIMITS.maxPoints} points de calcul.`, `more than ${GRID_LIMITS.maxPoints} computation points.`);
         return { segments: segs, step, threshold };
@@ -3132,8 +3162,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
         if (!appState.customTarget.segments.length) {
             tbody.innerHTML = `<tr><td colspan="8" class="py-2 text-center text-slate-400 text-[10px]">${fr
-                ? 'Cible vide — cliquez sur « + Segment » et saisissez vos bandes.'
-                : 'Empty target — click "+ Segment" and type in your bands.'}</td></tr>`;
+                ? 'Cible vide : cliquez sur « + Segment » et saisissez vos bandes.'
+                : 'Empty target: click "+ Segment" and type in your bands.'}</td></tr>`;
         }
 
         const t = getCustomTarget();
@@ -3327,8 +3357,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             const seuil = o === 'ar' ? getArConfig().threshold : getCustomTarget().threshold;
             const ok = m.value <= seuil;
             return fr
-                ? `Mérite actuel : ${m.label} = ${formatStat(m.value, 3)} — critère ≤ ${formatStat(seuil, 2)} % ${ok ? '✓ respecté' : '✗ non respecté'}`
-                : `Current merit: ${m.label} = ${formatStat(m.value, 3)} — criterion ≤ ${formatStat(seuil, 2)}% ${ok ? '✓ met' : '✗ not met'}`;
+                ? `Mérite actuel : ${m.label} = ${formatStat(m.value, 3)} · critère ≤ ${formatStat(seuil, 2)} % ${ok ? '✓ respecté' : '✗ non respecté'}`
+                : `Current merit: ${m.label} = ${formatStat(m.value, 3)} · criterion ≤ ${formatStat(seuil, 2)}% ${ok ? '✓ met' : '✗ not met'}`;
         });
     }
 
@@ -3518,7 +3548,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
     function formatStat(value, digits = 2) {
         if (!Number.isFinite(value)) return '—';
-        return value.toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-US', {
+        return value.toLocaleString('en-US', {
+            useGrouping: currentLang !== 'fr',
             minimumFractionDigits: digits,
             maximumFractionDigits: digits
         });
@@ -3529,7 +3560,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         if (!target) return;
         if (appState.layers.length === 0) {
             target.textContent = currentLang === 'fr'
-                ? 'Audit nominal : interface nue, aucune couche à fabriquer.'
+                ? 'Contrôle nominal : interface nue, aucune couche à fabriquer.'
                 : 'Nominal audit: bare interface, no layer to manufacture.';
             target.style.borderColor = '';
             target.style.backgroundColor = '';
@@ -3557,10 +3588,10 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             ? `${appState.layers.length} couches, ${materialCount} matériaux, dmin = ${formatStat(minimum, 1)} nm, dmax = ${formatStat(maximum, 1)} nm, total = ${formatStat(total, 1)} nm`
             : `${appState.layers.length} layers, ${materialCount} materials, dmin = ${formatStat(minimum, 1)} nm, dmax = ${formatStat(maximum, 1)} nm, total = ${formatStat(total, 1)} nm`;
         target.innerHTML = revealed
-            ? `${currentLang === 'fr' ? 'Audit nominal' : 'Nominal audit'} : ${detail} — ${verdict}. `
+            ? `${currentLang === 'fr' ? 'Contrôle nominal' : 'Nominal audit'} : ${detail} · ${verdict}. `
               + `<button id="btnHideAudit" class="underline font-bold text-amber-800">${currentLang === 'fr' ? 'masquer' : 'hide'}</button>`
-            : `${currentLang === 'fr' ? 'Audit nominal' : 'Nominal audit'} : ${verdict}. `
-              + `<button id="btnRevealAudit" class="underline font-bold text-amber-800">${currentLang === 'fr' ? 'vérifier mon audit' : 'check my audit'}</button>`;
+            : `${currentLang === 'fr' ? 'Contrôle nominal' : 'Nominal audit'} : ${verdict}. `
+              + `<button id="btnRevealAudit" class="underline font-bold text-amber-800">${currentLang === 'fr' ? 'vérifier' : 'check my audit'}</button>`;
         document.getElementById('btnRevealAudit')?.addEventListener('click', () => {
             target.dataset.revealed = '1'; updateFabricationSummary(); renderLayersTable();
         });
@@ -3647,6 +3678,11 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
          'paired'     — hypothèses identiques, mêmes réalisations tirage par tirage. */
     function reviewPairingStatus(recordA, recordB) {
         if (!recordA || !recordB) return 'single';
+        if (recordA.stack?.length && recordA.stack.length === recordB.stack?.length
+            && recordA.stack.every((layer, i) => layer.matId === recordB.stack[i].matId
+                && Math.abs(layer.val - recordB.stack[i].val) < 1e-6)) return 'duplicate';
+        if (recordA.modeleIut !== 'A' || recordB.modeleIut !== 'B'
+            || recordA.toleranceNm !== 2 || recordB.toleranceNm !== 2) return 'wrongModel';
         if (reviewAssumptionSignature(recordA) !== reviewAssumptionSignature(recordB)) return 'invalid';
         const flagsA = recordA.complianceFlags, flagsB = recordB.complianceFlags;
         if (recordA.layerCount !== recordB.layerCount
@@ -3705,22 +3741,20 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         captureA.disabled = captureB.disabled = !!mcEnCours || !appState.lastQualification;
         const records = Array.isArray(appState.reviewRecords) ? appState.reviewRecords : [null, null];
         const [A, B] = records;
-        const samePrescription = A?.stack?.length > 0 && A.stack.length === B?.stack?.length
-            && A.stack.every((layer, i) => layer.matId === B.stack[i].matId
-                && Math.abs(layer.val - B.stack[i].val) < 1e-6);
-        const prescriptionNote = document.getElementById('txtReviewSamePrescription');
-        if (prescriptionNote) {
-            prescriptionNote.classList.toggle('hidden', !samePrescription);
-            prescriptionNote.textContent = samePrescription ? (fr
-                ? 'Les deux captures correspondent au même empilement. Importez l’autre projet et relancez le calcul Monte-Carlo.'
-                : 'A and B have the same prescription. Import the other project, qualify it and capture the result in its slot.') : '';
+        const result = appState.lastQualification;
+        const name = document.getElementById('inpReviewDesignName');
+        if (name) {
+            name.readOnly = true;
+            name.value = result ? (result.modeleIut || 'À vérifier') + ' · ' + result.toleranceNm + ' nm' : '—';
         }
+        captureA.disabled ||= result?.modeleIut !== 'A' || result?.toleranceNm !== 2;
+        captureB.disabled ||= result?.modeleIut !== 'B' || result?.toleranceNm !== 2;
         const filled = records.filter(Boolean);
         if (!filled.length) {
-            tbody.innerHTML = `<tr><td colspan="3" class="text-center text-slate-400 px-1 py-2">${fr ? 'Aucun instantané capturé.' : 'No snapshot captured.'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="3" class="text-center text-slate-400 px-1 py-2">${fr ? 'Aucun résultat capturé.' : 'No snapshot captured.'}</td></tr>`;
             note.className = 'mt-1 text-[9px] text-emerald-950 bg-white/80 border border-emerald-200 rounded px-1.5 py-1';
             note.textContent = fr
-                ? 'Exécutez une qualification, puis capturez-la dans A ou B.'
+                ? 'À 2 nm, capturez le résultat du modèle A puis celui du modèle B.'
                 : 'Run a qualification, then capture it in A or B.';
             renderReviewProfiles(records);
             return;
@@ -3770,8 +3804,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             const sameArchitecture = seqA.length > 0 && seqA === seqB;
             rows.push(spanRow(fr ? 'Architecture conservée' : 'Architecture preserved',
                 sameArchitecture
-                    ? `<span class="font-bold text-emerald-700">${fr ? 'oui' : 'yes'}</span> — ${fr ? `même séquence de ${A.layerCount} matériaux` : `same sequence of ${A.layerCount} materials`}`
-                    : `<span class="font-bold text-red-700">${fr ? 'non' : 'no'}</span> — ${fr ? 'séquences de matériaux différentes' : 'different material sequences'}`,
+                    ? `<span class="font-bold text-emerald-700">${fr ? 'oui' : 'yes'}</span> · ${fr ? `même séquence de ${A.layerCount} matériaux` : `same sequence of ${A.layerCount} materials`}`
+                    : `<span class="font-bold text-red-700">${fr ? 'non' : 'no'}</span> · ${fr ? 'séquences de matériaux différentes' : 'different material sequences'}`,
                 ''));
         }
         if (status === 'paired') {
@@ -3791,16 +3825,18 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             invalid: 'mt-1 text-[9px] text-red-900 bg-red-50 border border-red-300 rounded px-1.5 py-1 font-semibold',
             single: 'mt-1 text-[9px] text-emerald-950 bg-white/80 border border-emerald-200 rounded px-1.5 py-1'
         };
-        note.className = classes[status];
+        note.className = classes[status] || classes.unpaired;
         const nA = A?.layerCount, nB = B?.layerCount;
         const messages = {
-            paired: fr ? '✓ Comparaison appariée valide : mêmes hypothèses et mêmes réalisations, tirage par tirage.'
+            duplicate: 'Même empilement dans les deux captures. Importez l’autre modèle et relancez le calcul à 2 nm.',
+            wrongModel: 'Vérifiez les deux captures. Il faut le modèle A en A et le modèle B en B, tous deux à 2 nm.',
+            paired: fr ? '✓ Comparaison appariée valide à 2 nm. A et B ont subi les mêmes erreurs, tirage par tirage.'
                        : '✓ Valid paired comparison: same assumptions and the same realizations, draw by draw.',
             unpaired: fr ? `⚠ Non apparié : hypothèses identiques, mais A et B n'ont pas le même nombre de couches (${nA} / ${nB}). La graine ne rejoue plus les mêmes erreurs couche par couche ; la différence B−A est donnée comme celle de deux échantillons indépendants.`
                          : `⚠ Unpaired: identical assumptions, but A and B do not have the same number of layers (${nA} / ${nB}). The seed no longer replays the same layer-by-layer errors; the B−A difference is given as that of two independent samples.`,
             invalid: fr ? '⚠ Comparaison invalide : au moins une hypothèse diffère. Harmonisez mérite, bandes et grille, incidence, polarisation, seuils optiques, Δd, N, dmin et rendement exigé (la graine est figée à 42).'
                         : '⚠ Invalid comparison: at least one assumption differs. Match merit, bands and grid, incidence, polarization, optical thresholds, Δd, N, dmin and required yield (seed is fixed at 42).',
-            single: fr ? 'Un instantané capturé : qualifiez le second avec exactement les mêmes hypothèses.'
+            single: fr ? 'Une capture à 2 nm. Qualifiez l’autre modèle avec les mêmes réglages.'
                        : 'One snapshot captured: qualify the second with exactly the same assumptions.'
         };
         note.textContent = messages[status];
@@ -3841,7 +3877,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 const pct = (Number(l.val || 0) / scale) * 100;
                 return `<div class="h-full ${bg} ${fg} border-r border-white/40 flex items-center justify-center text-[8px] font-bold overflow-hidden"
                              style="width:${pct.toFixed(3)}%"
-                             title="${fr ? 'Couche' : 'Layer'} ${i + 1} — ${l.matId} — ${Number(l.val).toFixed(1)} nm">${pct > 4 ? escapeReviewText(lbl) : ''}</div>`;
+                             title="${fr ? 'Couche' : 'Layer'} ${i + 1} · ${l.matId} · ${Number(l.val).toFixed(1)} nm">${pct > 4 ? escapeReviewText(lbl) : ''}</div>`;
             }).join('');
             return `<div>
                 <div class="flex items-baseline justify-between text-[9px] mb-0.5">
@@ -4072,6 +4108,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             // Empilement qualifié, figé en nm : c'est lui que capture le comparateur.
             stack: appState.layers.map((l, i) => ({ matId: l.matId, locked: l.locked, unit: 'nm', val: baseThicknesses[i] }))
         };
+        record.modeleIut = iutModeleFresnel();
         appState.lastQualification = record;
         setMcResultStale(false);
         liveText('txtMonteCarloResult', () => (appState.uiMode === 'libre'
@@ -4127,8 +4164,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         if (running || hadQualification) {
             setMcResultStale(true);
             liveBi('txtMonteCarloResult',
-                `⚠ Résultat périmé — ${frReason} Relancez la qualification statistique.`,
-                `⚠ Outdated result — ${enReason} Run the statistical qualification again.`);
+                `⚠ Résultat périmé : ${frReason} Relancez la qualification statistique.`,
+                `⚠ Outdated result: ${enReason} Run the statistical qualification again.`);
         }
         if (needleBestInfo || recommendedNeedleStack) {
             needleBestInfo = null;
@@ -4204,8 +4241,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const adverse = adverseStatisticText(q);
         const lo = formatStat(q.yieldLowPct, 1), hi = formatStat(q.yieldHighPct, 1);
         return fr
-            ? `Décision : ${decisionLabel} — IC95 % de Wilson [${lo} ; ${hi}] % pour une exigence de ${formatStat(q.requiredYieldPct, 1)} %. ${q.accepted}/${q.numRuns} conformes, rendement = ${formatStat(q.yieldPct, 1)} %.${intervalNote}\nFabricabilité : ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)} %) — dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptique (réalisations fabricables) : ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)} ; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)} ; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)} ; défavorable : ${adverse}.${conditionalNote}\nHypothèses : ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, graine ${q.seed}, ${q.perturbedCount} couche(s) perturbée(s)${incNote} — critère ${criteria}.`
-            : `Decision: ${decisionLabel} — 95% Wilson CI [${lo}, ${hi}]% for a ${formatStat(q.requiredYieldPct, 1)}% requirement. ${q.accepted}/${q.numRuns} compliant, yield = ${formatStat(q.yieldPct, 1)}%.\nManufacturability: ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)}%) — dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptics (feasible realizations): ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)}; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)}; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)}; adverse: ${adverse}.${conditionalNote}\nAssumptions: ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, seed ${q.seed}, ${q.perturbedCount} perturbed layer(s)${incNote} — criterion ${criteria}.`;
+            ? `Décision : ${decisionLabel} · IC95 % de Wilson [${lo} ; ${hi}] % pour une exigence de ${formatStat(q.requiredYieldPct, 1)} %. ${q.accepted}/${q.numRuns} conformes, rendement = ${formatStat(q.yieldPct, 1)} %.${intervalNote}\nFabricabilité : ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)} %) · dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptique (réalisations fabricables) : ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)} ; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)} ; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)} ; défavorable : ${adverse}.${conditionalNote}\nHypothèses : ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, graine ${q.seed}, ${q.perturbedCount} couche(s) perturbée(s)${incNote} · critère ${criteria}.`
+            : `Decision: ${decisionLabel} · 95% Wilson CI [${lo}, ${hi}]% for a ${formatStat(q.requiredYieldPct, 1)}% requirement. ${q.accepted}/${q.numRuns} compliant, yield = ${formatStat(q.yieldPct, 1)}%.\nManufacturability: ${q.feasibleCount}/${q.numRuns} (${formatStat(q.feasibilityPct, 1)}%) · dmin ≥ ${formatStat(q.minimumThicknessNm, 1)} nm.\nOptics (feasible realizations): ${meritLabel} = ${formatStat(q.meanMerit)} ± ${formatStat(q.stdMerit)}; min/max = ${formatStat(q.meritMin)} / ${formatStat(q.meritMax)}; P05/P50/P95 = ${formatStat(q.p05)} / ${formatStat(q.p50)} / ${formatStat(q.p95)}; adverse: ${adverse}.${conditionalNote}\nAssumptions: ${modelLabel}, Δd = ${formatStat(q.toleranceNm, 1)} nm, seed ${q.seed}, ${q.perturbedCount} perturbed layer(s)${incNote} · criterion ${criteria}.`;
     }
 
     /* Calcul auxiliaire cohérent avec l'ordre de dépôt du moteur principal. */
@@ -4321,7 +4358,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const allPoints = needlePiSegments.flatMap(segment => segment.points);
         const maxDepth = allPoints.length ? Math.max(...allPoints.map(pt => pt.x)) : 1;
         const datasets = needlePiSegments.map((segment, idx) => ({
-            label: `${currentLang === 'fr' ? 'Couche' : 'Layer'} ${segment.layerIdx} — ${needleMaterialLabel(segment.needleMatId)}`,
+            label: `${currentLang === 'fr' ? 'Couche' : 'Layer'} ${segment.layerIdx} · ${needleMaterialLabel(segment.needleMatId)}`,
             data: segment.points,
             borderColor: segment.needleMatId === 'ZnS_fresnel' ? '#4f46e5' : '#0284c7',
             backgroundColor: segment.needleMatId === 'ZnS_fresnel' ? '#4f46e5' : '#0284c7',
@@ -4570,7 +4607,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                       : '<br><strong>Fresnel prescription active:</strong> insertion is refused because it would bring the stack to 20 layers and break the 18-layer invariant. This diagnosis remains available.')
                 : '';
             if (fr) {
-                txtAdvice.innerHTML = `Fonction π(z) calculée par différences finies, pas spatial 5 nm et δ = 0,1 nm. Maximum favorable : aiguille de <strong>${needleName}</strong> dans la couche <strong>#${bestInfo.layerIdx} (${parentName})</strong>, à z ≈ <strong>${formatStat(bestInfo.depthNm, 1)} nm</strong> depuis le substrat.<br>Découpage : <strong>${formatStat(bestInfo.before, 2)} / 0,10 / ${formatStat(bestInfo.after, 2)} nm</strong> ; π = <strong>${formatStat(bestInfo.piValue, 4)} ${bestInfo.piUnit}</strong> ; variation prédite du mérite = <strong>${formatStat(deltaValue, 4)}</strong>. Le bouton insère puis lance BFGS automatiquement.${fresnelNote}`;
+                txtAdvice.innerHTML = `Fonction π(z) calculée par différences finies, pas spatial 5 nm et δ = 0.1 nm. Maximum favorable : aiguille de <strong>${needleName}</strong> dans la couche <strong>#${bestInfo.layerIdx} (${parentName})</strong>, à z ≈ <strong>${formatStat(bestInfo.depthNm, 1)} nm</strong> depuis le substrat.<br>Découpage : <strong>${formatStat(bestInfo.before, 2)} / 0.10 / ${formatStat(bestInfo.after, 2)} nm</strong> ; π = <strong>${formatStat(bestInfo.piValue, 4)} ${bestInfo.piUnit}</strong> ; variation prédite du mérite = <strong>${formatStat(deltaValue, 4)}</strong>. Le bouton insère puis lance BFGS automatiquement.${fresnelNote}`;
             } else {
                 txtAdvice.innerHTML = `π(z) computed by finite differences with a 5 nm spatial step and δ = 0.1 nm. Best positive peak: insert <strong>${needleName}</strong> in layer <strong>#${bestInfo.layerIdx} (${parentName})</strong> at z ≈ <strong>${formatStat(bestInfo.depthNm, 1)} nm</strong> from the substrate.<br>Split: <strong>${formatStat(bestInfo.before, 2)} / 0.10 / ${formatStat(bestInfo.after, 2)} nm</strong>; π = <strong>${formatStat(bestInfo.piValue, 4)} ${bestInfo.piUnit}</strong>; predicted merit change = <strong>${formatStat(deltaValue, 4)}</strong>. The button inserts it and runs BFGS automatically.${fresnelNote}`;
             }
@@ -4659,7 +4696,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                       : `Before insertion: ${formatStat(meritBeforeNeedle.value, 3)}. `)
                 : '';
             const head = preStr + (fr
-                ? 'Aiguille 0,1 nm insérée'
+                ? 'Aiguille 0.1 nm insérée'
                   + (projected.length ? `, portée à la borne basse BFGS (${formatStat(min, 1)} nm ; couche(s) ${movedList})` : '')
                   + ', puis BFGS exécuté automatiquement. '
                 : '0.1 nm needle inserted'
@@ -5297,7 +5334,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 return 'Optimisation terminée. Relevez les trois transmissions moyennes et calculez le facteur de réjection dans Bandes.';
             }
             if (!totalRemoved && !totalMerged) {
-                return `${label}${fr ? ' :' : ':'} ${fixed(initialValue)} → ${fixed(meritFinal)} — ${elapsedMs.toFixed(0)} ms — ${nFree} ${fr ? 'couche(s) libre(s)' : 'free layer(s)'}.${projNote}${pinNote}`;
+                return `${label}${fr ? ' :' : ':'} ${fixed(initialValue)} → ${fixed(meritFinal)} · ${elapsedMs.toFixed(0)} ms · ${nFree} ${fr ? 'couche(s) libre(s)' : 'free layer(s)'}.${projNote}${pinNote}`;
             }
             return fr
                 ? `${label} : ${fixed(initialValue)} → ${fixed(firstOpt)} (optimisation), nettoyage ${totalRemoved} couche(s) sous ${formatStat(seuil, 1)} nm et ${totalMerged} fusion(s), réoptimisation → ${fixed(meritFinal)}. Empilement final : ${nLayers} couche(s), toutes déposables. ${elapsedMs.toFixed(0)} ms.${projNote}${pinNote}`
@@ -5640,7 +5677,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const fr = currentLang === 'fr';
         const opt = (id, disabled) =>
             `<option value="${id}" ${current === id ? 'selected' : ''} ${disabled && current !== id ? 'disabled' : ''}>`
-            + `${id === 'AR_Theorique' ? (fr ? 'Antireflet idéal (n ≈ 1.225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' — substrat' : ' — substrate') : ''}</option>`;
+            + `${id === 'AR_Theorique' ? (fr ? 'Antireflet idéal (n ≈ 1.225)' : 'Ideal AR (n ≈ 1.225)') : (MAT_SHORT[id] || id)}${disabled ? (fr ? ' · substrat' : ' · substrate') : ''}</option>`;
         const customList = (appState.customMaterials || []).map(m =>
             `<option value="${m.id}" ${current === m.id ? 'selected' : ''}>★ ${escapeReviewText(m.name || m.id)}${m.sym ? ' (' + m.sym + ')' : ''}</option>`
         ).join('');
@@ -5650,7 +5687,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         return customOptgroup
              + `<optgroup label="${fr ? 'Matériaux déposables' : 'Depositable materials'}">`
              + DEPOSITABLE.map(id => opt(id, false)).join('')
-             + `</optgroup><optgroup label="${fr ? 'Substrats — non déposables' : 'Substrates — not depositable'}">`
+             + `</optgroup><optgroup label="${fr ? 'Substrats · non déposables' : 'Substrates · not depositable'}">`
              + SUBSTRATE_ONLY.map(id => opt(id, true)).join('')
              + '</optgroup>';
     }
@@ -5673,8 +5710,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             d.style.width = '14%';
             d.textContent = name;
             d.title = side === 'sub'
-                ? (fr ? 'Substrat — les couches se déposent dessus' : 'Substrate — layers are deposited on it')
-                : (fr ? 'Superstrat — milieu d’où vient la lumière' : 'Superstrate — medium the light comes from');
+                ? (fr ? 'Substrat · les couches se déposent dessus' : 'Substrate · layers are deposited on it')
+                : (fr ? 'Superstrat · milieu d’où vient la lumière' : 'Superstrate · medium the light comes from');
             return d;
         };
         const shortName = key => {
@@ -5712,6 +5749,10 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 seg.className = "h-full bg-emerald-400 border-r border-emerald-500 flex items-center justify-center text-[9px] text-emerald-950 font-bold overflow-hidden";
                 seg.textContent = 'AR';
             }
+            const rang = document.createElement('b');
+            rang.textContent = String(idx+1);
+            seg.classList.add('iut-rang');
+            seg.prepend(rang);
             bar.appendChild(seg);
         });
         bar.appendChild(medium(shortName(appState.superstrat), 'sup'));
@@ -5754,7 +5795,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const fr = currentLang === 'fr';
         const f = parseDecimalInput(document.getElementById('inpScaleFactor')?.value);
         if (!(f >= 0.2 && f <= 5)) {
-            notify(fr ? 'Facteur invalide : entrez un nombre entre 0,2 et 5 (par exemple 1,05).'
+            notify(fr ? 'Facteur invalide : entrez un nombre entre 0.2 et 5 (par exemple 1.05).'
                       : 'Invalid factor: enter a number between 0.2 and 5 (for example 1.05).');
             return;
         }
@@ -5947,7 +5988,11 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
     function updateCursorReadout(index) {
         const calc = appState.lastCalc;
         if (!calc || index < 0 || index >= calc.x.length) return;
+        if (document.documentElement.dataset.iutEtape === 'dioptre' && appState.mode === 'spectral'
+            && !appState.layers.length && calc.x[0] <= 550 && calc.x[calc.x.length-1] >= 550)
+            index = nearestCurveIndex(calc.x, 550);
         cursorIndex = index;
+        if (typeof iutActualiser === "function" && appState.mode === "angular") iutActualiser();
         const fr = currentLang === 'fr';
         const spectral = appState.mode === 'spectral';
         const x = calc.x[index];
@@ -6331,6 +6376,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
     }
 
     function updateCharts() {
+        if (typeof iutActualiser === "function") iutActualiser();
         if (!mainChart || !appState.lastCalc) return;
         const calc = appState.lastCalc;
         const datasets = [];
@@ -6361,7 +6407,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                     y: computeTMMPointCustom(l, rec.incidenceDeg ?? 0, rec.superstrat, rec.substrat, rec.stack, rec.opticalState).T_avg * 100
                 }));
                 datasets.push({
-                    label: `${rec.name || (k === 0 ? 'A' : 'B')} — T`,
+                    label: `${rec.name || (k === 0 ? 'A' : 'B')} · T`,
                     data: pts,
                     borderColor: abColors[k],
                     borderWidth: 1.6,
@@ -6591,6 +6637,14 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         }
 
         mainChart.data.datasets = datasets;
+        // A1 : une seule lecture à 550 nm, sans seconde valeur au survol.
+        const fixe = document.documentElement.dataset.iutEtape === 'dioptre' && !appState.layers.length && appState.mode === 'spectral';
+        mainChart.options.events = fixe ? [] : Chart.defaults.events.slice();
+        mainChart.options.plugins.tooltip.enabled = !fixe;
+        if (fixe) {
+            mainChart.setActiveElements([]);
+            mainChart.tooltip?.setActiveElements([], {x: 0, y: 0});
+        }
         const viewSignature = `${appState.mode}:${appState.superstrat}:${appState.substrat}:${calc.x[0]}:${calc.x[calc.x.length - 1]}`;
         const viewChanged = mainChartViewSignature !== viewSignature;
         if (viewChanged) {
@@ -6603,6 +6657,10 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         mainChart.update('none');
 
         updateCursorReadout(cursorIndex);
+        if (fixe && cursorIndex >= 0) {
+            mainChart.setActiveElements(datasets.flatMap((d,i) => d.data?.length === calc.x.length ? [{datasetIndex:i,index:cursorIndex}] : []));
+            mainChart.draw();
+        }
     }
 
     /* =========================================================================
@@ -6622,7 +6680,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 const l = numeric(pt?.l), n = numeric(pt?.n), k = pt?.k === undefined ? 0 : numeric(pt.k);
                 if (!Number.isFinite(l) || l < 100 || l > 5000 || !Number.isFinite(n) || n < 0.01 || n > 20 || !Number.isFinite(k) || k < 0 || k > 30) {
                     throw new Error(currentLang === 'fr'
-                        ? `Point ${i + 1} invalide : 100 ≤ λ ≤ 5000 nm, 0,01 ≤ n ≤ 20 et 0 ≤ k ≤ 30 sont requis.`
+                        ? `Point ${i + 1} invalide : 100 ≤ λ ≤ 5000 nm, 0.01 ≤ n ≤ 20 et 0 ≤ k ≤ 30 sont requis.`
                         : `Invalid point ${i + 1}: require 100 ≤ λ ≤ 5000 nm, 0.01 ≤ n ≤ 20 and 0 ≤ k ≤ 30.`);
                 }
                 if (requireTransparent && k !== 0) throw new Error(currentLang === 'fr'
@@ -6833,7 +6891,12 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                       + `</optgroup>`;
             }
             selInspect.innerHTML = html;
-            if (curVal && MATERIALS_DB[curVal]) selInspect.value = curVal;
+            if (document.documentElement.dataset.iutEtape === 'indices') {
+                const options = new Map(Array.from(selInspect.options, o => [o.value, o]));
+                selInspect.replaceChildren(...['Si','FusedSilica','Ge','Al','Au','ZnS_fresnel','YF3_fresnel'].map(id => options.get(id)));
+                if (!preserve || !Array.from(selInspect.options).some(o => o.value === curVal)) selInspect.selectedIndex = 0;
+            }
+            if (curVal && Array.from(selInspect.options).some(o => o.value === curVal)) selInspect.value = curVal;
         }
 
         // 2. selSubstrat
@@ -6863,7 +6926,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                           + `<option value="Custom">${fr ? 'Indice personnalisé (constant n)' : 'Custom index (constant n)'}</option>`;
             if (appState.customMaterials.length > 0) {
                 superHtml += `<optgroup label="${fr ? 'Matériaux personnalisés (table)' : 'Custom materials (table)'}">`
-                           + appState.customMaterials.map(m => `<option value="${m.id}" ${m.table.some(p => p.k > 0) ? 'disabled' : ''}>★ ${escapeReviewText(m.name || m.id)}${m.sym ? ' (' + m.sym + ')' : ''}${m.table.some(p => p.k > 0) ? (fr ? ' — incident absorbant exclu' : ' — absorbing incidence unsupported') : ''}</option>`).join('')
+                           + appState.customMaterials.map(m => `<option value="${m.id}" ${m.table.some(p => p.k > 0) ? 'disabled' : ''}>★ ${escapeReviewText(m.name || m.id)}${m.sym ? ' (' + m.sym + ')' : ''}${m.table.some(p => p.k > 0) ? (fr ? ' · incident absorbant exclu' : ' · absorbing incidence unsupported') : ''}</option>`).join('')
                            + `</optgroup>`;
             }
             selSuper.innerHTML = superHtml;
@@ -6874,13 +6937,13 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const selNeedle = document.getElementById('selNeedleMaterial');
         if (selNeedle) {
             const curVal = preserve ? selNeedle.value : 'auto';
-            let needleHtml = `<option value="auto">${fr ? 'Automatique — partenaire technologique' : 'Automatic — process partner'}</option>`
-                           + `<option value="ZnS_fresnel">ZnS (n ≈ ${fr ? '2,35' : '2.35'})</option>`
-                           + `<option value="YF3_fresnel">YF3 (n ≈ ${fr ? '1,47' : '1.47'})</option>`
-                           + `<option value="TiO2">TiO2 (n ≈ ${fr ? '2,35' : '2.35'})</option>`
-                           + `<option value="Si3N4">Si3N4 (n ≈ ${fr ? '2,02' : '2.02'})</option>`
-                           + `<option value="Al2O3">Al2O3 (n ≈ ${fr ? '1,65' : '1.65'})</option>`
-                           + `<option value="FusedSilica">SiO2 (n ≈ ${fr ? '1,46' : '1.46'})</option>`;
+            let needleHtml = `<option value="auto">${fr ? 'Automatique (matériau différent)' : 'Automatic · process partner'}</option>`
+                           + `<option value="ZnS_fresnel">ZnS (n ≈ ${fr ? '2.35' : '2.35'})</option>`
+                           + `<option value="YF3_fresnel">YF3 (n ≈ ${fr ? '1.47' : '1.47'})</option>`
+                           + `<option value="TiO2">TiO2 (n ≈ ${fr ? '2.35' : '2.35'})</option>`
+                           + `<option value="Si3N4">Si3N4 (n ≈ ${fr ? '2.02' : '2.02'})</option>`
+                           + `<option value="Al2O3">Al2O3 (n ≈ ${fr ? '1.65' : '1.65'})</option>`
+                           + `<option value="FusedSilica">SiO2 (n ≈ ${fr ? '1.46' : '1.46'})</option>`;
             if (appState.customMaterials.length > 0) {
                 needleHtml += `<optgroup label="${fr ? 'Matériaux personnalisés (table)' : 'Custom materials (table)'}">`
                             + appState.customMaterials.map(m => `<option value="${m.id}">★ ${escapeReviewText(m.name || m.id)}</option>`).join('')
@@ -7555,14 +7618,14 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
           taskFr: 'Étudiez la convergence locale de BFGS depuis plusieurs départs, puis enrichissez la structure par insertion d’aiguilles.',
           taskEn: 'Study local BFGS convergence from several starts, then enrich the structure by needle insertion.' },
 
-        { id: 6, num: 'VI', fr: 'Miroirs de Bragg', en: 'Bragg mirrors',
+        { id: 6, num: 'VI', fr: 'Miroirs quart d’onde', en: 'quarter-wave mirrors',
           qFr: 'Q19 – Q21', panels: ['media', 'stack', 'sim', 'chart'],
           taskFr: 'Saisissez les empilements par formule symbolique et mesurez R max et les bornes de la bande interdite.',
           taskEn: 'Enter stacks by symbolic formula and measure R max and the stopband edges.' },
 
         { id: 7, num: 'VII', fr: 'Filtre passe-bande Fabry-Pérot', en: 'Fabry–Pérot bandpass filter',
           qFr: 'Q22 – Q23', panels: ['media', 'stack', 'sim', 'chart'],
-          taskFr: 'Mesurez la largeur à mi-hauteur au curseur, au pas de 0,1 nm. Le simulateur ne la calcule pas pour vous.',
+          taskFr: 'Mesurez la largeur à mi-hauteur au curseur, au pas de 0.1 nm. Le simulateur ne la calcule pas pour vous.',
           taskEn: 'Measure the full width at half maximum with the cursor, at a 0.1 nm step. The simulator will not compute it for you.' },
 
         { id: 8, num: 'VIII', fr: 'Pré-fabrication salle blanche', en: 'Cleanroom pre-fabrication',
@@ -7730,8 +7793,12 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         if (!sAlert) return;
         if (!ex) { sAlert.classList.add('hidden'); return; }
         let msg = '', btnAttr = '', btnLbl = '';
+        if (ex.id === 2 && appState.layers.length > 0 && document.documentElement.dataset.iutEtape==='polarisations') {
+            sAlert.classList.add('hidden');
+            return;
+        }
         if (ex.id === 2 && appState.layers.length > 0) {
-            msg = fr ? `⚠ ${appState.layers.length} couche(s) héritée(s) d’un autre exercice (tableau masqué en A2).`
+            msg = fr ? `⚠ ${appState.layers.length} couche(s) héritée(s) d’un autre exercice (tableau masqué pour le verre nu).`
                      : `⚠ ${appState.layers.length} layer(s) inherited from another exercise (stack table hidden in Ex. II).`;
             btnAttr = 'data-single-interface';
             btnLbl = fr ? 'Retirer les couches' : 'Remove layers';
@@ -7748,6 +7815,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 if (badInc) items.push(`θ = ${formatStat(appState.incSpecDeg, 1)}°`);
                 msg = fr ? `Réglage conservé (${items.join(', ')}). Vérifiez les conditions de cette activité.`
                          : `⚠ Inherited setting active (${items.join(', ')}): check the handout conditions.`;
+                if (fr && ex.id === 7 && badInc) msg = 'Incidence conservée à ' + appState.incSpecDeg + '°. Avant de mesurer la cavité, vérifiez Spectre λ, air → BK7 et les deux angles à 0°.';
                 btnAttr = 'data-reset-ex-context';
                 btnLbl = fr ? 'Rétablir Spectre λ · Air/BK7 · 0°' : 'Reset Spectrum λ · Air/BK7 · 0°';
             } else if (badAr) {
@@ -8301,10 +8369,9 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         });
 
         const captureReviewSlot = slotIndex => {
-            if (!appState.lastQualification) return;
-            const input = document.getElementById('inpReviewDesignName');
-            const fallback = slotIndex === 0 ? 'A' : 'B';
-            const name = (input?.value || '').trim() || fallback;
+            const result = appState.lastQualification;
+            if (mcEnCours || !result || result.toleranceNm !== 2 || result.modeleIut !== ['A','B'][slotIndex]) return;
+            const name = result.modeleIut + ' · 2 nm';
             // L'empilement lui-même est archivé avec ses conditions : sans lui, on
             // compare deux lignes de chiffres sans jamais voir les deux spectres.
             // Il est figé EN NANOMÈTRES : une épaisseur en QWOT dépendrait du λ₀
@@ -8326,9 +8393,6 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                 superstrat: opticalState.superstrat, substrat: opticalState.substrat,
                 designL0: opticalState.designL0, designIncDeg: opticalState.designIncDeg
             };
-            if (slotIndex === 0 && input && (name === 'A' || /fresnel/i.test(name))) {
-                input.value = currentLang === 'fr' ? 'B (optimisé)' : 'B (optimized)';
-            }
             renderDesignReview();
             updateCharts();
         };
@@ -8336,8 +8400,6 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         document.getElementById('btnCaptureReviewB')?.addEventListener('click', () => captureReviewSlot(1));
         document.getElementById('btnLoadReviewA')?.addEventListener('click', () => {
             loadPreset('fresnel18');
-            const input = document.getElementById('inpReviewDesignName');
-            if (input) input.value = currentLang === 'fr' ? 'Référence Fresnel 18 couches' : '18-layer Fresnel reference';
         });
         document.getElementById('chkReviewOverlay')?.addEventListener('change', e => {
             appState.reviewOverlay = e.target.checked;
@@ -8642,8 +8704,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         }
         const total = Garde.violations.reduce((s, v) => s + v.nb, 0);
         badge.textContent = currentLang === 'fr'
-            ? `⚠ Contrôle interne : ${Garde.journal.size} anomalie(s), ${total} occurrence(s) — cliquez`
-            : `⚠ Internal check: ${Garde.journal.size} anomaly(ies), ${total} occurrence(s) — click`;
+            ? `⚠ Contrôle interne : ${Garde.journal.size} anomalie(s), ${total} occurrence(s) · cliquez`
+            : `⚠ Internal check: ${Garde.journal.size} anomaly(ies), ${total} occurrence(s) · click`;
     }
 
     /* -------------------------------------------------------------------------
@@ -9326,7 +9388,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
     const FREE_TEXT = {
         media: ['1 · Milieux', '1 · Media'],
         stack: ['2 · Empilement', '2 · Stack'],
-        target: ['3 · Cible — ce que vous voulez obtenir', '3 · Target — what you want to obtain'],
+        target: ['3 · Cible · ce que vous voulez obtenir', '3 · Target · what you want to obtain'],
         optimizer: ['4 · Optimiser', '4 · Optimize'],
         mc: ['5 · Robustesse', '5 · Robustness'],
         sim: ['Réglages du calcul (plage, angle, polarisation)', 'Calculation settings (range, angle, polarisation)'],
@@ -9653,7 +9715,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         sHDraw: LVF_U_DRAW.map(u => 0.69 + (3.16 - 0.69) * u),
         sLDraw: LVF_U_DRAW.map(u => 0.69 + (3.16 - 0.69) * u),
         bindMode: 'both',         // 'both' | 'H' | 'L' | 'free'
-        gradView: 'abs',          // 'abs' (Facteur s(x) — défaut cohérent 1:1 avec la coupe) | 'rel' (Écart / rampe %)
+        gradView: 'abs',          // 'abs' (Facteur s(x) · défaut cohérent 1:1 avec la coupe) | 'rel' (Écart / rampe %)
         gradYMax: 4.0,
         scaleMode: 'lin',         // 'lin' | 'db'
         calibView: 'lc',          // 'lc' | 'err'
@@ -9681,7 +9743,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
 
     function lvfFmt(val, dec = 1) {
         const s = Number.isFinite(val) ? val.toFixed(dec) : '--';
-        return currentLang === 'fr' ? s.replace('.', ',') : s;
+        return s;
     }
 
     function lvfBuildStackTemplate(cfg = lvfState) {
@@ -10489,7 +10551,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Inter, system-ui, sans-serif';
-        ctx.fillText(fr ? 'Loupe faisceau (±2,5 mm)' : 'Beam magnifier (±2.5 mm)', insetX + 10, boxY + 17);
+        ctx.fillText(fr ? 'Loupe faisceau (±2.5 mm)' : 'Beam magnifier (±2.5 mm)', insetX + 10, boxY + 17);
 
         const winMm = 5.0;
         const zPad = 12, zW = insetW - 2 * zPad;
@@ -10522,9 +10584,9 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         }
         ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.stroke();
         ctx.fillStyle = '#64748b'; ctx.font = '9px monospace';
-        ctx.fillText(fr ? '-2,5' : '-2.5', insetX + zPad + 2, profY + profH + 10);
+        ctx.fillText(fr ? '-2.5' : '-2.5', insetX + zPad + 2, profY + profH + 10);
         ctx.fillText('0 mm', cx - 10, profY + profH + 10);
-        ctx.fillText(fr ? '+2,5' : '+2.5', insetX + zPad + zW - 22, profY + profH + 10);
+        ctx.fillText(fr ? '+2.5' : '+2.5', insetX + zPad + zW - 22, profY + profH + 10);
 
         if (lvfState.arrayOn) {
             const pixPx = Math.max(3, (lvfState.pixelUm / 1000.0 / winMm) * zW);
@@ -11229,7 +11291,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const fr = currentLang === 'fr';
         const setT = (id, a, b) => { const el = document.getElementById(id); if (el) el.textContent = fr ? a : b; };
         const setH = (id, a, b) => { const el = document.getElementById(id); if (el) el.innerHTML = fr ? a : b; };
-        setT('lvfTitleSpan', 'Studio gradient LVF — Helios 800', 'LVF Gradient Studio — Helios 800');
+        setT('lvfTitleSpan', 'Studio gradient LVF · Helios 800', 'LVF Gradient Studio · Helios 800');
         const mH = lvfMatHLabel();
         setT('lvfSubTitleText',
             'Optics Continuum 5(12):3831 (2026) · UV–MWIR (252–5250 nm) · Silice fondue semi-infinie (AR arrière)',
@@ -11243,11 +11305,11 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         setT('lvfLblMirror', 'Miroirs (p) :', 'Mirrors (p):');
         setT('lvfLblSpacer', 'Spacer :', 'Spacer:');
         setT('lvfLblOrder', 'Ordre (m) :', 'Order (m):');
-        setT('lvfPreH800', '400–1000 nm · 25,6 mm (H800)', '400–1000 nm · 25.6 mm (H800)');
+        setT('lvfPreH800', '400–1000 nm · 25.6 mm (H800)', '400–1000 nm · 25.6 mm (H800)');
         // Pas de bannière d extrapolation : mesures réelles UV–MWIR
         setT('lvfBenchTitleSpan',
-            "Coupe géométrique de l'empilement — Épaisseur fidèle au profil s(x) (glissez le faisceau)",
-            'Geometric layer cross-section — Thickness true to s(x) profile (drag the beam)');
+            "Coupe géométrique de l'empilement · Épaisseur fidèle au profil s(x) (glissez le faisceau)",
+            'Geometric layer cross-section · Thickness true to s(x) profile (drag the beam)');
         setT('lvfLblPos', 'Position x₀ :', 'Position x₀:');
         lvfSyncPlayLabels();
         setT('lvfLblSpot', 'Spot w :', 'Spot w:');
@@ -11261,9 +11323,9 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         document.getElementById('lvfCalibCanvas')?.setAttribute('aria-label', fr ? 'Loi spectrale et écart à la linéarité' : 'Spectral law and linearity deviation');
         document.getElementById('lvfDispCanvas')?.setAttribute('aria-label', fr ? 'Courbes de dispersion n et extinction k' : 'Refractive index n and extinction k dispersion curves');
         setT('lvfNaText',
-            'ℹ Note physique (w ≤ 50 µm) : la convolution ci-dessous suppose une ouverture/pixel collée au LVF sous faisceau collimaté (θ = 0°). Un faisceau libre focalisé à 10 µm imposerait une ouverture numérique NA ≈ 1,22·λ/w (tache d\'Airy, θ ≈ 3–12°), induisant un décalage vers le bleu supplémentaire.',
+            'ℹ Note physique (w ≤ 50 µm) : la convolution ci-dessous suppose une ouverture/pixel collée au LVF sous faisceau collimaté (θ = 0°). Un faisceau libre focalisé à 10 µm imposerait une ouverture numérique NA ≈ 1.22·λ/w (tache d\'Airy, θ ≈ 3–12°), induisant un décalage vers le bleu supplémentaire.',
             'ℹ Physics note (w ≤ 50 µm): the convolution below assumes a pixel/aperture in close proximity under a collimated beam (θ = 0°). A free-space beam focused to 10 µm imposes a numerical aperture NA ≈ 1.22·λ/w (Airy disk, θ ≈ 3–12°), adding a blueshift.');
-        setT('lvfGradTitleSpan', "Profil d'épaisseur — Mat. 1 (H) & Mat. 2 (L)", 'Thickness profile — Mat. 1 (H) & Mat. 2 (L)');
+        setT('lvfGradTitleSpan', "Profil d'épaisseur · Mat. 1 (H) & Mat. 2 (L)", 'Thickness profile · Mat. 1 (H) & Mat. 2 (L)');
         setT('lvfSegToolDraw', '✎ Dessin libre', '✎ Freehand');
         setT('lvfBtnSmooth', 'Lisser', 'Smooth');
         setT('lvfSegViewAbs', 'Facteur s(x)', 'Factor s(x)');
@@ -11294,8 +11356,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             '<span><strong class="text-indigo-700">━━</strong> λc(x) simulée</span><span><strong>- - -</strong> Cible linéaire λ₁ → λ₂</span><span>Cliquez pour déplacer x₀</span>',
             '<span><strong class="text-indigo-700">━━</strong> Simulated λc(x)</span><span><strong>- - -</strong> Linear target λ₁ → λ₂</span><span>Click to move x₀</span>');
         setT('lvfDispSummary',
-            'Courbes de dispersion n(λ) et extinction k(λ) — Nb₂O₅, Ta₂O₅ & SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)',
-            'Dispersion curves n(λ) and extinction k(λ) — Nb₂O₅, Ta₂O₅ & SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)');
+            'Courbes de dispersion n(λ) et extinction k(λ) · Nb₂O₅, Ta₂O₅ & SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)',
+            'Dispersion curves n(λ) and extinction k(λ) · Nb₂O₅, Ta₂O₅ & SiO₂ (Helios 800, Optics Continuum 5(12):3831, 2026)');
         setT('lvfKpiLblLc', 'Centre λc (spot)', 'Center λc (spot)');
         setT('lvfKpiLblTmax', 'Transmission T max', 'Peak T max');
         setT('lvfKpiLblFwhm', 'FWHM (spot) & Résolution', 'FWHM (spot) & Resolving power');
@@ -11879,7 +11941,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["le mérite plafonne ? ↓", "merit plateaued? ↓"],
         ["Analyser l'aiguille", "Analyze the needle"],
         ["Matériau de l'aiguille", "Needle material"],
-        ["Automatique — partenaire technologique", "Automatic — process partner"],
+        ["Automatique (matériau différent)", "Automatic · process partner"],
         ["Synthèse : créer une couche", "Synthesis: create a layer"],
         ["Structure", "Structure"],
         ["Quasi-Newton (BFGS)", "Quasi-Newton (BFGS)"],
@@ -11896,7 +11958,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Nouveau projet...", "New project..."],
         ["1. Interface nue (Air / BK7)", "1. Bare interface (Air / BK7)"],
         ["2. Monocouche 1 QWOT (550nm)", "2. Single 1-QWOT layer (550 nm)"],
-        ["3. Miroir de Bragg 13 couches", "3. 13-layer Bragg mirror"],
+        ["3. Miroir quart d’onde 13 couches", "3. 13-layer quarter-wave mirror"],
         ["4. Antireflet bicouche H/L", "4. H/L two-layer antireflection"],
         ["5. Départ Needle : YF3, 150 nm", "5. Needle starting point: YF3, 150 nm"],
         ["Mémoriser la courbe", "Save curve"],
@@ -11906,7 +11968,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["CSV moyennes", "Bands CSV"],
         ["Image", "Image"],
         ["Aide & Théorie", "Help & theory"],
-        ["1. Milieux Extérieurs", "1. Ambient media"],
+        ["1. Milieux extérieurs", "1. Ambient media"],
         ["Inclure la face arrière", "Include rear surface"],
         ["Superstrat (Incident) :", "Superstrate (incident):"],
         ["Substrat (Émergent) :", "Substrate (emergent):"],
@@ -11914,10 +11976,10 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Indice personnalisé", "Custom index"],
         ["SiO2 / Silice fondue", "SiO2 / Fused silica"],
         ["Silicium (Si)", "Silicon (Si)"],
-        ["2. Empilement de Couches", "2. Layer stack"],
+        ["2. Empilement de couches", "2. Layer stack"],
         ["Formule symbolique", "Symbolic formula"],
         ["Couche", "Layer"],
-        ["couche(s) — ordre : substrat → superstrat", "layer(s) — order: substrate → superstrate"],
+        ["couche(s) · ordre : substrat → superstrat", "layer(s) · order: substrate → superstrate"],
         ["Saisie rapide d'empilement :", "Quick stack entry:"],
         ["Appliquer", "Apply"],
         ["Matériau", "Material"],
@@ -11929,7 +11991,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Profil de dépôt (Substrat", "Deposition profile (Substrate"],
         ["Superstrat) :", "Superstrate):"],
         ["Profil de dépôt (Substrat $\\to$ Superstrat) :", "Deposition profile (Substrate $\\to$ Superstrate):"],
-        ["3. Paramètres de Simulation", "3. Simulation parameters"],
+        ["3. Paramètres de simulation", "3. Simulation parameters"],
         ["Spectre", "Spectrum"],
         ["Spectre $\\lambda$", "Spectrum $\\lambda$"],
         ["Angle", "Angle"],
@@ -11942,24 +12004,24 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Moyenne S/P", "Average (unpolarized)"],
         ["Pola S (TE)", "S polarization (TE)"],
         ["Pola P (TM)", "P polarization (TM)"],
-        ["4. Analyses Pédagogiques & Optimisation", "4. Educational analysis & optimization"],
+        ["4. Optimisation et robustesse", "4. Educational analysis & optimization"],
         ["Optimiseur :", "Optimizer:"],
         ["Mérite :", "Merit:"],
         ["R moyen 400–750 nm (AR)", "Mean R, 400–750 nm (AR)"],
         ["Maximiser Qr (Projet Fresnel)", "Maximize Qr (Fresnel project)"],
         ["Optimiser", "Optimize"],
-        ["Diagnostic de l'Aiguille :", "Needle diagnostic:"],
+        ["Diagnostic de l'aiguille :", "Needle diagnostic:"],
         ["Fonction π(z)", "π(z) function"],
         ["⚡ Insérer + optimiser par BFGS", "⚡ Insert + optimize with BFGS"],
-        ["Qualification fabrication :", "Manufacturing qualification:"],
+        ["Qualification avant dépôt :", "Manufacturing qualification:"],
         ["Tolérance", "Tolerance"],
         ["Tolérance $\\Delta d$", "Tolerance $\\Delta d$"],
-        ["Δd = 1,5 nm", "Δd = 1.5 nm"],
+        ["Δd = 1.5 nm", "Δd = 1.5 nm"],
         ["Nombre", "Number"],
         ["Nombre $N$", "Number $N$"],
         ["Épaisseur min.", "Minimum thickness"],
         ["Rendement exigé", "Required yield"],
-        ["Comparateur A/B — revue :", "A/B comparator — review:"],
+        ["Comparateur A/B · Captures à 2 nm", "A/B comparator · review:"],
         ["Superposer les spectres de A et B sur le graphique", "Overlay the A and B spectra on the chart"],
         ["Critères de conformité :", "Compliance criteria:"],
         ["et", "and"],
@@ -11969,20 +12031,20 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Capturer en B", "Capture in B"],
         ["Indicateur", "Indicator"],
         ["Rendement [IC95 %]", "Yield [95% CI]"],
-        ["Aucun instantané capturé.", "No snapshot captured."],
-        ["Exécutez une qualification, puis capturez-la dans A ou B.", "Run a qualification, then capture it in A or B."],
+        ["Aucun résultat capturé.", "No snapshot captured."],
+        ["À 2 nm, capturez le résultat du modèle A puis celui du modèle B.", "Run a qualification, then capture it in A or B."],
         ["Réinitialiser A/B", "Reset A/B"],
-        ["± 0,5 %", "± 0.5%"],
-        ["± 0,25 %", "± 0.25%"],
+        ["± 0.5 %", "± 0.5%"],
+        ["± 0.25 %", "± 0.25%"],
         ["± 1 %", "± 1%"],
         ["± 2 %", "± 2%"],
-        ["0,1 nm", "0.1 nm"],
-        ["0,5 nm", "0.5 nm"],
-        ["1,0 nm", "1.0 nm"],
-        ["2,0 nm", "2.0 nm"],
+        ["0.1 nm", "0.1 nm"],
+        ["0.5 nm", "0.5 nm"],
+        ["1.0 nm", "1.0 nm"],
+        ["2.0 nm", "2.0 nm"],
         ["± 4 nm", "± 4 nm"],
-        ["5,0 nm", "5.0 nm"],
-        ["Audit nominal en attente.", "Nominal audit pending."],
+        ["5.0 nm", "5.0 nm"],
+        ["Contrôle nominal en attente.", "Nominal audit pending."],
         ["Évaluer la robustesse", "Assess robustness"],
         ["Toutes les couches déposées sont perturbées. Le verrouillage ne concerne que BFGS.", "Every deposited layer is perturbed. Locking applies to BFGS only."],
         ["Grandeurs :", "Quantities:"],
@@ -12005,8 +12067,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Al - Aluminium (Rakic)", "Al - Aluminum (Rakic)"],
         ["Au - Or (Johnson & Christy)", "Au - Gold (Johnson & Christy)"],
         ["Fermer", "Close"],
-        ["Simulateur Couches Minces • IUT 2027 · BUT 3 MCPC — Institut Fresnel 2026", "Optical Thin-Film Simulator • BUT 3 FI MCPC Path — L2 · L3 · M1 · M2 students — Institut Fresnel 2026"],
-        ["Conçu pour remplacer OpenFilters avec un environnement web direct et pédagogique.", "Designed as a direct, educational web environment replacing OpenFilters."],
+        ["Simulateur Couches Minces • IUT 2027 · BUT 3 MCPC · Institut Fresnel 2026", "Optical Thin-Film Simulator • BUT 3 FI MCPC Path · L2 · L3 · M1 · M2 students · Institut Fresnel 2026"],
+        ["Simulateur pédagogique de couches minces, utilisable hors ligne.", "Designed as a direct, educational web environment replacing OpenFilters."],
         ["🎨 Cible libre (conception personnelle)", "🎨 Free target (custom design)"],
         ["Conception libre", "Free design"],
         ["Ma cible", "My target"],
@@ -12039,7 +12101,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Dupliquer en table éditable", "Duplicate to editable table"],
         ["+ Matériau", "+ Material"],
         ["+ Table (n,k)", "+ (n,k) Table"],
-        ["Éditeur de Matériau Personnalisé — Mode Table (λ, n, k)", "Custom Material Editor — Table Mode (λ, n, k)"],
+        ["Éditeur de matériau personnalisé · Mode Table (λ, n, k)", "Custom Material Editor · Table Mode (λ, n, k)"],
         ["Nom du matériau (affiché dans Couches, Substrat et Superstrat) :", "Material name (shown in Layers, Substrate and Superstrate):"],
         ["Code formule (1–6 car.) :", "Formula code (1–6 chars):"],
         ["+ Ligne λ", "+ λ Row"],
@@ -12067,13 +12129,13 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
          "H = ZnS (or high index), L = YF3 (or low index). The prefix is a multiple of a quarter wave: 2H = half wave. Brackets and powers accepted, e.g. (HL)^3 2H (LH)^3."],
         ["Les couches trop fines sont supprimées, puis les couches voisines de même matériau sont fusionnées. Le mérite est réévalué : vérifiez ce que le nettoyage vous coûte.",
          "Layers that are too thin are removed, then adjacent layers of the same material are merged. The merit is re-evaluated: check what the cleanup costs you."],
-        ["θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés — une seule courbe est tracée. Inclinez le banc pour les séparer.",
-         "θ = 0°: the plane of incidence is undefined, S and P are degenerate — a single curve is plotted. Tilt the bench to separate them."],
+        ["θ = 0° : le plan d'incidence n'est pas défini, S et P sont dégénérés : une seule courbe est tracée. Inclinez le banc pour les séparer.",
+         "θ = 0°: the plane of incidence is undefined, S and P are degenerate: a single curve is plotted. Tilt the bench to separate them."],
         ["Définissez votre cahier des charges dans l'éditeur de cible. Les mérites d'exercice (R moyen, Maximiser Qr) s'activent en mode 🎓 Étudiant.",
          "Define your specification in the target editor. Exercise merits (mean R, Maximize Qr) become available in 🎓 Student mode."],
         ["La borne basse est le seuil de nettoyage actif : BFGS ne peut pas proposer une couche qu'il déclarerait lui-même non déposable.",
          "The lower bound is the active cleanup threshold: BFGS cannot propose a layer it would itself declare impossible to deposit."],
-        ["Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0,1 nm ; les interfaces ne sont pas évaluées.",
+        ["Une valeur positive indique une insertion favorable. Balayage tous les 5 nm à l'intérieur des couches avec une aiguille de 0.1 nm ; les interfaces ne sont pas évaluées.",
          "A positive value indicates a favorable insertion. Scan every 5 nm inside the layers with a 0.1 nm needle; interfaces are not evaluated."],
         ["Un tirage est conforme s'il reste dans ces tolérances. Le rendement est la fraction des tirages conformes : sans tolérances écrites, il n'est pas défini.",
          "A draw is compliant if it stays within these tolerances. The yield is the fraction of compliant draws: without written tolerances, it is undefined."],
@@ -12083,11 +12145,11 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
          "Anything not covered by a segment is a don't-care region and does not enter the score. The score is an RMSE weighted by the segment weights."],
         ["Ctrl + molette : zoom centré · glisser : zoom par zone · Maj + glisser : déplacer · clic puis ← → : avancer pas à pas (Maj : ×10) · « Vue initiale » : revenir au cadrage de départ · clic droit (appui long sur mobile) : exporter les courbes en CSV.",
          "Ctrl + wheel: centered zoom · drag: box zoom · Shift + drag: pan · click then ← →: step by step (Shift: ×10) · ‘Reset view’: back to the starting frame · right-click (long press on mobile): export the curves as XLSX or CSV."],
-        ["Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; ce qui n'est couvert par aucune d'elles est indifférent.",
+        ["Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; les longueurs d’onde hors de ces fenêtres ne comptent pas.",
          "Add a spectral window to evaluate. The merit is the mean of R over all declared windows; anything outside them does not count."],
         ["Comparer deux empilements qualifiés sur des hypothèses strictement identiques",
          "Compare two qualified designs under strictly identical assumptions"],
-        ["Outil de conception complet, sans échafaudage pédagogique",
+        ["Outil de conception complet, sans guidage",
          "Full design tool, no pedagogical scaffolding"],
         ["Interface simplifiée, adaptée exercice par exercice",
          "Simplified interface, tailored to each exercise"],
@@ -12098,7 +12160,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Effacer les courbes mémorisées", "Clear saved curves"],
         ["Exporter les données du spectre au format XLSX ou CSV", "Export spectrum data as XLSX or CSV"],
         ["Exporter le graphique au format Image PNG", "Export the chart as a PNG image"],
-        ["Afficher les formules matricielles et le guide — raccourci : H", "Show matrix formulas and user guide — shortcut: H"],
+        ["Afficher les formules matricielles et le guide · raccourci : H", "Show matrix formulas and user guide · shortcut: H"],
         ["Milieu d'où provient la lumière (généralement l'Air)", "Medium from which light arrives (usually air)"],
         ["Support physique sur lequel les couches sont déposées", "Physical support on which layers are deposited"],
         ["Générer les couches depuis une formule symbolique", "Generate layers from a symbolic formula"],
@@ -12106,7 +12168,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Angle de référence pour l'épaisseur QWOT (souvent 0°)", "Reference angle for QWOT thickness (usually 0°)"],
         ["Tapez H L 2H etc. puis cliquez sur Appliquer", "Enter H L 2H etc., then click Apply"],
         ["Ex: (HL)^3 2H (LH)^3 ou H L 2H L", "e.g. (HL)^3 2H (LH)^3 or H L 2H L"],
-        ["Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; ce qui n'est couvert par aucune d'elles est indifférent.",
+        ["Ajouter une fenêtre spectrale à évaluer. Le mérite est la moyenne de R sur l'ensemble des fenêtres déclarées ; les longueurs d’onde hors de ces fenêtres ne comptent pas.",
          "Add a spectral window to evaluate. The merit is the mean of R over all declared windows; anything covered by none of them is \"don't care\"."],
         ["Comparer deux empilements qualifiés sur des hypothèses strictement identiques",
          "Compare two qualified designs under strictly identical assumptions"],
@@ -12127,18 +12189,18 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         ["Rétablir les trois bandes de mesure de référence (460–500, 535–565, 620–680 nm)", "Restore the three reference measurement bands (460–500, 535–565, 620–680 nm)"],
         ["Ajouter une bande de mesure", "Add a measurement band"],
         ["Exporter le tableau des moyennes en CSV", "Export the table of averages as XLSX or CSV"],
-        ["Nettoyer l'empilement : supprimer les couches trop fines et fusionner les couches voisines de même matériau (indispensable après plusieurs cycles d'aiguille)", "Clean the stack: remove layers that are too thin and merge adjacent layers of the same material (essential after several needle cycles)"],
+        ["Nettoyer l'empilement : supprimer les couches trop fines et fusionner les couches voisines de même matériau (utile après plusieurs cycles d'aiguille)", "Clean the stack: remove layers that are too thin and merge adjacent layers of the same material (essential after several needle cycles)"],
         ["Exporter ce graphique en CSV (clic droit sur la courbe, ou appui long sur mobile)", "Export this chart as XLSX or CSV (right-click the curve, or long-press on mobile)"],
-        ["Définir votre propre cahier des charges spectral et optimiser dessus — raccourci : D", "Define your own spectral specification and optimize against it — shortcut: D"],
+        ["Définir votre propre cahier des charges spectral et optimiser dessus · raccourci : D", "Define your own spectral specification and optimize against it · shortcut: D"],
         ["Raccourcis clavier (touche ?)", "Keyboard shortcuts (press ?)"],
         ["Charger un exemple de cible", "Load an example target"],
         ["Supprimer tous les segments", "Delete all segments"],
         ["Exporter la cible en JSON", "Export the target as JSON"],
         ["Importer une cible JSON", "Import a JSON target"],
         ["Supprimer", "Delete"],
-        ["Afficher la Réflectivité (R) — raccourci : R", "Show reflectance (R) — shortcut: R"],
-        ["Afficher la Transmission (T) — raccourci : T", "Show transmittance (T) — shortcut: T"],
-        ["Afficher l'Absorption (A) — raccourci : A", "Show absorption (A) — shortcut: A"],
+        ["Afficher la Réflectivité (R) · raccourci : R", "Show reflectance (R) · shortcut: R"],
+        ["Afficher la Transmission (T) · raccourci : T", "Show transmittance (T) · shortcut: T"],
+        ["Afficher l'Absorption (A) · raccourci : A", "Show absorption (A) · shortcut: A"],
         ["Absorption calculée : A = 100 - R - T", "Calculated absorption: A = 100 - R - T"],
         ["Créer un nouveau matériau personnalisé défini par une table (λ, n, k) utilisable comme couche ou comme substrat",
          "Create a new custom material defined by a (λ, n, k) table usable as layer or substrate"],
@@ -12262,7 +12324,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
        jamais donner de réponse d’exercice. */
     const CONTROL_TIPS = {
         btnScaleStack: ['Multiplier toutes les épaisseurs, ou celles d’un seul matériau, par un même facteur : erreur de dépôt uniforme, filtre variable', 'Multiply all thicknesses, or those of one material, by the same factor: uniform deposition error, variable filter'],
-        inpScaleFactor: ['Facteur multiplicatif (virgule ou point décimal), par exemple 1,05', 'Multiplying factor (decimal comma or point), for example 1.05'],
+        inpScaleFactor: ['Facteur multiplicatif (virgule ou point décimal), par exemple 1.05', 'Multiplying factor (decimal comma or point), for example 1.05'],
         selScaleMaterial: ['Couches concernées : toutes, ou un seul matériau', 'Layers concerned: all, or a single material'],
         btnApplyScale: ['Appliquer le facteur aux couches choisies', 'Apply the factor to the selected layers'],
         btnCloseShortcuts: ['Fermer la liste des raccourcis (Échap)', 'Close the shortcut list (Esc)'],
@@ -12293,7 +12355,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         inpRequiredYield: ['Rendement minimal visé (%) : part des composants qui doivent être conformes', 'Target minimum yield (%): share of components that must be compliant'],
         btnRunMonteCarlo: ['Lancer la qualification statistique. Toute modification pendant le calcul l’interrompt.', 'Run the statistical qualification. Any change during the run stops it.'],
         btnLoadReviewA: ['Charger l’empilement de référence Fresnel à 18 couches pour le qualifier', 'Load the 18-layer Fresnel reference stack to qualify it'],
-        inpReviewDesignName: ['Nom donné à l’empilement lors de sa capture en A ou en B', 'Name given to the stack when captured as A or B'],
+        inpReviewDesignName: ['Modèle et tolérance du dernier essai. Capture à 2 nm uniquement.', 'Name given to the stack when captured as A or B'],
         btnCaptureReviewA: ['Archiver la dernière qualification comme empilement A. Disponible seulement si elle est à jour.', 'Archive the latest qualification as design A. Available only when it is up to date.'],
         btnCaptureReviewB: ['Archiver la dernière qualification comme empilement B. Disponible seulement si elle est à jour.', 'Archive the latest qualification as design B. Available only when it is up to date.'],
         chkReviewOverlay: ['Superposer les spectres archivés A et B au graphique', 'Overlay the archived A and B spectra on the chart'],
@@ -12344,8 +12406,8 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         currentLang = lang === 'en' ? 'en' : 'fr';
         document.documentElement.lang = currentLang;
         document.title = currentLang === 'fr'
-            ? 'Simulateur de couches minces optiques — IUT 2027'
-            : 'Optical Thin-Film Web Simulator — BUT MCPC';
+            ? 'Simulateur de couches minces optiques · IUT 2027'
+            : 'Optical Thin-Film Web Simulator · BUT MCPC';
         translateExactNodes(currentLang);
 
         const btnFR = document.getElementById('btnLangFR');
@@ -12371,16 +12433,16 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         };
         setText('txtAudienceBadge',
             'IUT 2027 · BUT 3 MCPC',
-            'BUT 3 FI MCPC Path — L2 · L3 · M1 · M2 students');
+            'BUT 3 FI MCPC Path · L2 · L3 · M1 · M2 students');
         setText('lblExercise', 'Exercice :', 'Exercise:');
         setTitle('selExercise', "Choisir l'exercice à traiter", 'Choose the exercise to work on');
-        setText('txtLStepFixed', '0,1 nm — figé', '0.1 nm — fixed');
+        setText('txtLStepFixed', '0.1 nm · figé', '0.1 nm · fixed');
         setTitle('txtLStepFixed',
-            "Pas figé à 0,1 nm : résolution nécessaire pour relever au curseur la largeur à mi-hauteur d'un filtre étroit.",
-            'Fixed 0.1 nm step: the resolution required to measure the FWHM of a narrow filter with the cursor.');
-        setText('txtAStepFixed', '0,1° — figé', '0.1° — fixed');
+            "Le pas de 0.1 nm est l’écart entre deux points simulés. Il ne fixe pas la résolution d’un spectromètre.",
+            'Spacing between simulated wavelengths. The instrument resolution is a separate quantity.');
+        setText('txtAStepFixed', '0.1° · figé', '0.1° · fixed');
         setTitle('txtAStepFixed',
-            "Pas figé à 0,1° : suffisant pour repérer l'angle de Brewster et l'angle limite au curseur.",
+            "Pas figé à 0.1° : suffisant pour repérer l'angle de Brewster et l'angle limite au curseur.",
             'Fixed 0.1° step: sufficient to locate Brewster and critical angles with the cursor.');
 
         const optiHelp = document.getElementById('icoOptiHelp');
@@ -12391,7 +12453,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         if (optiBadge) optiBadge.title = fr
             ? 'BFGS déterministe, à nombre de couches constant'
             : 'Deterministic BFGS with a fixed layer count';
-        setTipText('tipSynthesis', "La méthode de l'aiguille insère une couche de 0,1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS.",
+        setTipText('tipSynthesis', "La méthode de l'aiguille insère une couche de 0.1 nm là où le mérite y gagne le plus, puis lance automatiquement BFGS.",
             'The needle method inserts a 0.1 nm layer where it improves the merit most, then runs BFGS automatically.');
         setTipText('tipMcModel',
             "Modèle d'erreur : chaque couche déposée reçoit une erreur gaussienne indépendante, d'écart-type σ = Δd/2. Toutes les couches de face avant sont perturbées ; le traitement arrière connu reste fixe. Le verrouillage ne concerne que BFGS. Tirages reproductibles (graine figée).",
@@ -12401,13 +12463,13 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             ? 'Rendement, intervalle de confiance et centiles sur des épaisseurs perturbées'
             : 'Yield, confidence interval and percentiles for perturbed thicknesses';
         setTitle('btnAnalyzeNeedle',
-            "Calculer la fonction de perturbation π(z) au pas de 5 nm avec une aiguille de 0,1 nm",
+            "Calculer la fonction de perturbation π(z) au pas de 5 nm avec une aiguille de 0.1 nm",
             'Compute the π(z) perturbation function at a 5 nm step using a 0.1 nm needle');
         setText('btnApplyNeedleSplit',
             '⚡ Insérer + optimiser par BFGS',
             '⚡ Insert + optimize with BFGS');
         setTitle('btnApplyNeedleSplit',
-            "Insérer l'aiguille de 0,1 nm puis lancer automatiquement BFGS",
+            "Insérer l'aiguille de 0.1 nm puis lancer automatiquement BFGS",
             'Insert the 0.1 nm needle, then run BFGS automatically');
         setTitle('btnRunOptimizer',
             "BFGS ajuste uniquement les couches déverrouillées, nettoie l'empilement puis le réoptimise.",
@@ -12506,7 +12568,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
         const unitAuto = document.querySelector('#selMatImportUnit option[value="auto"]');
         if (unitAuto) unitAuto.textContent = currentLang === 'fr' ? 'Auto (en-tête ou plage)' : 'Auto (header or range)';
         setText('txtMatTableHelp',
-            '1 point = indice constant ; plusieurs points = interpolation PCHIP. Hors de la table, les valeurs de bord sont maintenues. Limites de saisie : 100–5000 nm, 0,01 ≤ n ≤ 20, 0 ≤ k ≤ 30. Le milieu incident doit rester transparent.',
+            '1 point = indice constant ; plusieurs points = interpolation PCHIP. Hors de la table, les valeurs de bord sont maintenues. Limites de saisie : 100–5000 nm, 0.01 ≤ n ≤ 20, 0 ≤ k ≤ 30. Le milieu incident doit rester transparent.',
             '1 point = constant index; multiple points = PCHIP interpolation. Outside the table, endpoint values are held constant. Input limits: 100–5000 nm, 0.01 ≤ n ≤ 20, 0 ≤ k ≤ 30. The incident medium must remain transparent.');
 
         refreshMaterialSelectors(true);

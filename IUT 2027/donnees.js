@@ -21,7 +21,7 @@ window.LabData = (() => {
      e.stopImmediatePropagation();
      const temp=/^[+-]?(?:\.?|(?:\d+\.?\d*|\.\d+)[eE][+-]?)$/.test(x);
      if(e.type==='change'||!temp){
-       const msg=en()?'Use 1.5 or 1,5. Omit thousands separators.':'Écrivez 1,5 ou 1.5, sans séparer les milliers.';
+       const msg=en()?'Use 1.5 or 1,5. Omit thousands separators.':'Écrivez 1.5 ou 1,5, sans séparer les milliers.';
        t.setCustomValidity(msg);t.setAttribute('aria-invalid','true');t.reportValidity();
        if(e.type==='change'){
           t.value=prev.get(t)??t.defaultValue;
@@ -118,7 +118,7 @@ window.LabData = (() => {
    const n=rows.length-1;
    let info=n.toLocaleString('fr-FR')+' lignes de données, '+rows[0].length+' colonnes.';
    if(axes&&n){
-     const x=i=>Number(rows[i][0]).toLocaleString('fr-FR',{maximumFractionDigits:4});
+     const x=i=>Number(rows[i][0]).toLocaleString('en-US',{maximumFractionDigits:4,useGrouping:false});
      info+=' De '+x(1)+' à '+x(n)+' '+axes.unit+'.';
      name=[axes.stage,name].filter(Boolean).join('_');
      if(axes.avertissement) {
