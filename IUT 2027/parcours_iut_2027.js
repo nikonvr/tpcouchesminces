@@ -4,20 +4,40 @@ const parcoursIut2027 = new Map([
     ["dioptre", [2, "A1", 2, "Estimez le reflet, puis préparez le verre nu. À 550 nm, gardez R et T pour comparer le premier film."]],
     ["monocouche", [3, "A2", 3, "Ajoutez un seul film antireflet idéal. Comparez 1 puis 2 QWOT sur la même ligne et revenez au premier réglage."]],
     ["indices", [1, "A3", 4, "Comparez le calcul du verre nu à A1. À 550 nm, relevez les indices de Si, SiO₂ et Au, puis étudiez les deux matériaux de la salle blanche."]],
-    ["bicouche", [4, "B1", 5, "Inversez les rôles. Appliquez H L et passez en nm. Partez de 80 et 70 nm, puis modifiez une seule épaisseur à la fois."]],
+    ["bicouche", [4, "B1", 5, "Changez de pilote. Appliquez H L et passez en nm. Partez de 80 et 70 nm, puis modifiez une seule épaisseur à la fois."]],
     ["synthese", [5, "B2", 6, "Observez le couple de B1 de 400 à 750 nm. Comparez ensuite le mérite avant et après BFGS à partir de deux couches de 150 nm."]],
-    ["bragg", [6, "B3", 7, "Mémorisez 7, 9 et 11 couches puis gardez le miroir à 13 couches actif. Enregistrez la superposition avant de passer à B4."]],
+    ["bragg", [6, "B3", 7, "Changez de pilote. Mémorisez 7, 9 et 11 couches puis gardez le miroir à 13 couches actif. Enregistrez la superposition avant de passer à B4."]],
     ["polarisations", [2, "B4", 8, "Après avoir sauvegardé la figure de B3, isolez le verre nu. En mode Angle θ à 550 nm, comparez S et P. Le miroir reste disponible dans cet onglet."]],
     ["incidence", [6, "B5", 9, "Reprenez le miroir de B3. Seule l’incidence du calcul passe à 45°. Comparez les deux polarisations au seuil de 90 %."]],
-    ["cavite", [7, "C1", 10, "Reprenez le miroir à incidence normale et mémorisez T. Doublez uniquement la couche 7 et comparez à A1. Sauvegardez vos documents."]],
+    ["cavite", [7, "C1", 10, "Changez de pilote. Reprenez le miroir à incidence normale et mémorisez T. Doublez uniquement la couche 7 et comparez à A1. Sauvegardez vos documents."]],
     ["largeur", [7, "C1-reprise", 11, "Appliquez chaque formule et cliquez sur « Agrandir le pic ». Placez le repère à la moitié du maximum du pic central."]],
     ["raie", [7, "C2", 12, "Réglez λ₀ réf. à 600 nm et mesurez le pic entre 590 et 610 nm. Ne changez qu’un paramètre à la fois."]],
-    ["bandes", [7, "C3", 13, "Revenez à la première cavité de C1 à 550 nm. Comparez le maximum du pic à la moyenne sur 535–565 nm."]],
-    ["fresnel", [8, "D1", 15, "Inversez les rôles. Calculez les 18 épaisseurs avec les indices de A3 avant de charger le filtre. Exportez le projet A et son spectre."]],
+    ["bandes", [7, "C3", 13, "Changez de pilote. Revenez à la première cavité de C1 à 550 nm. Comparez le maximum du pic à la moyenne sur 535–565 nm."]],
+    ["fresnel", [8, "D1", 15, "Changez de pilote. Calculez les 18 épaisseurs avec les indices de A3 avant de charger le filtre. Exportez le projet A et son spectre."]],
     ["reglage", [8, "D2", 17, "Partez de A. Contrôlez les verrous, puis optimisez les couches 16 à 18. Exportez B et notez votre choix avant dépôt."]],
-    ["qualification", [8, "D3", 18, "Importez A, puis B. Pour chacun, testez 1, 2 et 5 nm avec 1000 tirages. À 2 nm, mémorisez les résultats dans le comparateur, puis gardez son image pour Word."]],
+    ["qualification", [8, "D3", 18, "Changez de pilote. Importez A, puis B. Pour chacun, testez 1, 2 et 5 nm avec 1000 tirages et collez la ligne dans Excel. À 2 nm, mémorisez les résultats dans le comparateur, puis gardez son image pour Word."]],
     ["decision", [8, "D4", 20, "Gardez la comparaison à 2 nm. Dans Monte-Carlo, tracez B28:D31 et comparez les deux bornes de chaque intervalle au seuil."]],
 ]);
+
+// Rappel du contenu attendu dans le compte rendu, repris de l’énoncé.
+const iutAGarder = {
+    dioptre: 'vos deux pronostics, R et T du verre nu, la somme R + T.',
+    monocouche: 'le tableau des trois configurations avec d, la courbe et ses limites à 0.5 %, votre explication.',
+    indices: 'le calcul de R et de l’indice requis, le tableau de n et k, le choix de H et L, votre conclusion.',
+    bicouche: 'le tableau de vos cinq essais et la comparaison au verre nu.',
+    synthese: 'le tableau des réflexions moyennes, la diminution calculée, votre conclusion.',
+    bragg: 'vos réponses à B3.1 et B3.3, le tableau et l’image des quatre courbes.',
+    polarisations: 'la courbe S/P, l’angle mesuré et l’angle calculé, la réflexion en lumière naturelle.',
+    incidence: 'la courbe S/P avec son seuil, le tableau des bords et des centres, votre explication.',
+    cavite: 'vos pronostics, les deux valeurs de T, les spectres superposés, votre explication.',
+    largeur: 'le tableau des quatre pics, deux courbes comparées, le réglage retenu.',
+    raie: 'au moins deux essais complets, la formule retenue et le spectre avec son repère.',
+    bandes: 'les trois moyennes, Qr et votre explication de l’écart avec le maximum.',
+    fresnel: 'l’image de A, les moyennes des deux filtres et votre verdict.',
+    reglage: 'les trois épaisseurs finales, l’image et les mesures de B, votre premier choix.',
+    qualification: 'le résultat sur six tirages, les hypothèses et la capture des deux résultats à 2 nm.',
+    decision: 'le graphique, les six essais avec leurs intervalles, votre recommandation.',
+};
 
 function iutControleExport(cle) {
     if (cle !== 'bandes' && cle !== 'fresnel') return '';
@@ -132,6 +152,7 @@ window.addEventListener('DOMContentLoaded', () => {
             else link.removeAttribute('aria-current');
         }
         byId('iutConsigne').textContent = consigne;
+        byId('iutGarder').textContent = 'À garder dans Word : ' + iutAGarder[cle];
         byId('iutAides').href = 'aides.html#' + aide;
         byId('iutPage').href = 'tp_couches_minces_iut_2027.pdf#page=' + page;
         byId('iutPage').textContent = 'Énoncé p. ' + page;
@@ -188,6 +209,8 @@ function iutActualiser() {
         if (['cavite','largeur','raie','bandes','fresnel'].includes(cle) &&
             s.designIncDeg !== 0)
             messages.push('Vérifiez Spectre λ. Incidence du calcul ' + s.incSpecDeg + '° et θ₀ réf. ' + s.designIncDeg + '°. Pour cette étape, ramenez les deux angles à 0°.');
+        if (['cavite','largeur','bandes','fresnel'].includes(cle) && s.designL0 !== 550)
+            messages.push('λ₀ réf. vaut ' + s.designL0 + ' nm. Cette activité demande 550 nm.');
         if (cle === 'incidence' && s.designIncDeg !== 0)
             messages.push('Pour garder les épaisseurs de B3, rétablissez θ₀ réf. à 0°. Inclinez le miroir avec l’angle du calcul.');
         if (['bandes','fresnel'].includes(cle) && s.mode === 'spectral' &&

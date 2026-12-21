@@ -385,6 +385,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
             <a id="iutPage" href="tp_couches_minces_iut_2027.pdf" target="_blank" rel="noopener">Énoncé</a>
             <p id="iutConsigne" role="status"></p>
         </div>
+        <p id="iutGarder"></p>
         <div class="iut-actions"><button type="button" id="iutBanc" hidden></button><span id="iutEtatBanc" role="status"></span>
             <a id="iutSuitePage" target="_blank" rel="noopener" hidden></a>
             <a href="tp_couches_minces_iut_2027.pdf#page=30" target="_blank" rel="noopener">Lexique</a>
@@ -919,7 +920,7 @@ input[aria-invalid=true]{outline:2px solid #bb2646}
                         </button>
                         <p id="txtMonteCarloResult" data-empty="true" class="text-[9px] leading-relaxed text-amber-950 bg-white/80 border border-amber-200 rounded px-1.5 py-1" style="white-space: pre-line;">—</p>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" disabled id="btnMcXlsx" class="px-2 py-1 rounded bg-white border border-amber-300 text-amber-900 font-semibold disabled:opacity-50">Ligne XLSX</button><button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button>
+                            <button id="btnCopyMonteCarloExcel" type="button" disabled class="self-start px-2 py-1 rounded border border-amber-300 bg-white font-semibold text-amber-900 disabled:opacity-50" title="Copier les sept valeurs de Δd à Fabricabilité pour les coller dans les colonnes C à I du classeur.">Copier la ligne Excel</button><button type="button" disabled id="btnMcXlsx" class="px-2 py-1 rounded bg-white border border-amber-300 text-amber-900 font-semibold disabled:opacity-50">Ligne XLSX</button>
                             <label class="inline-flex items-center gap-1 text-[9px] text-amber-950">
                                 <span>Décimales :</span>
                                 <select id="selExportDecimalMc" class="bg-white border border-amber-300 rounded px-1 py-0.5 text-[9px]">

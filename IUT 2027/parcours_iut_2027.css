@@ -148,6 +148,8 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
 .iut-rappel { display:flex; gap:.75rem; align-items:baseline; margin-top:.5rem; }
 #iutPage { color:#234080; font-weight:700; white-space:nowrap; text-decoration:underline; text-underline-offset:2px; }
 #iutConsigne {margin:0;line-height:1.42}
+#iutGarder {margin:.4rem 0 0; grid-column:1/-1; color:#125ca1; font-size:.86rem; font-weight:600; line-height:1.4}
+[data-iut-depart] #iutGarder {display:none!important}
 #iutNavigation { padding:.7rem 1rem; }
 #iutTransfert:not([hidden]) {
     display:flex; gap:.5rem .85rem; flex-wrap:wrap; align-items:center;
@@ -157,10 +159,10 @@ header div:has(> #btnLangFR), header div:has(> #btnModeLibre) { display: none; }
 #iutCopieEtat {font-weight:650;}
 #iutCopieManuelle {flex-basis:100%;}
 #iutTransfert select {background:white; border:1px solid #85b4aa; padding:.2rem .4rem; border-radius:.3rem;}
-#btnCopierSpectre,#btnMcXlsx:not(:disabled) {
+#btnCopierSpectre,#btnCopyMonteCarloExcel:not(:disabled) {
     background:#076651; color:white; font-weight:650; border-radius:.35rem; padding:.36rem .7rem;
 }
-#btnCopierSpectre:hover,#btnMcXlsx:not(:disabled):hover {background:#07483c;}
+#btnCopierSpectre:hover,#btnCopyMonteCarloExcel:not(:disabled):hover {background:#07483c;}
 #btnExportCSV {background:#f1fff9; color:#075343; border-color:#a6e3d3;font-weight:700;}
 #btnExportCSV:hover {background:#c9f3e5;}
 #btnUndoWork,#btnRedoWork {min-height:1.9rem; white-space:nowrap;}
