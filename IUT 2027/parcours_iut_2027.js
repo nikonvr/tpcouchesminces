@@ -207,7 +207,7 @@ function iutActualiser() {
         }
         const messages = [];
         if (['cavite','largeur','raie','bandes','fresnel'].includes(cle) &&
-            s.designIncDeg !== 0)
+            (s.incSpecDeg !== 0 || s.designIncDeg !== 0))
             messages.push('Vérifiez Spectre λ. Incidence du calcul ' + s.incSpecDeg + '° et θ₀ réf. ' + s.designIncDeg + '°. Pour cette étape, ramenez les deux angles à 0°.');
         if (['cavite','largeur','bandes','fresnel'].includes(cle) && s.designL0 !== 550)
             messages.push('λ₀ réf. vaut ' + s.designL0 + ' nm. Cette activité demande 550 nm.');
